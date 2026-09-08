@@ -12,30 +12,50 @@ export const VaidikLogo: React.FC<IconProps & { showText?: boolean }> = ({
   showText = false 
 }) => (
   <div className={`flex items-center gap-3 ${className}`}>
-    <svg width={size} height={size} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      {/* Main V shape (solid) */}
-      <path d="M 15 20 H 30 L 55 75 L 70 40 H 82 L 62 95 H 50 Z" fill="url(#vaidik-gradient)" />
-      
-      {/* Horizontal shoulder loop (hollow) */}
-      <path fillRule="evenodd" clipRule="evenodd" d="M 35 25 H 72 L 67 35 H 31 Z M 37 28 H 67 L 64 32 H 35 Z" fill="url(#vaidik-gradient)" />
-      
-      {/* Circle (head) */}
-      <circle cx="78" cy="28" r="7.5" fill="url(#vaidik-gradient)" />
-      
-      {/* Bottom right loop (hollow) */}
-      <path fillRule="evenodd" clipRule="evenodd" d="M 62 62 L 75 92 H 92 L 79 62 Z M 68 67 L 77 87 H 87 L 78 67 Z" fill="url(#vaidik-gradient)" />
-      
+    <svg width={size} height={size} viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
+      {/* Main V Shape - Thick Left Arm */}
+      <path 
+        d="M 27 26 H 41 L 52 64 L 48 88 L 27 26 Z" 
+        fill="url(#vaidik-brand-grad)" 
+      />
+      {/* Main V Shape - Right Arm extending up */}
+      <path 
+        d="M 48 88 L 52 64 L 66 38 H 76 L 58 88 H 48 Z" 
+        fill="url(#vaidik-brand-grad)" 
+      />
+      {/* Top Horizontal Beam with hollow center (student arms/bar) */}
+      <path 
+        fillRule="evenodd" 
+        clipRule="evenodd" 
+        d="M 40 26 H 73 V 37 H 45 Z M 46 29.5 H 68.5 V 33.5 H 48.5 Z" 
+        fill="url(#vaidik-brand-grad)" 
+      />
+      {/* Head Circle */}
+      <circle cx="79" cy="31.5" r="7" fill="url(#vaidik-brand-grad)" />
+      {/* Bottom Right Hollow Chevron / Triangle */}
+      <path 
+        fillRule="evenodd" 
+        clipRule="evenodd" 
+        d="M 61 65 L 72 88 H 89 L 79 65 Z M 67 69 L 75 84 H 83.5 L 77.5 69 Z" 
+        fill="url(#vaidik-brand-grad)" 
+      />
       <defs>
-        <linearGradient id="vaidik-gradient" x1="15" y1="20" x2="92" y2="95" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#2AA6A6" />
+        <linearGradient id="vaidik-brand-grad" x1="25" y1="26" x2="89" y2="88" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#1E8E8E" />
+          <stop offset="0.5" stopColor="#2AA6A6" />
           <stop offset="1" stopColor="#5CC9B5" />
         </linearGradient>
       </defs>
     </svg>
     {showText && (
-      <span className="text-[1.5rem] font-bold tracking-tight" style={{ fontFamily: 'var(--font-syne)', color: 'var(--vaidik-charcoal)' }}>
-        VAIDIK
-      </span>
+      <div className="flex flex-col">
+        <span className="text-[1.25rem] font-extrabold tracking-wider text-brand-teal-900 leading-none" style={{ fontFamily: 'var(--font-syne)' }}>
+          VAIDIK
+        </span>
+        <span className="text-[0.55rem] font-bold tracking-[0.18em] text-brand-teal-700/70 uppercase mt-0.5">
+          Innovate • Educate • Elevate
+        </span>
+      </div>
     )}
   </div>
 );

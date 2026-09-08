@@ -33,30 +33,24 @@ export default function Navbar() {
   return (
     <>
       <header className={`floating-nav ${isScrolled ? 'scrolled' : ''}`}>
-        <div className="h-full px-6 md:px-8 flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group relative z-50">
-            <VaidikLogo size={32} />
-            <span 
-              className="text-[1.125rem] font-bold tracking-wider text-brand-teal-800" 
-              style={{ fontFamily: 'var(--font-syne)' }}
-            >
-              VAIDIK
-            </span>
+        <div className="h-full px-5 md:px-7 flex items-center justify-between">
+          {/* Logo with complete official lockup */}
+          <Link href="/" className="flex items-center gap-2 group relative z-50">
+            <VaidikLogo size={32} showText={true} />
           </Link>
 
           {/* Desktop Links */}
-          <nav className="hidden md:flex items-center gap-1 bg-brand-cream/50 p-1 rounded-full border border-black/5">
+          <nav className="hidden md:flex items-center gap-1 bg-white/70 backdrop-blur-md px-2 py-1 rounded-full border border-brand-teal-500/10 shadow-xs">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-4 py-1.5 rounded-full text-sm font-semibold tracking-wide transition-all duration-300 ${
+                  className={`px-4 py-1.5 rounded-full text-xs font-bold tracking-wide transition-all duration-300 ${
                     isActive 
-                      ? 'bg-brand-teal-700 text-white shadow-sm' 
-                      : 'text-brand-charcoal/70 hover:text-brand-teal-700 hover:bg-black/5'
+                      ? 'bg-brand-teal-700 text-white shadow-xs' 
+                      : 'text-brand-charcoal/70 hover:text-brand-teal-800 hover:bg-brand-teal-500/5'
                   }`}
                 >
                   {link.label}
@@ -65,14 +59,23 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* CTA + Mobile Menu Button */}
-          <div className="flex items-center gap-4">
+          {/* CTA + Actions */}
+          <div className="flex items-center gap-3">
             <Link 
               href="/contact" 
-              className="hidden sm:inline-flex btn-premium-primary !py-2 !px-5 text-sm"
+              className="hidden lg:inline-flex text-xs font-bold text-brand-teal-800 hover:text-brand-teal-500 transition-colors px-2 py-1"
             >
-              Get Started
+              Client Portal
             </Link>
+
+            <div className="btn-border-wrap hidden sm:inline-flex">
+              <Link 
+                href="/contact" 
+                className="btn-slide-hover !py-2 !px-5 !text-xs !font-bold uppercase tracking-wider"
+              >
+                Get Started
+              </Link>
+            </div>
 
             <button
               onClick={() => setIsMobileOpen(!isMobileOpen)}

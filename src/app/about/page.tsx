@@ -99,7 +99,7 @@ export default function AboutPage() {
         {/* radial glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full opacity-20" style={{ background: 'radial-gradient(circle, rgba(126,220,202,0.4) 0%, transparent 70%)' }} />
 
-        <div className="relative z-10 flex flex-col items-center justify-center text-center px-6" style={{ minHeight: '85vh' }}>
+        <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 pt-36 pb-20" style={{ minHeight: '85vh' }}>
           {/* badge */}
           <RevealSection delay={0}>
             <span

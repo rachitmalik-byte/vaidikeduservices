@@ -183,7 +183,7 @@ export default function ContactPage() {
         <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 256 256\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.65\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noise)\'/%3E%3C/svg%3E")' }} />
         <div className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-15" style={{ background: 'radial-gradient(circle, rgba(126,220,202,0.5) 0%, transparent 70%)' }} />
 
-        <div className="relative z-10 flex flex-col items-center justify-center text-center px-6" style={{ minHeight: '45vh' }}>
+        <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 pt-32 pb-14" style={{ minHeight: '45vh' }}>
           <RevealSection>
             <span
               className="inline-block rounded-full px-5 py-2 text-sm font-medium tracking-wider uppercase mb-6"
