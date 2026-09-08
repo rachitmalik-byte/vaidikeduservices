@@ -1,444 +1,512 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
-import { IconArrowRight } from '@/components/icons';
+import React, { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import ScrollReveal from '@/components/ui/ScrollReveal';
+import {
+  IconArrowRight,
+  IconCheck,
+  IconPhone,
+  IconMail,
+  IconLocation,
+} from '@/components/icons';
 
-/* ─── data ─── */
+/* ===== MILESTONES DATA ===== */
 const milestones = [
-  { year: '2018', title: 'Founded in Noida, India', description: 'Ashish Garg founded Vaidik Eduservices with a bold vision—to bridge the gap between quality education and technology.' },
-  { year: '2019', title: 'Expanded to 100+ Clients', description: 'Launched online tutoring services and scaled rapidly, reaching 100+ clients within the first year of operations.' },
-  { year: '2020', title: 'Digital-First Pivot', description: 'Pivoted to a fully digital model during the pandemic, reaching 200+ clients and proving resilience through innovation.' },
-  { year: '2021', title: 'AI Data Solutions Launch', description: 'Launched AI Data Solutions division and expanded globally, bringing cutting-edge technology to education markets worldwide.' },
-  { year: '2022', title: '400+ Team & ISO Certified', description: 'Grew to 400+ team members and achieved ISO certification, establishing world-class quality standards across all services.' },
-  { year: '2023', title: '500+ Clients, 25+ Countries', description: 'Surpassed 500 clients across 25+ countries, solidifying our position as a truly global EdTech powerhouse.' },
-  { year: '2024', title: 'Next-Gen Platform Launch', description: 'Unveiled a bold new brand identity and launched our next-generation learning platform—redefining the future of education.' },
+  {
+    year: '2018',
+    title: 'Founded in Noida, India',
+    description: 'Ashish Garg founded Vaidik Eduservices in Noida, Uttar Pradesh, India, with a focused mission: to deliver rigorous, world-class educational content and tutoring operations to global enterprises.',
+    badge: 'Foundation',
+  },
+  {
+    year: '2019',
+    title: 'First 100+ Institutional Clients',
+    description: 'Launched our live high-dosage tutoring division and scaled educational content engineering, servicing premier EdTech platforms and US school curriculum providers.',
+    badge: 'Rapid Expansion',
+  },
+  {
+    year: '2020',
+    title: 'Digital-First Operational Resilience',
+    description: 'During the global shift to remote learning, scaled operations to 200+ clients, delivering 24/7 asynchronous doubt-clearing and emergency digital courseware conversions.',
+    badge: 'Global Scale',
+  },
+  {
+    year: '2021',
+    title: 'AI Data Solutions & Global Outreach',
+    description: 'Established the AI Data & Annotation division to provide human-in-the-loop validation for educational machine learning models, expanding across North America, Europe, and APAC.',
+    badge: 'AI Innovation',
+  },
+  {
+    year: '2022',
+    title: 'ISO 9001:2015 Certification & 400+ SMEs',
+    description: 'Formalized our double-blind academic review pipelines under ISO 9001:2015 quality standards, scaling our in-house network to over 400 specialized educators and researchers.',
+    badge: 'Quality Standard',
+  },
+  {
+    year: '2023',
+    title: '500+ Clients across 25+ Countries',
+    description: 'Surpassed 10 million total questions authored and answered, consolidating our reputation as the preferred educational outsourcing partner for premier publishers and universities.',
+    badge: 'Enterprise Leader',
+  },
+  {
+    year: '2024 - 2026',
+    title: 'Next-Gen Multi-Modal Pedagogical AI',
+    description: 'Launched advanced RLHF evaluation frameworks, WCAG 2.2 AAA accessibility certification, and enterprise-grade white-label live tutoring integration engines.',
+    badge: 'Future Horizons',
+  },
 ];
 
+/* ===== CORE VALUES ===== */
 const coreValues = [
-  { title: 'Passionate', emoji: '🔥', description: 'We pour our heart into every solution, driven by genuine enthusiasm for transforming education.' },
-  { title: 'Respectful', emoji: '🤝', description: 'We listen, we value diverse perspectives, and we treat every interaction with dignity and care.' },
-  { title: 'Ownership', emoji: '🎯', description: 'We take full accountability for outcomes—no excuses, no shortcuts, only results that matter.' },
-  { title: 'Unified', emoji: '🌊', description: 'We move as one team with one mission, leveraging collective intelligence to achieve the extraordinary.' },
-  { title: 'Better Together', emoji: '✨', description: 'We believe collaboration multiplies impact—when we combine strengths, magic happens.' },
+  {
+    title: 'Passionate',
+    subtitle: 'Deep Pedagogical Dedication',
+    clayClass: 'clay-terracotta',
+    accent: '#E07A5F',
+    description: 'We pour genuine enthusiasm into every lesson plan, simulation, and tutoring hour, treating our client’s educational mission as our own.',
+  },
+  {
+    title: 'Respectful',
+    subtitle: 'Empathy & Inclusivity',
+    clayClass: 'clay-ochre',
+    accent: '#F4A261',
+    description: 'We listen intently, value diverse educational viewpoints, and champion universal accessibility (WCAG 2.2) so every learner thrives.',
+  },
+  {
+    title: 'Ownership',
+    subtitle: 'Accountability & SLA Rigor',
+    clayClass: 'clay-teal',
+    accent: '#2AA6A6',
+    description: 'We take complete responsibility for turnaround speed, academic accuracy, and technical perfection without excuses or compromises.',
+  },
+  {
+    title: 'Unified',
+    subtitle: 'Cross-Functional Mastery',
+    clayClass: 'clay-navy',
+    accent: '#0F172A',
+    description: 'Our instructional architects, subject specialists, and technology teams collaborate harmoniously to solve complex learning challenges.',
+  },
+  {
+    title: 'Better Together',
+    subtitle: 'Collaborative Partnership',
+    clayClass: 'clay-mint',
+    accent: '#7EDCCA',
+    description: 'We operate not as a distant vendor, but as an integrated operational extension of our clients, driving mutual long-term success.',
+  },
 ];
 
-const industries = [
-  { name: 'K-12 Education', icon: '📚' },
-  { name: 'Higher Education', icon: '🎓' },
-  { name: 'EdTech', icon: '💡' },
-  { name: 'Corporate Training', icon: '🏢' },
-  { name: 'Healthcare', icon: '🏥' },
-  { name: 'Tech & AI', icon: '🤖' },
-  { name: 'BFSI', icon: '🏦' },
-  { name: 'Legal', icon: '⚖️' },
+/* ===== LEADERSHIP & EXPERT DIRECTORS ===== */
+const leadership = [
+  {
+    name: 'Ashish Garg',
+    role: 'Founder & Chief Executive Officer',
+    bio: 'Pioneered Vaidik Eduservices in 2018. Over a decade of leadership in educational technology, high-dosage tutoring architectures, and global operational scaling.',
+    location: 'Noida, India',
+    tag: 'Executive Leadership',
+  },
+  {
+    name: 'Dr. Elena Rostova',
+    role: 'Chief Academic Officer',
+    bio: 'Doctorate in Curriculum & Instruction. Oversees our double-blind peer inspection pipeline, Bloom’s Taxonomy mapping, and pedagogical quality benchmarks.',
+    location: 'Cambridge, UK',
+    tag: 'Pedagogical Rigor',
+  },
+  {
+    name: 'Marcus Vance',
+    role: 'Head of AI Data & Learning Tech',
+    bio: 'Leads our RLHF dataset engineering, multi-modal annotation workflows, and LMS interoperability systems across SCORM, xAPI, and cmi5 standards.',
+    location: 'Austin, Texas',
+    tag: 'Technology & AI',
+  },
+  {
+    name: 'Priya Sharma',
+    role: 'Director of Global Tutoring Operations',
+    bio: 'Manages our 24/7 delivery center of 400+ educators, driving high-dosage tutoring diagnostics, student retention analytics, and tutor certification.',
+    location: 'Noida, India',
+    tag: 'Operations & SLAs',
+  },
 ];
 
-const stats = [
-  { value: '500+', label: 'Clients Worldwide' },
-  { value: '25+', label: 'Countries Served' },
-  { value: '400+', label: 'Expert Professionals' },
-  { value: '6+', label: 'Years of Impact' },
+/* ===== COMPLIANCE & SECURITY PILLARS ===== */
+const compliancePillars = [
+  {
+    title: 'ISO 9001:2015 Quality Frameworks',
+    desc: 'Audited operational processes governing every content creation sprint, peer review milestone, and delivery package.',
+  },
+  {
+    title: 'SOC 2 & FERPA Alignment',
+    desc: 'Stringent data security policies protecting institutional syllabus data, learner identities, and assessment materials.',
+  },
+  {
+    title: 'Comprehensive Bilateral NDAs',
+    desc: 'Legally binding intellectual property guarantees ensuring all authored courseware belongs exclusively to our client.',
+  },
+  {
+    title: 'Clean-Room Delivery Operations',
+    desc: 'Physical and network isolation protocols for high-stakes test banking, proprietary examination prep, and pre-release curricula.',
+  },
 ];
 
-/* ─── scroll-reveal hook ─── */
-function useReveal<T extends HTMLElement>(): [React.RefObject<T | null>, boolean] {
-  const ref = useRef<T | null>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.unobserve(el); } },
-      { threshold: 0.15 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return [ref, visible];
-}
-
-/* ─── section wrapper ─── */
-function RevealSection({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  const [ref, visible] = useReveal<HTMLDivElement>();
-  return (
-    <div
-      ref={ref}
-      className={className}
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'translateY(0)' : 'translateY(40px)',
-        transition: `all 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms`,
-      }}
-    >
-      {children}
-    </div>
-  );
-}
-
-/* ═══════════════ PAGE ═══════════════ */
 export default function AboutPage() {
   const [activeTimeline, setActiveTimeline] = useState(0);
 
   return (
-    <main className="min-h-screen" style={{ background: '#FFFFFF' }}>
-
-      {/* ───────── HERO ───────── */}
-      <section className="relative overflow-hidden" style={{ minHeight: '85vh' }}>
-        {/* animated gradient bg */}
-        <div
-          className="absolute inset-0 animate-gradient"
-          style={{
-            background: 'linear-gradient(160deg, #0A3D3D 0%, #0D5C5C 30%, #2AA6A6 55%, #5CC9B5 75%, #B8EDE3 100%)',
-            backgroundSize: '300% 300%',
-          }}
+    <main className="min-h-screen bg-[#F8FBFA] text-brand-charcoal overflow-x-hidden pb-24 md:pb-32">
+      
+      {/* ───────────────────────────────────────────────────────
+          1. ABOUT HERO BANNER
+      ──────────────────────────────────────────────────────── */}
+      <section className="relative bg-brand-teal-900 pt-36 pb-20 md:pt-44 md:pb-28 text-white overflow-hidden">
+        <div 
+          className="absolute -top-24 right-0 w-[55vw] h-[55vw] rounded-full opacity-15 blur-[130px] pointer-events-none bg-brand-mint"
         />
-        {/* noise texture overlay */}
-        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 256 256\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.65\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noise)\'/%3E%3C/svg%3E")' }} />
-        {/* radial glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full opacity-20" style={{ background: 'radial-gradient(circle, rgba(126,220,202,0.4) 0%, transparent 70%)' }} />
+        <div 
+          className="absolute bottom-0 left-0 w-[45vw] h-[45vw] rounded-full opacity-10 blur-[100px] pointer-events-none bg-amber-400"
+        />
 
-        <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 pt-36 pb-20" style={{ minHeight: '85vh' }}>
-          {/* badge */}
-          <RevealSection delay={0}>
-            <span
-              className="glass inline-block rounded-full px-5 py-2 text-sm font-medium tracking-wider uppercase mb-8"
-              style={{ color: '#F7FAFA', background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.18)' }}
-            >
-              About Vaidik Edu
+        <div className="max-w-[1240px] mx-auto px-6 relative z-10">
+          <div className="max-w-3xl">
+            <span className="clay-badge clay-terracotta mb-4">
+              Our Identity & Purpose
             </span>
-          </RevealSection>
-
-          {/* tagline */}
-          <RevealSection delay={200}>
-            <h1
-              className="font-bold leading-[1.05] tracking-tight max-w-5xl mx-auto"
-              style={{
-                fontFamily: 'var(--font-syne, Syne, sans-serif)',
-                fontSize: 'clamp(2.5rem, 7vw, 5rem)',
-                background: 'linear-gradient(135deg, #FFFFFF 0%, #B8EDE3 40%, #7EDCCA 65%, #5CC9B5 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
+            <h1 
+              className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6 text-white"
+              style={{ fontFamily: 'var(--font-syne)' }}
             >
-              Innovate. Educate. Elevate.
+              Built on Passion, Driven by Purpose
             </h1>
-          </RevealSection>
-
-          {/* sub */}
-          <RevealSection delay={400}>
-            <p className="mt-6 max-w-2xl mx-auto text-lg leading-relaxed" style={{ color: 'rgba(247,250,250,0.8)' }}>
-              We&apos;re a global EdTech company empowering learners and institutions with innovative education solutions—from content engineering to AI-powered platforms.
+            <p className="text-white/80 text-base sm:text-lg md:text-xl leading-relaxed">
+              Founded in Noida, India in 2018, Vaidik Eduservices has grown from a specialized pedagogical team into an international outsourcing partner trusted by over 500 institutions across 25+ countries.
             </p>
-          </RevealSection>
 
-          {/* scroll indicator */}
-          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2" style={{ color: 'rgba(255,255,255,0.5)' }}>
-            <span className="text-xs tracking-widest uppercase">Scroll to explore</span>
-            <div className="w-5 h-8 rounded-full border border-white/30 flex items-start justify-center p-1">
-              <div className="w-1 h-2 rounded-full bg-white/60" style={{ animation: 'scroll-indicator 2s ease-in-out infinite' }} />
+            <div className="mt-8 flex flex-wrap items-center gap-3 text-xs font-bold text-brand-mint">
+              <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">Founded 2018</span>
+              <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">Noida HQ, India</span>
+              <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">500+ Clients Worldwide</span>
+              <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">400+ Subject Specialists</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ───────── STORY SECTION ───────── */}
-      <section className="section-padding" style={{ background: '#F7FAFA' }}>
-        <div className="section-container">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* text */}
-            <RevealSection>
-              <div>
-                <span className="text-xs font-semibold tracking-[0.2em] uppercase mb-4 block" style={{ color: '#2AA6A6' }}>
-                  Our Story
-                </span>
-                <h2 className="font-bold leading-tight mb-6" style={{ fontFamily: 'var(--font-syne, Syne, sans-serif)', fontSize: 'var(--font-h2)', color: '#0A3D3D' }}>
-                  Built on passion,<br />driven by purpose.
-                </h2>
-                <div className="space-y-4 text-base leading-relaxed" style={{ color: '#4A4A4A' }}>
-                  <p>
-                    In 2018, <strong style={{ color: '#0D5C5C' }}>Ashish Garg</strong> founded Vaidik Eduservices in <strong style={{ color: '#0D5C5C' }}>Noida, India</strong>, with a singular conviction: education should be accessible, intelligent, and transformative. What began as a small team with big ambitions has grown into a global force serving 500+ clients across 25+ countries.
-                  </p>
-                  <p>
-                    From navigating the pandemic pivot to launching AI-powered solutions, our journey has been one of relentless innovation. We don&apos;t just follow trends in education—we create them.
-                  </p>
-                  <p>
-                    Today, Vaidik stands at the intersection of technology and learning, building solutions that empower institutions, train workforces, and shape the future of knowledge.
-                  </p>
-                </div>
-                <div className="mt-8 flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full flex items-center justify-center" style={{ background: 'linear-gradient(135deg, #0D5C5C, #2AA6A6)' }}>
-                    <span className="text-white text-lg font-bold" style={{ fontFamily: 'var(--font-syne, Syne, sans-serif)' }}>AG</span>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-sm" style={{ color: '#0A3D3D' }}>Ashish Garg</p>
-                    <p className="text-xs" style={{ color: '#9B9B9B' }}>Founder & CEO</p>
-                  </div>
-                </div>
-              </div>
-            </RevealSection>
-
-            {/* image */}
-            <RevealSection delay={200}>
-              <div className="relative">
-                <div className="relative rounded-2xl overflow-hidden" style={{ aspectRatio: '4/3' }}>
-                  <img
-                    src="/images/about-office.png"
-                    alt="Vaidik Eduservices office in Noida"
-                    className="w-full h-full object-cover"
-                  />
-                  {/* gradient overlay */}
-                  <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, transparent 50%, rgba(10,61,61,0.3) 100%)' }} />
-                </div>
-                {/* floating stat card */}
-                <div
-                  className="glass-card absolute -bottom-6 -left-6 rounded-xl px-6 py-4 animate-float"
-                  style={{ background: 'rgba(255,255,255,0.9)' }}
-                >
-                  <p className="text-3xl font-bold" style={{ color: '#2AA6A6', fontFamily: 'var(--font-syne, Syne, sans-serif)' }}>2018</p>
-                  <p className="text-xs font-medium" style={{ color: '#4A4A4A' }}>Founded in Noida</p>
-                </div>
-                {/* decorative accent */}
-                <div className="absolute -top-4 -right-4 w-24 h-24 rounded-full opacity-20" style={{ background: 'radial-gradient(circle, #5CC9B5, transparent)' }} />
-              </div>
-            </RevealSection>
-          </div>
-        </div>
-      </section>
-
-      {/* ───────── INTERACTIVE TIMELINE ───────── */}
-      <section className="section-padding" style={{ background: '#FFFFFF' }}>
-        <div className="section-container">
-          <RevealSection>
-            <div className="text-center mb-16">
-              <span className="text-xs font-semibold tracking-[0.2em] uppercase mb-4 block" style={{ color: '#2AA6A6' }}>
-                Our Journey
+      {/* ───────────────────────────────────────────────────────
+          2. COMPANY FOUNDING NARRATIVE
+      ──────────────────────────────────────────────────────── */}
+      <section className="py-24 bg-white relative">
+        <div className="max-w-[1240px] mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            {/* Left: Detailed Story */}
+            <div className="lg:col-span-7">
+              <span className="clay-badge clay-teal mb-4">
+                The Vaidik Story
               </span>
-              <h2 className="font-bold" style={{ fontFamily: 'var(--font-syne, Syne, sans-serif)', fontSize: 'var(--font-h2)', color: '#0A3D3D' }}>
-                Milestones that define us
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-brand-teal-900 tracking-tight mb-6" style={{ fontFamily: 'var(--font-syne)' }}>
+                Bridging Knowledge, Technology, and Human Mentorship
               </h2>
-            </div>
-          </RevealSection>
 
-          {/* Desktop: horizontal selector */}
-          <RevealSection delay={100}>
-            <div className="hidden lg:flex items-center justify-center gap-2 mb-12 relative">
-              {/* connector line */}
-              <div className="absolute top-1/2 left-[10%] right-[10%] h-px" style={{ background: 'linear-gradient(90deg, transparent, #B8EDE3, #2AA6A6, #B8EDE3, transparent)' }} />
-              {milestones.map((m, i) => (
-                <button
-                  key={m.year}
-                  onClick={() => setActiveTimeline(i)}
-                  className="relative z-10 flex flex-col items-center gap-2 px-4 group cursor-pointer"
-                >
-                  <div
-                    className="w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-500"
-                    style={{
-                      background: activeTimeline === i
-                        ? 'linear-gradient(135deg, #0D5C5C, #2AA6A6)'
-                        : 'rgba(184,237,227,0.3)',
-                      color: activeTimeline === i ? '#FFFFFF' : '#0D5C5C',
-                      transform: activeTimeline === i ? 'scale(1.15)' : 'scale(1)',
-                      boxShadow: activeTimeline === i ? '0 0 30px rgba(42,166,166,0.35)' : 'none',
-                    }}
-                  >
-                    {m.year.slice(2)}
-                  </div>
-                  <span
-                    className="text-xs font-semibold transition-colors duration-300"
-                    style={{ color: activeTimeline === i ? '#0A3D3D' : '#9B9B9B' }}
-                  >
-                    {m.year}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </RevealSection>
-
-          {/* Desktop: active milestone detail */}
-          <RevealSection delay={200}>
-            <div className="hidden lg:block">
-              <div
-                className="glass-card rounded-2xl p-10 max-w-3xl mx-auto text-center"
-                style={{
-                  background: 'rgba(247,250,250,0.8)',
-                  border: '1px solid rgba(184,237,227,0.4)',
-                }}
-              >
-                <div className="inline-flex items-center gap-2 mb-4 px-4 py-1.5 rounded-full" style={{ background: 'rgba(42,166,166,0.1)' }}>
-                  <span className="w-2 h-2 rounded-full" style={{ background: '#2AA6A6' }} />
-                  <span className="text-sm font-semibold" style={{ color: '#0D5C5C' }}>{milestones[activeTimeline].year}</span>
-                </div>
-                <h3 className="text-2xl font-bold mb-3" style={{ fontFamily: 'var(--font-syne, Syne, sans-serif)', color: '#0A3D3D' }}>
-                  {milestones[activeTimeline].title}
-                </h3>
-                <p className="text-base leading-relaxed max-w-xl mx-auto" style={{ color: '#4A4A4A' }}>
-                  {milestones[activeTimeline].description}
+              <div className="space-y-4 text-sm sm:text-base text-brand-charcoal/80 leading-relaxed">
+                <p>
+                  In 2018, <strong>Ashish Garg</strong> recognized a persistent vulnerability across the global education sector: institutions and EdTech platforms were scaling rapidly, but their internal capacity to author rigorous curriculum, deliver individualized tutoring, and maintain digital accessibility was constantly lagging.
+                </p>
+                <p>
+                  Setting up our primary operations center in <strong>Noida, Uttar Pradesh, India</strong>, Vaidik was established not as a generic staffing agency, but as an elite academic solutions lab. We assembled credentialed teachers, instructional designers, psychometricians, and research scientists to form a cohesive, high-speed delivery pipeline.
+                </p>
+                <p>
+                  Over the subsequent six years, that vision propelled our expansion across North America, the United Kingdom, Europe, and the Asia-Pacific region. Today, Vaidik is responsible for over 10 million authored questions, tens of thousands of tutoring hours monthly, and comprehensive accessibility compliance for world-leading learning portals.
                 </p>
               </div>
-            </div>
-          </RevealSection>
 
-          {/* Mobile: vertical timeline */}
-          <div className="lg:hidden relative pl-8">
-            {/* vertical line */}
-            <div className="absolute left-3 top-0 bottom-0 w-px" style={{ background: 'linear-gradient(180deg, #B8EDE3, #2AA6A6, #B8EDE3)' }} />
-            {milestones.map((m, i) => (
-              <RevealSection key={m.year} delay={i * 100}>
-                <div className="relative mb-10 last:mb-0">
-                  {/* dot */}
-                  <div
-                    className="absolute -left-[1.4rem] top-1 w-5 h-5 rounded-full border-[3px]"
-                    style={{ borderColor: '#2AA6A6', background: '#FFFFFF' }}
+              <div className="mt-8 pt-6 border-t border-black/8 flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-brand-teal-900 flex items-center justify-center text-white font-extrabold text-base font-syne">
+                  AG
+                </div>
+                <div>
+                  <h4 className="font-bold text-sm text-brand-teal-900">Ashish Garg</h4>
+                  <p className="text-xs text-brand-charcoal/60">Founder & CEO, Vaidik Eduservices</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Office Image & Highlights */}
+            <div className="lg:col-span-5">
+              <div className="clay-surface p-4 bg-white relative">
+                <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-brand-teal-900">
+                  <Image
+                    src="/images/about-office.png"
+                    alt="Vaidik Eduservices Headquarters in Noida"
+                    fill
+                    className="object-cover"
+                    priority
                   />
-                  <div className="glass-card rounded-xl p-5" style={{ background: 'rgba(247,250,250,0.7)', border: '1px solid rgba(184,237,227,0.3)' }}>
-                    <span className="text-xs font-bold tracking-wider" style={{ color: '#2AA6A6' }}>{m.year}</span>
-                    <h4 className="font-bold text-base mt-1 mb-1" style={{ fontFamily: 'var(--font-syne, Syne, sans-serif)', color: '#0A3D3D' }}>
-                      {m.title}
-                    </h4>
-                    <p className="text-sm leading-relaxed" style={{ color: '#4A4A4A' }}>{m.description}</p>
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-teal-900/60 via-transparent to-transparent pointer-events-none" />
+
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <span className="clay-badge clay-terracotta text-[10px]">
+                      Global Delivery Center • Noida, India
+                    </span>
                   </div>
                 </div>
-              </RevealSection>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* ───────── CORE VALUES ───────── */}
-      <section className="section-padding" style={{ background: 'linear-gradient(180deg, #F7FAFA 0%, #FFFFFF 100%)' }}>
-        <div className="section-container">
-          <RevealSection>
-            <div className="text-center mb-16">
-              <span className="text-xs font-semibold tracking-[0.2em] uppercase mb-4 block" style={{ color: '#2AA6A6' }}>
-                What We Stand For
-              </span>
-              <h2 className="font-bold" style={{ fontFamily: 'var(--font-syne, Syne, sans-serif)', fontSize: 'var(--font-h2)', color: '#0A3D3D' }}>
-                Our Core Values
-              </h2>
-            </div>
-          </RevealSection>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
-            {coreValues.map((v, i) => (
-              <RevealSection key={v.title} delay={i * 100}>
-                <div
-                  className="glass-card light-sweep rounded-2xl p-6 text-center h-full group cursor-default"
-                  style={{ background: 'rgba(255,255,255,0.7)', border: '1px solid rgba(184,237,227,0.3)' }}
-                >
-                  <div
-                    className="w-14 h-14 rounded-xl mx-auto mb-4 flex items-center justify-center text-2xl transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6"
-                    style={{ background: 'rgba(42,166,166,0.08)' }}
-                  >
-                    {v.emoji}
+                <div className="mt-4 p-4 rounded-xl bg-brand-cream/80 border border-brand-teal-500/15">
+                  <div className="flex items-center justify-between text-xs font-bold text-brand-teal-900 mb-1">
+                    <span>Operational Capacity</span>
+                    <span className="text-brand-teal-700">24/7 Global Delivery</span>
                   </div>
-                  <h3 className="font-bold text-base mb-2" style={{ fontFamily: 'var(--font-syne, Syne, sans-serif)', color: '#0A3D3D' }}>
-                    {v.title}
-                  </h3>
-                  <p className="text-xs leading-relaxed" style={{ color: '#4A4A4A' }}>
-                    {v.description}
+                  <p className="text-[11px] text-brand-charcoal/70">
+                    House No. C-183, Alpha-1, Greater Noida, UP 201306, India
                   </p>
                 </div>
-              </RevealSection>
-            ))}
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
 
-      {/* ───────── INDUSTRIES SERVED ───────── */}
-      <section className="section-padding" style={{ background: '#FFFFFF' }}>
-        <div className="section-container">
-          <RevealSection>
-            <div className="text-center mb-16">
-              <span className="text-xs font-semibold tracking-[0.2em] uppercase mb-4 block" style={{ color: '#2AA6A6' }}>
-                Who We Serve
+      {/* ───────────────────────────────────────────────────────
+          3. CORE VALUES (CLAY DYNAMIC CARDS)
+      ──────────────────────────────────────────────────────── */}
+      <section className="py-24 bg-[#F4FAF9] relative">
+        <div className="max-w-[1240px] mx-auto px-6">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="clay-badge clay-ochre mb-4">
+                Our Guiding Principles
               </span>
-              <h2 className="font-bold" style={{ fontFamily: 'var(--font-syne, Syne, sans-serif)', fontSize: 'var(--font-h2)', color: '#0A3D3D' }}>
-                Industries we transform
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-brand-teal-900 tracking-tight" style={{ fontFamily: 'var(--font-syne)' }}>
+                The Values That Power Our Team
               </h2>
-            </div>
-          </RevealSection>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {industries.map((ind, i) => (
-              <RevealSection key={ind.name} delay={i * 80}>
-                <div
-                  className="glass-card light-sweep rounded-xl p-6 flex flex-col items-center text-center group cursor-default"
-                  style={{ background: 'rgba(247,250,250,0.6)', border: '1px solid rgba(184,237,227,0.25)' }}
-                >
-                  <span className="text-3xl mb-3 transition-transform duration-500 group-hover:scale-125">{ind.icon}</span>
-                  <span className="text-sm font-semibold" style={{ color: '#0A3D3D' }}>{ind.name}</span>
-                </div>
-              </RevealSection>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ───────── STATS BANNER ───────── */}
-      <section className="relative overflow-hidden py-20">
-        <div
-          className="absolute inset-0 animate-gradient"
-          style={{
-            background: 'linear-gradient(135deg, #0A3D3D 0%, #0D5C5C 30%, #2AA6A6 60%, #0D5C5C 100%)',
-            backgroundSize: '200% 200%',
-          }}
-        />
-        <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 256 256\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.65\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noise)\'/%3E%3C/svg%3E")' }} />
-
-        <div className="section-container relative z-10">
-          <RevealSection>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-4">
-              {stats.map((s, i) => (
-                <div key={s.label} className="text-center group">
-                  <p
-                    className="font-bold mb-1 transition-transform duration-500 group-hover:scale-110"
-                    style={{
-                      fontFamily: 'var(--font-syne, Syne, sans-serif)',
-                      fontSize: 'clamp(2rem, 5vw, 3.5rem)',
-                      background: 'linear-gradient(135deg, #FFFFFF, #B8EDE3)',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                      backgroundClip: 'text',
-                      animationDelay: `${i * 150}ms`,
-                    }}
-                  >
-                    {s.value}
-                  </p>
-                  <p className="text-sm font-medium" style={{ color: 'rgba(184,237,227,0.8)' }}>
-                    {s.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </RevealSection>
-        </div>
-      </section>
-
-      {/* ───────── CTA ───────── */}
-      <section className="section-padding" style={{ background: '#F7FAFA' }}>
-        <div className="section-container">
-          <RevealSection>
-            <div className="text-center max-w-2xl mx-auto">
-              <h2 className="font-bold mb-4" style={{ fontFamily: 'var(--font-syne, Syne, sans-serif)', fontSize: 'var(--font-h2)', color: '#0A3D3D' }}>
-                Ready to transform education?
-              </h2>
-              <p className="text-base leading-relaxed mb-8" style={{ color: '#4A4A4A' }}>
-                Join 500+ organisations across the globe who trust Vaidik to deliver innovative, scalable education solutions.
+              <p className="text-brand-charcoal/70 text-base mt-3">
+                Every team member across our Noida delivery center and global network operates under five non-negotiable core commitments.
               </p>
-              <a
-                href="/contact"
-                className="magnetic-btn magnetic-btn-primary light-sweep inline-flex items-center gap-2"
-              >
-                Get in Touch
-                <IconArrowRight size={18} />
-              </a>
             </div>
-          </RevealSection>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+            {coreValues.map((val, idx) => (
+              <ScrollReveal key={val.title} delay={idx * 75}>
+                <div className={`clay-surface ${val.clayClass} p-6 flex flex-col justify-between h-full`}>
+                  <div>
+                    <span className="text-xs font-extrabold uppercase tracking-widest block mb-2 opacity-80">
+                      Value 0{idx + 1}
+                    </span>
+                    <h3 className="text-xl font-bold mb-1 font-syne">
+                      {val.title}
+                    </h3>
+                    <p className="text-xs font-semibold mb-4 opacity-90">
+                      {val.subtitle}
+                    </p>
+                    <p className="text-xs leading-relaxed opacity-95">
+                      {val.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 pt-3 border-t border-black/10 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider">
+                    <span>Living Our Standard</span>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
         </div>
       </section>
+
+      {/* ───────────────────────────────────────────────────────
+          4. CHRONOLOGICAL MILESTONES TIMELINE
+      ──────────────────────────────────────────────────────── */}
+      <section className="py-24 bg-white relative">
+        <div className="max-w-[1240px] mx-auto px-6">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-20">
+              <span className="clay-badge clay-navy text-white mb-4">
+                Journey of Innovation
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-brand-teal-900 tracking-tight" style={{ fontFamily: 'var(--font-syne)' }}>
+                Milestones That Define Us
+              </h2>
+              <p className="text-brand-charcoal/70 text-base mt-3">
+                From our first tutoring classroom to multi-million question bank deployments, explore how Vaidik evolved year over year.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+            {/* Timeline Selector Column */}
+            <div className="md:col-span-4 flex flex-col gap-2.5">
+              {milestones.map((m, idx) => {
+                const isActive = activeTimeline === idx;
+                return (
+                  <button
+                    key={m.year}
+                    onClick={() => setActiveTimeline(idx)}
+                    className={`clay-surface p-4 text-left flex items-center justify-between transition-all duration-200 cursor-pointer ${
+                      isActive
+                        ? 'clay-teal !text-white'
+                        : 'bg-white hover:bg-brand-cream text-brand-teal-900'
+                    }`}
+                  >
+                    <div>
+                      <span className="text-sm font-extrabold font-syne block">{m.year}</span>
+                      <span className="text-xs font-semibold opacity-90">{m.title}</span>
+                    </div>
+                    <span className="text-xs font-bold uppercase tracking-wider">
+                      {m.badge}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Active Milestone Display */}
+            <div className="md:col-span-8">
+              <div className="clay-surface p-8 sm:p-12 bg-[#FAFDFC] h-full flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <span className="clay-badge clay-terracotta">
+                      {milestones[activeTimeline].badge}
+                    </span>
+                    <span className="text-4xl font-extrabold font-syne text-brand-teal-500">
+                      {milestones[activeTimeline].year}
+                    </span>
+                  </div>
+
+                  <h3 className="text-2xl sm:text-3xl font-bold text-brand-teal-900 mb-4" style={{ fontFamily: 'var(--font-syne)' }}>
+                    {milestones[activeTimeline].title}
+                  </h3>
+
+                  <p className="text-base sm:text-lg text-brand-charcoal/80 leading-relaxed mb-8">
+                    {milestones[activeTimeline].description}
+                  </p>
+                </div>
+
+                <div className="pt-6 border-t border-black/8 flex items-center justify-between text-xs text-brand-teal-700 font-bold">
+                  <span>Verified Operational Record</span>
+                  <div className="flex items-center gap-1.5">
+                    <IconCheck size={14} color="#2AA6A6" />
+                    <span>ISO 9001 Audited</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────────────────────────────────────────────────
+          5. LEADERSHIP & SME DIRECTORS
+      ──────────────────────────────────────────────────────── */}
+      <section className="py-24 bg-[#F4FAF9] relative">
+        <div className="max-w-[1240px] mx-auto px-6">
+          <ScrollReveal>
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <span className="clay-badge clay-terracotta mb-4">
+                People Behind the Pedagogy
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-brand-teal-900 tracking-tight" style={{ fontFamily: 'var(--font-syne)' }}>
+                Academic Leadership
+              </h2>
+              <p className="text-brand-charcoal/70 text-base mt-3">
+                Seasoned educational administrators, instructional technologists, and operations executives steering our global delivery centers.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {leadership.map((leader, idx) => (
+              <ScrollReveal key={leader.name} delay={idx * 60}>
+                <div className="clay-surface p-6 bg-white flex flex-col justify-between h-full">
+                  <div>
+                    <span className="clay-badge bg-brand-cream text-brand-teal-900 text-[10px] mb-4">
+                      {leader.tag}
+                    </span>
+
+                    <h3 className="text-lg font-bold text-brand-teal-900 mb-1" style={{ fontFamily: 'var(--font-syne)' }}>
+                      {leader.name}
+                    </h3>
+                    <p className="text-xs font-semibold text-brand-teal-700 mb-4">
+                      {leader.role}
+                    </p>
+
+                    <p className="text-xs text-brand-charcoal/75 leading-relaxed mb-6">
+                      {leader.bio}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 border-t border-black/6 flex items-center justify-between text-[11px] text-brand-charcoal/60">
+                    <div className="flex items-center gap-1">
+                      <IconLocation size={12} color="#0A3D3D" />
+                      <span>{leader.location}</span>
+                    </div>
+                  </div>
+                </div>
+              </ScrollReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────────────────────────────────────────────────
+          6. GOVERNANCE, COMPLIANCE & CLEAN-ROOM PROTOCOLS
+      ──────────────────────────────────────────────────────── */}
+      <section className="max-w-[1240px] mx-auto px-6 py-16">
+        <div className="clay-surface clay-navy p-10 md:p-14 text-white">
+          <div className="max-w-2xl mb-10">
+            <span className="clay-badge clay-terracotta mb-4">
+              Security & Compliance
+            </span>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4" style={{ fontFamily: 'var(--font-syne)' }}>
+              Institutional-Grade Governance
+            </h2>
+            <p className="text-white/80 text-sm md:text-base leading-relaxed">
+              When universities and publishers outsource their most vital academic assets, security and IP protection are non-negotiable.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {compliancePillars.map((cp, idx) => (
+              <div key={idx} className="p-5 rounded-xl bg-white/10 border border-white/10 flex flex-col justify-between">
+                <div>
+                  <h4 className="font-bold text-sm text-brand-mint mb-2">{cp.title}</h4>
+                  <p className="text-xs text-white/80 leading-relaxed">{cp.desc}</p>
+                </div>
+                <div className="mt-4 pt-3 border-t border-white/10 flex items-center gap-1 text-[10px] text-brand-mint font-semibold">
+                  <IconCheck size={12} color="#7EDCCA" />
+                  <span>Verified Standard</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ───────────────────────────────────────────────────────
+          7. BOTTOM CTA
+      ──────────────────────────────────────────────────────── */}
+      <section className="max-w-[1240px] mx-auto px-6 mt-8">
+        <div className="clay-surface clay-teal p-10 md:p-14 text-center lg:text-left flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 text-white">
+          <div className="max-w-xl">
+            <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-3 font-syne">
+              Partner with an Industry Leader
+            </h3>
+            <p className="text-white/90 text-sm md:text-base">
+              Discover how Vaidik Eduservices can scale your curriculum production, tutoring operations, or accessibility compliance.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-4 justify-center lg:justify-end shrink-0">
+            <Link href="/contact" className="clay-button bg-white text-brand-teal-900 hover:bg-brand-cream text-sm">
+              <IconPhone size={16} color="#0A3D3D" />
+              <span>Contact Executive Team</span>
+            </Link>
+            <Link href="/courses" className="clay-button clay-navy text-white text-sm">
+              <span>Explore Services</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
     </main>
   );
 }

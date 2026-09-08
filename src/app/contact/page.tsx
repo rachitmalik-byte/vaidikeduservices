@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useEffect, useRef, FormEvent } from 'react';
+import React, { useState, FormEvent } from 'react';
+import ScrollReveal from '@/components/ui/ScrollReveal';
 import {
   IconMail,
   IconPhone,
@@ -8,15 +9,16 @@ import {
   IconLinkedIn,
   IconTwitter,
   IconArrowRight,
+  IconCheck,
 } from '@/components/icons';
 
-/* ─── types ─── */
 interface FormData {
   name: string;
   email: string;
   phone: string;
   company: string;
   service: string;
+  timeline: string;
   message: string;
 }
 
@@ -29,81 +31,45 @@ interface FormErrors {
   message?: string;
 }
 
-/* ─── scroll-reveal hook ─── */
-function useReveal<T extends HTMLElement>(): [React.RefObject<T | null>, boolean] {
-  const ref = useRef<T | null>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.unobserve(el); } },
-      { threshold: 0.15 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return [ref, visible];
-}
-
-function RevealSection({ children, className = '', delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  const [ref, visible] = useReveal<HTMLDivElement>();
-  return (
-    <div
-      ref={ref}
-      className={className}
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'translateY(0)' : 'translateY(40px)',
-        transition: `all 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms`,
-      }}
-    >
-      {children}
-    </div>
-  );
-}
-
-/* ─── data ─── */
 const serviceOptions = [
-  'Content Engineering',
-  'Curriculum Design',
-  'AI Data Solutions',
-  'Online Tutoring',
-  'Assessment & Testing',
-  'Corporate Training',
-  'Custom EdTech Development',
-  'Other',
+  'Online Tutoring Services (High-Dosage)',
+  'Educational Content Solutions & Question Banks',
+  'Instructional Design & E-Learning (Storyline 360)',
+  'Curriculum Development (Common Core / TEKS / GCSE)',
+  'Assessment Development & Psychometrics',
+  'Digital Accessibility Remediation (WCAG 2.2 / VPAT)',
+  'E-Book Publishing (EPUB3 / Prepress)',
+  'AI Training Data Solutions & RLHF Annotation',
+  'Other Custom Academic Outsourcing',
 ];
 
-const contactDetails = [
+const departments = [
   {
-    icon: IconPhone,
-    label: 'Phone',
-    value: '0120-434-6727',
-    href: 'tel:01204346727',
+    name: 'Academic Solutions & RFP Desk',
+    email: 'solutions@vaidikedu.com',
+    desc: 'For new institutional partnerships, RFPs, custom curriculum proposals, and pilot scopes.',
+    response: 'Within 4 Hours',
   },
   {
-    icon: IconMail,
-    label: 'Email',
-    value: 'info@vaidikedu.com',
-    href: 'mailto:info@vaidikedu.com',
+    name: 'Online Tutoring Operations',
+    email: 'tutoring@vaidikedu.com',
+    desc: 'For school district administrators, tutor capacity scheduling, and classroom API integrations.',
+    response: 'Within 2 Hours',
   },
   {
-    icon: IconLocation,
-    label: 'Address',
-    value: 'House No. C-183, Alpha-1,\nNoida, UP 201306, India',
-    href: 'https://maps.google.com/?q=C-183+Alpha-1+Noida+UP+201306',
+    name: 'AI Data & Accessibility Lab',
+    email: 'data-lab@vaidikedu.com',
+    desc: 'For machine learning dataset annotation pipelines and WCAG 2.2 audit remediation.',
+    response: 'Within 4 Hours',
+  },
+  {
+    name: 'Executive & Founder Office',
+    email: 'ashish@vaidikedu.com',
+    desc: 'Direct escalation to Founder & CEO Ashish Garg for enterprise strategic alliances.',
+    response: 'Same Business Day',
   },
 ];
 
-const socialLinks = [
-  { icon: IconLinkedIn, label: 'LinkedIn', href: 'https://linkedin.com/company/vaidikedu' },
-  { icon: IconTwitter, label: 'Twitter / X', href: 'https://twitter.com/vaidikedu' },
-];
-
-/* ═══════════════ PAGE ═══════════════ */
 export default function ContactPage() {
   const [formData, setFormData] = useState<FormData>({
     name: '',
@@ -111,515 +77,376 @@ export default function ContactPage() {
     phone: '',
     company: '',
     service: '',
+    timeline: 'Within 1 Month',
     message: '',
   });
+
   const [errors, setErrors] = useState<FormErrors>({});
-  const [touched, setTouched] = useState<Record<string, boolean>>({});
-  const [submitState, setSubmitState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  /* ─── validation ─── */
-  function validate(data: FormData): FormErrors {
+  const validate = (): boolean => {
     const errs: FormErrors = {};
-    if (!data.name.trim()) errs.name = 'Full name is required';
-    if (!data.email.trim()) errs.email = 'Email is required';
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errs.email = 'Enter a valid email';
-    if (!data.company.trim()) errs.company = 'Company name is required';
-    if (!data.service) errs.service = 'Please select a service';
-    if (!data.message.trim()) errs.message = 'Message is required';
-    else if (data.message.trim().length < 10) errs.message = 'Please write at least 10 characters';
-    return errs;
-  }
-
-  function handleChange(field: keyof FormData, value: string) {
-    const next = { ...formData, [field]: value };
-    setFormData(next);
-    if (touched[field]) {
-      setErrors(validate(next));
+    if (!formData.name.trim()) errs.name = 'Full name is required';
+    if (!formData.email.trim()) {
+      errs.email = 'Institutional email is required';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      errs.email = 'Please enter a valid email address';
     }
-  }
+    if (!formData.company.trim()) errs.company = 'Institution or company name is required';
+    if (!formData.service) errs.service = 'Please select a primary service interest';
+    if (!formData.message.trim()) errs.message = 'Please provide details about your project';
 
-  function handleBlur(field: keyof FormData) {
-    setTouched((prev) => ({ ...prev, [field]: true }));
-    setErrors(validate(formData));
-  }
-
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    const allTouched: Record<string, boolean> = {};
-    (Object.keys(formData) as (keyof FormData)[]).forEach((k) => { allTouched[k] = true; });
-    setTouched(allTouched);
-
-    const errs = validate(formData);
     setErrors(errs);
-    if (Object.keys(errs).length > 0) return;
+    return Object.keys(errs).length === 0;
+  };
 
-    setSubmitState('sending');
-    // Simulate network call
-    await new Promise((r) => setTimeout(r, 1800));
-    setSubmitState('success');
-  }
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!validate()) return;
 
-  /* ─── input classes helper ─── */
-  function inputStyle(field: keyof FormData) {
-    const hasError = touched[field] && errors[field];
-    return {
-      borderColor: hasError ? '#ef4444' : 'rgba(184,237,227,0.4)',
-      boxShadow: hasError ? '0 0 0 3px rgba(239,68,68,0.08)' : 'none',
-    };
-  }
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      setSubmitted(true);
+    }, 1200);
+  };
 
   return (
-    <main className="min-h-screen" style={{ background: '#FFFFFF' }}>
-
-      {/* ───────── HERO ───────── */}
-      <section className="relative overflow-hidden" style={{ minHeight: '45vh' }}>
-        <div
-          className="absolute inset-0 animate-gradient"
-          style={{
-            background: 'linear-gradient(160deg, #0A3D3D 0%, #0D5C5C 35%, #2AA6A6 65%, #5CC9B5 100%)',
-            backgroundSize: '300% 300%',
-          }}
+    <main className="min-h-screen bg-[#F8FBFA] text-brand-charcoal pb-24 md:pb-32 overflow-x-hidden">
+      
+      {/* ───────────────────────────────────────────────────────
+          1. CONTACT HERO
+      ──────────────────────────────────────────────────────── */}
+      <section className="relative bg-brand-teal-900 pt-36 pb-20 md:pt-44 md:pb-24 text-white overflow-hidden">
+        <div 
+          className="absolute -top-20 right-0 w-[50vw] h-[50vw] rounded-full opacity-15 blur-[120px] pointer-events-none bg-brand-mint"
         />
-        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 256 256\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.65\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noise)\'/%3E%3C/svg%3E")' }} />
-        <div className="absolute top-1/2 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-15" style={{ background: 'radial-gradient(circle, rgba(126,220,202,0.5) 0%, transparent 70%)' }} />
+        <div 
+          className="absolute bottom-0 left-0 w-[40vw] h-[40vw] rounded-full opacity-10 blur-[100px] pointer-events-none bg-amber-400"
+        />
 
-        <div className="relative z-10 flex flex-col items-center justify-center text-center px-6 pt-32 pb-14" style={{ minHeight: '45vh' }}>
-          <RevealSection>
-            <span
-              className="inline-block rounded-full px-5 py-2 text-sm font-medium tracking-wider uppercase mb-6"
-              style={{ color: '#F7FAFA', background: 'rgba(255,255,255,0.12)', border: '1px solid rgba(255,255,255,0.18)' }}
-            >
-              Contact Us
+        <div className="max-w-[1240px] mx-auto px-6 relative z-10">
+          <div className="max-w-3xl">
+            <span className="clay-badge clay-terracotta mb-4">
+              Enterprise Consultation
             </span>
-          </RevealSection>
-          <RevealSection delay={150}>
-            <h1
-              className="font-bold leading-tight max-w-3xl"
-              style={{
-                fontFamily: 'var(--font-syne, Syne, sans-serif)',
-                fontSize: 'clamp(2rem, 5vw, 3.5rem)',
-                background: 'linear-gradient(135deg, #FFFFFF 0%, #B8EDE3 50%, #7EDCCA 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text',
-              }}
+            <h1 
+              className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6 text-white"
+              style={{ fontFamily: 'var(--font-syne)' }}
             >
-              Let&apos;s build something extraordinary together
+              Start Your Educational Partnership
             </h1>
-          </RevealSection>
-          <RevealSection delay={300}>
-            <p className="mt-4 max-w-xl text-base leading-relaxed" style={{ color: 'rgba(247,250,250,0.75)' }}>
-              Whether you&apos;re exploring a partnership, need a custom solution, or just want to say hello—we&apos;d love to hear from you.
+            <p className="text-white/80 text-base sm:text-lg md:text-xl leading-relaxed">
+              Connect with our solutions architects at our Noida global headquarters. We will prepare a detailed operational feasibility review, delivery schedule, and pricing structure tailored to your institution.
             </p>
-          </RevealSection>
-        </div>
-      </section>
 
-      {/* ───────── MAIN CONTENT ───────── */}
-      <section className="section-padding" style={{ background: '#F7FAFA' }}>
-        <div className="section-container">
-          <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
-
-            {/* ─── FORM (3 cols) ─── */}
-            <RevealSection className="lg:col-span-3">
-              <div
-                className="rounded-2xl p-8 md:p-10"
-                style={{
-                  background: 'rgba(255,255,255,0.85)',
-                  backdropFilter: 'blur(16px)',
-                  border: '1px solid rgba(184,237,227,0.3)',
-                  boxShadow: '0 4px 24px rgba(10,61,61,0.06)',
-                }}
-              >
-                {submitState === 'success' ? (
-                  /* success state */
-                  <div className="flex flex-col items-center justify-center text-center py-16">
-                    <div
-                      className="w-20 h-20 rounded-full flex items-center justify-center mb-6"
-                      style={{ background: 'rgba(42,166,166,0.1)' }}
-                    >
-                      <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
-                        <polyline points="8,18 15,25 28,11" stroke="#2AA6A6" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </div>
-                    <h3 className="text-xl font-bold mb-2" style={{ fontFamily: 'var(--font-syne, Syne, sans-serif)', color: '#0A3D3D' }}>
-                      Message Sent Successfully!
-                    </h3>
-                    <p className="text-sm mb-6" style={{ color: '#4A4A4A' }}>
-                      Thank you for reaching out. Our team will get back to you within 24 hours.
-                    </p>
-                    <button
-                      onClick={() => {
-                        setSubmitState('idle');
-                        setFormData({ name: '', email: '', phone: '', company: '', service: '', message: '' });
-                        setTouched({});
-                        setErrors({});
-                      }}
-                      className="magnetic-btn magnetic-btn-primary light-sweep text-sm"
-                    >
-                      Send Another Message
-                    </button>
-                  </div>
-                ) : (
-                  /* form */
-                  <form onSubmit={handleSubmit} noValidate>
-                    <h2 className="text-lg font-bold mb-6" style={{ fontFamily: 'var(--font-syne, Syne, sans-serif)', color: '#0A3D3D' }}>
-                      Send us a message
-                    </h2>
-
-                    <div className="grid sm:grid-cols-2 gap-5 mb-5">
-                      {/* Full Name */}
-                      <div>
-                        <label className="block text-xs font-semibold mb-1.5 tracking-wide uppercase" style={{ color: '#0D5C5C' }}>
-                          Full Name <span style={{ color: '#ef4444' }}>*</span>
-                        </label>
-                        <input
-                          type="text"
-                          value={formData.name}
-                          onChange={(e) => handleChange('name', e.target.value)}
-                          onBlur={() => handleBlur('name')}
-                          placeholder="Jane Smith"
-                          className="w-full rounded-lg px-4 py-3 text-sm outline-none transition-all duration-300 focus:ring-2"
-                          style={{
-                            background: '#F7FAFA',
-                            border: '1.5px solid',
-                            ...inputStyle('name'),
-                            color: '#1A1A1A',
-                          }}
-                        />
-                        {touched.name && errors.name && (
-                          <p className="text-xs mt-1 font-medium" style={{ color: '#ef4444' }}>{errors.name}</p>
-                        )}
-                      </div>
-
-                      {/* Email */}
-                      <div>
-                        <label className="block text-xs font-semibold mb-1.5 tracking-wide uppercase" style={{ color: '#0D5C5C' }}>
-                          Email Address <span style={{ color: '#ef4444' }}>*</span>
-                        </label>
-                        <input
-                          type="email"
-                          value={formData.email}
-                          onChange={(e) => handleChange('email', e.target.value)}
-                          onBlur={() => handleBlur('email')}
-                          placeholder="jane@company.com"
-                          className="w-full rounded-lg px-4 py-3 text-sm outline-none transition-all duration-300 focus:ring-2"
-                          style={{
-                            background: '#F7FAFA',
-                            border: '1.5px solid',
-                            ...inputStyle('email'),
-                            color: '#1A1A1A',
-                          }}
-                        />
-                        {touched.email && errors.email && (
-                          <p className="text-xs mt-1 font-medium" style={{ color: '#ef4444' }}>{errors.email}</p>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="grid sm:grid-cols-2 gap-5 mb-5">
-                      {/* Phone */}
-                      <div>
-                        <label className="block text-xs font-semibold mb-1.5 tracking-wide uppercase" style={{ color: '#0D5C5C' }}>
-                          Phone <span className="font-normal normal-case" style={{ color: '#9B9B9B' }}>(optional)</span>
-                        </label>
-                        <input
-                          type="tel"
-                          value={formData.phone}
-                          onChange={(e) => handleChange('phone', e.target.value)}
-                          placeholder="+91 98765 43210"
-                          className="w-full rounded-lg px-4 py-3 text-sm outline-none transition-all duration-300 focus:ring-2"
-                          style={{
-                            background: '#F7FAFA',
-                            border: '1.5px solid rgba(184,237,227,0.4)',
-                            color: '#1A1A1A',
-                          }}
-                        />
-                      </div>
-
-                      {/* Company */}
-                      <div>
-                        <label className="block text-xs font-semibold mb-1.5 tracking-wide uppercase" style={{ color: '#0D5C5C' }}>
-                          Company <span style={{ color: '#ef4444' }}>*</span>
-                        </label>
-                        <input
-                          type="text"
-                          value={formData.company}
-                          onChange={(e) => handleChange('company', e.target.value)}
-                          onBlur={() => handleBlur('company')}
-                          placeholder="Acme Inc."
-                          className="w-full rounded-lg px-4 py-3 text-sm outline-none transition-all duration-300 focus:ring-2"
-                          style={{
-                            background: '#F7FAFA',
-                            border: '1.5px solid',
-                            ...inputStyle('company'),
-                            color: '#1A1A1A',
-                          }}
-                        />
-                        {touched.company && errors.company && (
-                          <p className="text-xs mt-1 font-medium" style={{ color: '#ef4444' }}>{errors.company}</p>
-                        )}
-                      </div>
-                    </div>
-
-                    {/* Service Interest */}
-                    <div className="mb-5">
-                      <label className="block text-xs font-semibold mb-1.5 tracking-wide uppercase" style={{ color: '#0D5C5C' }}>
-                        Service Interest <span style={{ color: '#ef4444' }}>*</span>
-                      </label>
-                      <div className="relative">
-                        <select
-                          value={formData.service}
-                          onChange={(e) => handleChange('service', e.target.value)}
-                          onBlur={() => handleBlur('service')}
-                          className="w-full rounded-lg px-4 py-3 text-sm outline-none transition-all duration-300 appearance-none cursor-pointer focus:ring-2"
-                          style={{
-                            background: '#F7FAFA',
-                            border: '1.5px solid',
-                            ...inputStyle('service'),
-                            color: formData.service ? '#1A1A1A' : '#9B9B9B',
-                          }}
-                        >
-                          <option value="" disabled>Select a service...</option>
-                          {serviceOptions.map((opt) => (
-                            <option key={opt} value={opt}>{opt}</option>
-                          ))}
-                        </select>
-                        {/* chevron */}
-                        <svg className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" width="16" height="16" viewBox="0 0 16 16" fill="none">
-                          <path d="M4 6L8 10L12 6" stroke="#9B9B9B" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
-                      </div>
-                      {touched.service && errors.service && (
-                        <p className="text-xs mt-1 font-medium" style={{ color: '#ef4444' }}>{errors.service}</p>
-                      )}
-                    </div>
-
-                    {/* Message */}
-                    <div className="mb-8">
-                      <label className="block text-xs font-semibold mb-1.5 tracking-wide uppercase" style={{ color: '#0D5C5C' }}>
-                        Message <span style={{ color: '#ef4444' }}>*</span>
-                      </label>
-                      <textarea
-                        value={formData.message}
-                        onChange={(e) => handleChange('message', e.target.value)}
-                        onBlur={() => handleBlur('message')}
-                        placeholder="Tell us about your project, goals, or any questions you have..."
-                        rows={5}
-                        className="w-full rounded-lg px-4 py-3 text-sm outline-none transition-all duration-300 resize-none focus:ring-2"
-                        style={{
-                          background: '#F7FAFA',
-                          border: '1.5px solid',
-                          ...inputStyle('message'),
-                          color: '#1A1A1A',
-                        }}
-                      />
-                      {touched.message && errors.message && (
-                        <p className="text-xs mt-1 font-medium" style={{ color: '#ef4444' }}>{errors.message}</p>
-                      )}
-                    </div>
-
-                    {/* Submit */}
-                    <button
-                      type="submit"
-                      disabled={submitState === 'sending'}
-                      className="magnetic-btn magnetic-btn-primary light-sweep w-full sm:w-auto relative overflow-hidden disabled:opacity-70 disabled:cursor-not-allowed"
-                    >
-                      {submitState === 'sending' ? (
-                        <span className="flex items-center gap-2">
-                          <svg className="animate-spin" width="18" height="18" viewBox="0 0 24 24" fill="none">
-                            <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeDasharray="31.4 31.4" strokeLinecap="round" />
-                          </svg>
-                          Sending...
-                        </span>
-                      ) : (
-                        <span className="flex items-center gap-2">
-                          Send Message
-                          <IconArrowRight size={18} />
-                        </span>
-                      )}
-                    </button>
-                  </form>
-                )}
-              </div>
-            </RevealSection>
-
-            {/* ─── INFO (2 cols) ─── */}
-            <div className="lg:col-span-2 flex flex-col gap-8">
-              {/* contact info cards */}
-              <RevealSection delay={100}>
-                <div className="space-y-4">
-                  <h3 className="text-sm font-bold tracking-[0.15em] uppercase mb-4" style={{ color: '#0A3D3D' }}>
-                    Get in touch
-                  </h3>
-                  {contactDetails.map((item) => {
-                    const Icon = item.icon;
-                    return (
-                      <a
-                        key={item.label}
-                        href={item.href}
-                        target={item.label === 'Address' ? '_blank' : undefined}
-                        rel={item.label === 'Address' ? 'noopener noreferrer' : undefined}
-                        className="glass-card light-sweep flex items-start gap-4 rounded-xl p-5 no-underline group"
-                        style={{ background: 'rgba(255,255,255,0.7)', border: '1px solid rgba(184,237,227,0.3)' }}
-                      >
-                        <div
-                          className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-transform duration-500 group-hover:scale-110"
-                          style={{ background: 'rgba(42,166,166,0.1)', color: '#2AA6A6' }}
-                        >
-                          <Icon size={20} />
-                        </div>
-                        <div>
-                          <p className="text-xs font-semibold uppercase tracking-wider mb-0.5" style={{ color: '#9B9B9B' }}>
-                            {item.label}
-                          </p>
-                          <p className="text-sm font-medium whitespace-pre-line" style={{ color: '#0A3D3D' }}>
-                            {item.value}
-                          </p>
-                        </div>
-                      </a>
-                    );
-                  })}
-                </div>
-              </RevealSection>
-
-              {/* social */}
-              <RevealSection delay={200}>
-                <div>
-                  <h3 className="text-sm font-bold tracking-[0.15em] uppercase mb-4" style={{ color: '#0A3D3D' }}>
-                    Follow Us
-                  </h3>
-                  <div className="flex gap-3">
-                    {socialLinks.map((s) => {
-                      const Icon = s.icon;
-                      return (
-                        <a
-                          key={s.label}
-                          href={s.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={s.label}
-                          className="w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-400 hover:-translate-y-1"
-                          style={{
-                            background: 'rgba(42,166,166,0.08)',
-                            color: '#0D5C5C',
-                            border: '1px solid rgba(184,237,227,0.3)',
-                          }}
-                          onMouseEnter={(e) => {
-                            (e.currentTarget as HTMLElement).style.background = 'linear-gradient(135deg, #0D5C5C, #2AA6A6)';
-                            (e.currentTarget as HTMLElement).style.color = '#FFFFFF';
-                            (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 20px rgba(42,166,166,0.3)';
-                          }}
-                          onMouseLeave={(e) => {
-                            (e.currentTarget as HTMLElement).style.background = 'rgba(42,166,166,0.08)';
-                            (e.currentTarget as HTMLElement).style.color = '#0D5C5C';
-                            (e.currentTarget as HTMLElement).style.boxShadow = 'none';
-                          }}
-                        >
-                          <Icon size={18} />
-                        </a>
-                      );
-                    })}
-                  </div>
-                </div>
-              </RevealSection>
-
-              {/* map placeholder */}
-              <RevealSection delay={300}>
-                <div
-                  className="rounded-2xl overflow-hidden relative"
-                  style={{
-                    aspectRatio: '16/10',
-                    background: 'linear-gradient(145deg, #0A3D3D 0%, #0D5C5C 40%, #2AA6A6 70%, #5CC9B5 100%)',
-                    border: '1px solid rgba(184,237,227,0.3)',
-                  }}
-                >
-                  {/* grid overlay */}
-                  <div
-                    className="absolute inset-0 opacity-[0.07]"
-                    style={{
-                      backgroundImage: `
-                        linear-gradient(rgba(255,255,255,0.3) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255,255,255,0.3) 1px, transparent 1px)
-                      `,
-                      backgroundSize: '40px 40px',
-                    }}
-                  />
-                  {/* pin */}
-                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
-                    <div className="animate-float">
-                      <div
-                        className="w-14 h-14 rounded-full flex items-center justify-center mb-3"
-                        style={{
-                          background: 'rgba(255,255,255,0.15)',
-                          backdropFilter: 'blur(8px)',
-                          border: '1px solid rgba(255,255,255,0.2)',
-                        }}
-                      >
-                        <IconLocation size={24} className="text-white" />
-                      </div>
-                    </div>
-                    <p className="text-sm font-semibold text-white mb-1">
-                      Vaidik Eduservices
-                    </p>
-                    <p className="text-xs text-white/60 max-w-[200px]">
-                      Alpha-1, Noida, Uttar Pradesh 201306, India
-                    </p>
-                    <a
-                      href="https://maps.google.com/?q=C-183+Alpha-1+Noida+UP+201306"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5"
-                      style={{
-                        background: 'rgba(255,255,255,0.15)',
-                        color: '#FFFFFF',
-                        border: '1px solid rgba(255,255,255,0.25)',
-                        backdropFilter: 'blur(8px)',
-                      }}
-                    >
-                      Open in Maps
-                      <IconArrowRight size={14} />
-                    </a>
-                  </div>
-                  {/* pulsing ring */}
-                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full opacity-30 pointer-events-none" style={{ animation: 'pulse-glow 3s ease-in-out infinite', border: '1px solid rgba(255,255,255,0.15)' }} />
-                </div>
-              </RevealSection>
+            <div className="mt-8 flex flex-wrap items-center gap-3 text-xs font-bold text-brand-mint">
+              <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">24-Hour Scope Delivery</span>
+              <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">Dedicated Project Lead</span>
+              <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">Strict Mutual NDA Guaranteed</span>
             </div>
           </div>
         </div>
       </section>
 
-      {/* ───────── BOTTOM BANNER ───────── */}
-      <section className="relative overflow-hidden py-16">
-        <div
-          className="absolute inset-0 animate-gradient"
-          style={{
-            background: 'linear-gradient(135deg, #0A3D3D 0%, #0D5C5C 40%, #2AA6A6 80%, #0D5C5C 100%)',
-            backgroundSize: '200% 200%',
-          }}
-        />
-        <div className="section-container relative z-10 text-center">
-          <RevealSection>
-            <p className="text-sm font-medium mb-2" style={{ color: 'rgba(184,237,227,0.7)' }}>
-              Prefer a quick chat?
-            </p>
-            <h2 className="font-bold text-xl md:text-2xl mb-6" style={{ fontFamily: 'var(--font-syne, Syne, sans-serif)', color: '#FFFFFF' }}>
-              Call us directly at{' '}
-              <a
-                href="tel:01204346727"
-                className="underline decoration-2 underline-offset-4 transition-colors duration-300 hover:no-underline"
-                style={{ color: '#7EDCCA', textDecorationColor: 'rgba(126,220,202,0.4)' }}
-              >
-                0120-434-6727
-              </a>
-            </h2>
-            <p className="text-sm max-w-md mx-auto" style={{ color: 'rgba(184,237,227,0.6)' }}>
-              Our team is available Monday to Friday, 9:00 AM – 6:00 PM IST.
-            </p>
-          </RevealSection>
+      {/* ───────────────────────────────────────────────────────
+          2. MAIN FORM & HEADQUARTERS GRID
+      ──────────────────────────────────────────────────────── */}
+      <section className="max-w-[1240px] mx-auto px-6 -mt-8 relative z-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+          
+          {/* Left Column: Form (7 cols) */}
+          <div className="lg:col-span-7">
+            <div className="clay-surface bg-white p-8 sm:p-12">
+              <span className="clay-badge clay-teal text-[10px] mb-4">
+                Inquiry & Scope Submission
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-teal-900 mb-2" style={{ fontFamily: 'var(--font-syne)' }}>
+                Request an Institutional Proposal
+              </h2>
+              <p className="text-xs text-brand-charcoal/70 mb-8 leading-relaxed">
+                Tell us about your learning platform, curriculum scale, or tutoring requirements. All submissions are covered by our standard non-disclosure policy.
+              </p>
+
+              {submitted ? (
+                <div className="clay-surface clay-teal p-8 text-center text-white my-8">
+                  <div className="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-4">
+                    <IconCheck size={28} color="#FFFFFF" />
+                  </div>
+                  <h3 className="text-2xl font-bold font-syne mb-2">Proposal Request Received</h3>
+                  <p className="text-xs text-white/90 leading-relaxed max-w-md mx-auto">
+                    Thank you for reaching out. Our Senior Solutions Lead in Noida will review your requirements and follow up with a customized scope outline within 4 business hours.
+                  </p>
+                  <button
+                    onClick={() => { setSubmitted(false); setFormData({ name: '', email: '', phone: '', company: '', service: '', timeline: 'Within 1 Month', message: '' }); }}
+                    className="clay-button bg-white text-brand-teal-900 text-xs font-bold mt-6"
+                  >
+                    Submit Another Inquiry
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  
+                  {/* Name & Email */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-xs font-bold text-brand-teal-900 uppercase tracking-wider mb-2">
+                        Full Name *
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        placeholder="Dr. Jordan Bennett"
+                        className={`w-full p-3.5 rounded-xl border text-xs font-medium text-brand-charcoal focus:outline-none transition-colors ${
+                          errors.name ? 'border-red-500 bg-red-50/20' : 'border-black/15 bg-white focus:border-brand-teal-500'
+                        }`}
+                      />
+                      {errors.name && <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.name}</p>}
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-brand-teal-900 uppercase tracking-wider mb-2">
+                        Work / Institutional Email *
+                      </label>
+                      <input
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="jordan@institution.edu"
+                        className={`w-full p-3.5 rounded-xl border text-xs font-medium text-brand-charcoal focus:outline-none transition-colors ${
+                          errors.email ? 'border-red-500 bg-red-50/20' : 'border-black/15 bg-white focus:border-brand-teal-500'
+                        }`}
+                      />
+                      {errors.email && <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.email}</p>}
+                    </div>
+                  </div>
+
+                  {/* Company & Phone */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-xs font-bold text-brand-teal-900 uppercase tracking-wider mb-2">
+                        Institution or Organization *
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.company}
+                        onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                        placeholder="e.g. Oxford Learning Systems"
+                        className={`w-full p-3.5 rounded-xl border text-xs font-medium text-brand-charcoal focus:outline-none transition-colors ${
+                          errors.company ? 'border-red-500 bg-red-50/20' : 'border-black/15 bg-white focus:border-brand-teal-500'
+                        }`}
+                      />
+                      {errors.company && <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.company}</p>}
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-brand-teal-900 uppercase tracking-wider mb-2">
+                        Phone Number (Optional)
+                      </label>
+                      <input
+                        type="tel"
+                        value={formData.phone}
+                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        placeholder="+1 (555) 019-2834"
+                        className="w-full p-3.5 rounded-xl border border-black/15 bg-white text-xs font-medium text-brand-charcoal focus:outline-none focus:border-brand-teal-500"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Service Dropdown */}
+                  <div>
+                    <label className="block text-xs font-bold text-brand-teal-900 uppercase tracking-wider mb-2">
+                      Primary Service Requirement *
+                    </label>
+                    <select
+                      value={formData.service}
+                      onChange={(e) => setFormData({ ...formData, service: e.target.value })}
+                      className={`w-full p-3.5 rounded-xl border text-xs font-medium text-brand-charcoal focus:outline-none transition-colors ${
+                        errors.service ? 'border-red-500 bg-red-50/20' : 'border-black/15 bg-white focus:border-brand-teal-500'
+                      }`}
+                    >
+                      <option value="">Select Primary Domain...</option>
+                      {serviceOptions.map((opt) => (
+                        <option key={opt} value={opt}>{opt}</option>
+                      ))}
+                    </select>
+                    {errors.service && <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.service}</p>}
+                  </div>
+
+                  {/* Implementation Timeline */}
+                  <div>
+                    <label className="block text-xs font-bold text-brand-teal-900 uppercase tracking-wider mb-2">
+                      Target Launch / Rollout Timeline
+                    </label>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      {['Immediate (1-2 wks)', 'Within 1 Month', 'Next Quarter', 'Exploring Feasibility'].map((time) => (
+                        <button
+                          type="button"
+                          key={time}
+                          onClick={() => setFormData({ ...formData, timeline: time })}
+                          className={`p-2.5 rounded-xl border text-[11px] font-bold text-center transition-all cursor-pointer ${
+                            formData.timeline === time
+                              ? 'bg-brand-teal-800 text-white border-brand-teal-800 shadow-xs'
+                              : 'bg-white text-brand-charcoal/70 border-black/10 hover:bg-brand-cream'
+                          }`}
+                        >
+                          {time}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Scope Details */}
+                  <div>
+                    <label className="block text-xs font-bold text-brand-teal-900 uppercase tracking-wider mb-2">
+                      Project Scope & Specifications *
+                    </label>
+                    <textarea
+                      rows={4}
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      placeholder="Please describe target grade bands, subject disciplines, estimated question count, LMS platforms, or any specific state standards..."
+                      className={`w-full p-3.5 rounded-xl border text-xs font-medium text-brand-charcoal focus:outline-none transition-colors ${
+                        errors.message ? 'border-red-500 bg-red-50/20' : 'border-black/15 bg-white focus:border-brand-teal-500'
+                      }`}
+                    />
+                    {errors.message && <p className="text-red-500 text-[11px] mt-1 font-semibold">{errors.message}</p>}
+                  </div>
+
+                  {/* Submit Button */}
+                  <div className="pt-2">
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="clay-button clay-terracotta text-white w-full sm:w-auto !py-3.5 !px-10 text-xs uppercase tracking-wider font-extrabold cursor-pointer"
+                    >
+                      {loading ? (
+                        <span>Processing Request...</span>
+                      ) : (
+                        <>
+                          <span>Transmit Proposal Request</span>
+                          <IconArrowRight size={14} />
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                </form>
+              )}
+            </div>
+          </div>
+
+          {/* Right Column: Headquarters, Location & Response Matrix (5 cols) */}
+          <div className="lg:col-span-5 space-y-6">
+            
+            {/* Global HQ Card */}
+            <div className="clay-surface bg-white p-7">
+              <span className="clay-badge clay-navy text-white text-[10px] mb-4">
+                Operational Headquarters
+              </span>
+              <h3 className="text-xl font-bold text-brand-teal-900 mb-2" style={{ fontFamily: 'var(--font-syne)' }}>
+                Vaidik Eduservices Private Limited
+              </h3>
+              <p className="text-xs text-brand-charcoal/70 leading-relaxed mb-6">
+                Our main delivery campus is centrally located in Noida, Delhi NCR, India, operating 24 hours daily to maintain seamless coordination with partner institutions across timezones.
+              </p>
+
+              <div className="space-y-4 text-xs">
+                <div className="flex items-start gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-brand-teal-500/10 flex items-center justify-center shrink-0">
+                    <IconLocation size={14} color="#0A3D3D" />
+                  </div>
+                  <div>
+                    <span className="font-bold text-brand-teal-900 block">Registered Campus:</span>
+                    <span className="text-brand-charcoal/75 leading-relaxed">
+                      House No. C-183, Alpha-1, Greater Noida, Gautam Buddha Nagar, Uttar Pradesh 201306, India
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-brand-teal-500/10 flex items-center justify-center shrink-0">
+                    <IconPhone size={14} color="#0A3D3D" />
+                  </div>
+                  <div>
+                    <span className="font-bold text-brand-teal-900 block">Direct Line:</span>
+                    <a href="tel:01204346727" className="text-brand-teal-700 font-semibold hover:underline">
+                      0120-434-6727 / +91-120-434-6727
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-lg bg-brand-teal-500/10 flex items-center justify-center shrink-0">
+                    <IconMail size={14} color="#0A3D3D" />
+                  </div>
+                  <div>
+                    <span className="font-bold text-brand-teal-900 block">General Inquiries:</span>
+                    <a href="mailto:info@vaidikedu.com" className="text-brand-teal-700 font-semibold hover:underline">
+                      info@vaidikedu.com
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* SLA Escalation Matrix */}
+            <div className="clay-surface clay-navy p-7 text-white">
+              <span className="clay-badge clay-ochre text-brand-teal-900 text-[10px] mb-3">
+                Direct Contact Matrix
+              </span>
+              <h4 className="text-lg font-bold font-syne mb-2">
+                Specialized Department Desks
+              </h4>
+              <p className="text-xs text-white/80 leading-relaxed mb-6">
+                Routing directly to specialized department leads accelerates technical scoping and non-disclosure execution.
+              </p>
+
+              <div className="space-y-4">
+                {departments.map((dept) => (
+                  <div key={dept.name} className="p-3.5 rounded-xl bg-white/10 border border-white/10">
+                    <div className="flex items-center justify-between text-xs font-bold mb-1">
+                      <span className="text-brand-mint">{dept.name}</span>
+                      <span className="text-[10px] text-amber-300">{dept.response}</span>
+                    </div>
+                    <p className="text-[11px] text-white/75 leading-tight mb-2">{dept.desc}</p>
+                    <a href={`mailto:${dept.email}`} className="text-xs font-semibold text-white underline hover:text-brand-mint">
+                      {dept.email}
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+
         </div>
       </section>
+
+      {/* ───────────────────────────────────────────────────────
+          3. OFFICE HOURS & TIMEZONE COVERAGE
+      ──────────────────────────────────────────────────────── */}
+      <section className="max-w-[1240px] mx-auto px-6 py-20">
+        <div className="clay-surface bg-white p-8 sm:p-12 text-center max-w-3xl mx-auto">
+          <span className="clay-badge clay-terracotta mb-4">
+            Continuous Operational Coverage
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-bold text-brand-teal-900 mb-3" style={{ fontFamily: 'var(--font-syne)' }}>
+            Serving Clients Across All Global Timezones
+          </h3>
+          <p className="text-xs sm:text-sm text-brand-charcoal/70 leading-relaxed mb-6">
+            While our administrative office operates Monday through Friday from 9:00 AM to 7:00 PM IST, our dedicated tutoring and content production shifts maintain 24/7 continuous cycles covering US Eastern (EST), Pacific (PST), British Summer Time (BST), and Australian Eastern (AEST).
+          </p>
+
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-cream border border-brand-teal-500/20 text-xs font-bold text-brand-teal-800">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span>Delivery Operations Active Now</span>
+          </div>
+        </div>
+      </section>
+
     </main>
   );
 }
