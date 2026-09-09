@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Favicons generated directly from the user's authentic Vaidik logo -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    
+    <!-- SEO: Meta Description -->
+    <meta name="description" content="Vaidik Eduservices is an enterprise B2B educational outsourcing partner providing high-dosage tutoring, curriculum development, instructional design, assessment development, accessibility remediation, and pedagogical AI training data solutions." />
+    <meta name="keywords" content="Education outsourcing, high-dosage tutoring, curriculum development, instructional design, assessment banking, WCAG 2.2 accessibility, e-book publishing, AI data solutions, RLHF annotation" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph (social sharing) -->
+    <meta property="og:title" content="Vaidik Eduservices — B2B Education Outsourcing & AI Solutions" />
+    <meta property="og:description" content="Enterprise educational infrastructure trusted by global publishers, school districts, universities, and AI research laboratories." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/images/og-image.jpg" />
+
+    <!-- Google Fonts loaded asynchronously -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="preload"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"
+      as="style"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+
+    <title>Vaidik Eduservices — B2B Education Outsourcing & Pedagogical AI</title>
+
+    <!-- Theme init: runs before paint to avoid flash -->
+    <script>
+      (function() {
+        try {
+          var localTheme = localStorage.getItem('vaidik-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (localTheme === 'dark' || (!localTheme && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

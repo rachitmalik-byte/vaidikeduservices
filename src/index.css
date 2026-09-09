@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+}
+
+@layer base {
+  :root {
+    --bg-primary: #FAFBF9; /* Warm editorial cotton paper */
+    --bg-secondary: #FFFFFF;
+    --bg-glass: rgba(250, 251, 249, 0.82);
+    --text-primary: #072626; /* Deep ink teal */
+    --text-secondary: rgba(7, 38, 38, 0.68);
+    --border-color: rgba(7, 38, 38, 0.08);
+    --accent: #2AA6A6; /* Academic teal / mint */
+    --accent-hover: #1E8E8E;
+    --accent-fg: #FFFFFF;
+    --accent-yellow: #FFE600;
+  }
+
+  .dark {
+    --bg-primary: #061818; /* Deep neutral dark ink teal */
+    --bg-secondary: #0A2424;
+    --bg-glass: rgba(10, 36, 36, 0.82);
+    --text-primary: #F2FAF9; /* Soft luminous white */
+    --text-secondary: rgba(242, 250, 249, 0.68);
+    --border-color: rgba(255, 255, 255, 0.08);
+    --accent: #2AA6A6;
+    --accent-hover: #5CC9B5;
+    --accent-fg: #FFFFFF;
+    --accent-yellow: #FFE600;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.35s ease, color 0.35s ease;
+    overflow-x: hidden;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent) !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Utility classes mapped to variables */
+  .bg-primary { background-color: var(--bg-primary); }
+  .bg-secondary { background-color: var(--bg-secondary); }
+  .bg-glass { 
+    background-color: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  .text-primary { color: var(--text-primary); }
+  .text-secondary { color: var(--text-secondary); }
+  .border-subtle { border-color: var(--border-color); }
+
+  /* Hero glow aura matching Vaidik's teal & mint aesthetic */
+  .hero-aura {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    width: 750px;
+    height: 750px;
+    transform: translate(-50%, -50%);
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(42, 166, 166, 0.22) 0%, rgba(92, 201, 181, 0.12) 50%, transparent 75%);
+    filter: blur(90px);
+    pointer-events: none;
+    animation: pulseAura 7s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  @keyframes pulseAura {
+    0% {
+      opacity: 0.3;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+      opacity: 0.6;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+    100% {
+      opacity: 0.3;
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+}
