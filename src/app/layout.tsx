@@ -1,8 +1,16 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter, Urbanist } from "next/font/google";
+import { Newsreader, Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "../styles/globals.css";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -15,13 +23,6 @@ const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
   weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const urbanist = Urbanist({
-  subsets: ["latin"],
-  variable: "--font-urbanist",
-  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -41,9 +42,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${plusJakartaSans.variable} ${inter.variable} ${urbanist.variable} h-full scroll-smooth`}
+      className={`${newsreader.variable} ${plusJakartaSans.variable} ${inter.variable} h-full scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-white text-[#1A1A1A] antialiased" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
+      <body className="min-h-full flex flex-col bg-[#FAFBF9] text-[#111827] antialiased selection:bg-[#2AA6A6]/20 selection:text-[#0A3D3D]" style={{ fontFamily: "var(--font-inter), sans-serif" }}>
         <Navbar />
         <div className="flex-grow">{children}</div>
         <Footer />

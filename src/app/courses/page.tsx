@@ -2,8 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import ScrollReveal from '@/components/ui/ScrollReveal';
-import { IconArrowRight, IconCheck, IconPhone, IconSparkle, IconBolt, IconAward } from '@/components/icons';
+import { IconArrowRight, IconCheck, IconAward, IconBolt } from '@/components/icons';
 
 const categories = [
   'All',
@@ -20,183 +19,157 @@ const categories = [
 type Category = (typeof categories)[number];
 
 interface DetailedService {
-  id: number;
+  id: string;
   category: Category;
   title: string;
   subtitle: string;
   description: string;
   frameworks: string[];
   deliverables: string[];
-  features: string[];
-  clayClass: string;
-  accent: string;
+  specifications: string[];
+  turnaround: string;
   badge?: string;
-  isHot?: boolean;
 }
 
 const services: DetailedService[] = [
   {
-    id: 1,
+    id: 'tutoring',
     category: 'Online Tutoring',
-    title: 'Online Tutoring Services',
-    subtitle: 'High-Dosage Tutoring (HDT) & Live Academic Delivery',
-    description: 'Personalized, structured 1-on-1 and small-cohort tutoring for K-12, university students, and competitive test prep. Built around data-driven diagnostics and certified mentor matching.',
+    title: 'High-Dosage Tutoring (HDT) & Live Academic Delivery',
+    subtitle: '1-on-1 and Micro-Group Remediation • K-12 through Higher Education',
+    description: 'Bespoke diagnostic tutoring infrastructure deployed for school districts, university departments, and EdTech platforms. Tutors are rigorously vetted subject-matter specialists matched to student psychometric diagnostics.',
     frameworks: ['Common Core', 'Texas TEKS', 'UK GCSE/A-Levels', 'CBSE/ICSE', 'IB Diploma'],
-    deliverables: ['Live Session Recording Archives', 'Bi-Weekly Growth Analytics', 'Doubt-Clearing Chat SLA'],
-    features: [
-      'High-Dosage Tutoring (HDT) model driving measurable academic velocity',
-      'STEM, Advanced Mathematics, Sciences, and Humanities coverage',
-      '24/7 Asynchronous homework help and real-time doubt clearing',
-      'White-label classroom integration with collaborative whiteboard tooling',
-      'Continuous tutor performance tracking and audio-video quality auditing',
+    deliverables: ['Live Whiteboard Session Telemetry', 'Bi-Weekly Growth Diagnostics', 'LMS Gradebook API Sync'],
+    specifications: [
+      'High-Dosage Tutoring (HDT) model driving measurable academic velocity (1.5-2 grade levels annually)',
+      'Advanced STEM, Calculus, Organic Chemistry, Physics, and Humanities coverage',
+      '24/7 Asynchronous homework help with guaranteed 15-minute response SLAs',
+      'White-label WebRTC API integration into proprietary school portals',
+      'Continuous pedagogical audio-video quality auditing and background vetting',
     ],
-    clayClass: 'clay-teal',
-    accent: '#2AA6A6',
-    badge: 'POPULAR CHOICE',
-    isHot: true,
+    turnaround: 'Immediate cohort onboarding within 5 business days',
+    badge: 'HIGH DEMAND',
   },
   {
-    id: 2,
+    id: 'content',
     category: 'Content Development',
-    title: 'Educational Content Solutions',
-    subtitle: 'Standards-Aligned Pedagogy & Question Banks',
-    description: 'Custom educational content engineered from primary source standards. We create comprehensive lesson plans, interactive simulations, and Bloom’s Taxonomy mapped question repositories.',
-    frameworks: ['NGSS', 'US Common Core', 'Blooms Taxonomy', 'UK National Curriculum', 'AP/College Board'],
-    deliverables: ['Question Banks with Solutions', 'Educator Guides & Rubrics', 'Interactive Simulation Storyboards'],
-    features: [
-      'Custom question bank development with multi-step worked solutions',
-      'Curriculum alignment across US State Standards, UK GCSE, and A-Levels',
+    title: 'Educational Content Solutions & Standards-Aligned Pedagogy',
+    subtitle: 'Standards-Aligned Question Repositories & Solution Manuals',
+    description: 'Custom educational content engineered directly from primary standards. We author comprehensive lesson modules, worked solutions, and Bloom\'s Taxonomy mapped question repositories with deep pedagogical rationales.',
+    frameworks: ['NGSS', 'US Common Core', 'Bloom\'s Taxonomy', 'UK National Curriculum', 'AP/College Board'],
+    deliverables: ['QTI 2.1 XML Repositories', 'Educator Facilitation Guides', 'LaTeX & JSON Solution Archives'],
+    specifications: [
+      'Bloom\'s Revised Taxonomy mapped question items with step-by-step verified explanations',
+      'Curriculum cross-walking across US State Standards, UK GCSE, and A-Levels',
       'Passage-based reading comprehension and scenario problem authoring',
       'Multimedia scriptwriting for video lectures and interactive animations',
       'Double-blind peer review process ensuring 99.8% factual and pedagogical accuracy',
     ],
-    clayClass: 'clay-ochre',
-    accent: '#F4A261',
+    turnaround: '1,000+ items per 10 business days on rolling batch schedules',
+    badge: 'UNIVERSAL ACCREDITATION',
   },
   {
-    id: 3,
+    id: 'instructional',
     category: 'Instructional Design',
-    title: 'Instructional Designing Services',
-    subtitle: 'ADDIE, SAM & Modern Learner Experience (LX)',
-    description: 'Transforming dense academic materials and corporate training manuals into engaging, interactive e-learning programs compatible with any modern enterprise LMS infrastructure.',
-    frameworks: ['ADDIE Model', 'SAM (Successive Approximation)', 'Gagné’s Nine Events', 'Merrill’s Principles'],
-    deliverables: ['SCORM 1.2/2004 Packages', 'xAPI (Tin Can) Tracking', 'Storyline 360 Source Files'],
-    features: [
-      'Interactive e-learning module development in Storyline 360 & Captivate',
+    title: 'Instructional Design & E-Learning Engineering',
+    subtitle: 'ADDIE, SAM & Modern Learner Experience (LX) Architecture',
+    description: 'Transforming dense academic materials and corporate training manuals into engaging, interactive digital modules compatible with any modern enterprise LMS infrastructure.',
+    frameworks: ['ADDIE Model', 'SAM Methodology', 'Gagné’s Nine Events', 'Merrill’s First Principles'],
+    deliverables: ['SCORM 1.2/2004 Packages', 'xAPI (Tin Can) Telemetry', 'Storyline 360 Source Files'],
+    specifications: [
+      'Interactive e-learning module development in Articulate Storyline 360 & Captivate',
       'Branching scenario logic and simulated decision-tree assessments',
-      'Gamified learning progressions with milestone achievement badges',
-      'Microlearning bite-sized assets optimized for mobile and asynchronous completion',
-      'Seamless LMS configuration for Canvas, Blackboard, Moodle, and Brightspace',
+      'Gamified learning progressions with milestone achievement tracks',
+      'Microlearning modular architecture engineered for mobile-first workforces',
+      'Plug-and-play LMS configuration for Canvas, Blackboard, Moodle, and Brightspace',
     ],
-    clayClass: 'clay-terracotta',
-    accent: '#E07A5F',
+    turnaround: 'Standard 45-minute interactive module in 15-20 business days',
+    badge: 'SCORM & xAPI CERTIFIED',
   },
   {
-    id: 4,
+    id: 'curriculum',
     category: 'Curriculum Development',
-    title: 'Curriculum Development',
-    subtitle: 'Scope-and-Sequence & Competency Pathways',
-    description: 'End-to-end curriculum mapping for school districts, higher education departments, and corporate learning academies seeking structured learning pathways.',
+    title: 'Curriculum Development & Scope-and-Sequence Planning',
+    subtitle: 'Competency Mapping & Institutional Learning Progression',
+    description: 'End-to-end curriculum architecture from gap analysis to complete instructional scope-and-sequence planning for school districts, university departments, and corporate learning academies.',
     frameworks: ['Texas TEKS Adaptation', 'Competency-Based Education', 'Universal Design for Learning (UDL)'],
-    deliverables: ['Comprehensive Curriculum Maps', 'Syllabus Guides', 'Annual Standard Update Schedules'],
-    features: [
-      'Pedagogical needs assessment and learning gap identification',
-      'Instructional scope-and-sequence matrix construction across grade bands',
-      'K-12 and workforce readiness competency alignment',
-      'Formative checkpoint integration and benchmark diagnostic design',
-      'Annual review and state standard update maintenance programs',
+    deliverables: ['Scope & Sequence Matrices', 'Curriculum Crosswalk Blueprints', 'Master Pacing Calendars'],
+    specifications: [
+      'Vertical and horizontal alignment mapping across multi-year grade bands',
+      'State-specific standard crosswalks and remediation gap analysis',
+      'Rubric design, assessment matrices, educator facilitation guides, and pacing calendars',
+      'Modular syllabus architectures easily adapted for semester or trimester formats',
+      'Continuous audit cycles with annual standard updates',
     ],
-    clayClass: 'clay-navy',
-    accent: '#0F172A',
+    turnaround: 'Full semester framework scoped in 3-4 weeks',
   },
   {
-    id: 5,
+    id: 'assessment',
     category: 'Assessment Development',
-    title: 'Assessment Development',
-    subtitle: 'Psychometric Item Writing & Diagnostic Engines',
-    description: 'Rigorous assessment authoring, psychometric validation, and item difficulty calibration for standardized exams, classroom testing, and certification programs.',
-    frameworks: ['Item Response Theory (IRT)', 'Classical Test Theory', 'Webb’s Depth of Knowledge (DOK)'],
-    deliverables: ['Item Difficulty Metadata', 'Scoring Rubrics', 'Secure Item Banking Files'],
-    features: [
-      'Multiple-choice, fill-in, and multi-part open response item authoring',
-      'Distractor analysis and cognitive load calibration',
-      'DOK (Depth of Knowledge) Levels 1 through 4 item distribution',
-      'Automated assessment rubric formulation and scoring guide preparation',
-      'Secure, leak-proof item authoring workflows governed by strict NDAs',
+    title: 'Assessment Development & Psychometric Item Banking',
+    subtitle: 'Item Writing, Item Response Theory (IRT) & Distractor Analysis',
+    description: 'Item authoring, banking, and psychometric validation for formative, summative, and diagnostic testing architectures with calibrated difficulty indexing and distractor rationale.',
+    frameworks: ['Item Response Theory (IRT)', 'Classical Test Theory (CTT)', 'Bloom\'s Cognitive Taxonomy'],
+    deliverables: ['Calibrated Item Banks', 'Distractor Rationale Documents', 'Psychometric Reliability Reports'],
+    specifications: [
+      'Multiple-choice, passage-based, multi-step performance tasks, and interactive drag-and-drop items',
+      'Item Response Theory (IRT) calibration, distractor plausibility analysis, and bias reviews',
+      'Automated grading rubric formulation, scoring criteria, and exemplar student responses',
+      'Zero IP leakage clean-room banking protocols for high-stakes examinations',
     ],
-    clayClass: 'clay-teal',
-    accent: '#2AA6A6',
+    turnaround: 'Rolling batches of 500 validated items per 2-week sprint',
+    badge: 'PSYCHOMETRIC RIGOR',
   },
   {
-    id: 6,
-    category: 'E-Book Publishing',
-    title: 'E-Book Publishing Services',
-    subtitle: 'EPUB3, Fixed-Layout & Multi-Format Prepress',
-    description: 'Complete digital prepress, typesetting, and eBook conversion for educational publishers, universities, and academic authors seeking seamless cross-platform distribution.',
-    frameworks: ['IDPF EPUB3 Standard', 'MOBI/Kindle Format 8', 'Accessible PDF (PDF/UA)'],
-    deliverables: ['Validated EPUB3 Packages', 'Print-Ready Typeset Files', 'Cross-Device QA Reports'],
-    features: [
-      'Reflowable and complex fixed-layout conversion for STEM textbooks',
-      'Interactive media embedding including MathJax, audio, and embedded quizzes',
-      'Professional typography, cover artwork, and layout formatting',
-      'ISBN registration, ONIX metadata structuring, and distribution support',
-      'Multi-device QA auditing on Apple Books, Kindle, Kobo, and Google Play',
-    ],
-    clayClass: 'clay-ochre',
-    accent: '#F4A261',
-  },
-  {
-    id: 7,
+    id: 'accessibility',
     category: 'Accessibility Services',
-    title: 'Accessibility Services',
-    subtitle: 'WCAG 2.1/2.2 AAA & ADA Section 508 Auditing',
-    description: 'Comprehensive digital accessibility audits and remediation services ensuring all online learning materials, documents, and media are accessible to learners with disabilities.',
-    frameworks: ['WCAG 2.2 AAA', 'ADA Section 508', 'EN 301 549', 'MathML Standard'],
-    deliverables: ['VPAT Documentation', 'Remediated Courseware', 'Accessibility Audit Certificate'],
-    features: [
-      'Screen reader testing using JAWS, NVDA, and Apple VoiceOver',
-      'Alt-text and descriptive tactile narrative authoring for STEM graphics',
-      'MathML scientific notation conversion for screen reader vocalization',
-      'Closed captioning, synchronized transcripts, and audio description tracks',
-      'Formal Voluntary Product Accessibility Template (VPAT) certification',
+    title: 'Accessibility Remediation & Section 508 Verification',
+    subtitle: 'WCAG 2.1 & 2.2 AAA Auditing, Screen Reader Optimization & VPAT',
+    description: 'Comprehensive auditing and remediation services ensuring all digital educational assets are fully inclusive, screen-reader compatible, and legally compliant with US, UK, and European standards.',
+    frameworks: ['WCAG 2.1 / 2.2 AAA', 'ADA Section 508', 'EN 301 549 (EU)', 'PDF/UA Standards'],
+    deliverables: ['Remediated Assets (HTML/PDF/EPUB)', 'Formal VPAT 2.4 Reports', 'Screen Reader Audit Logs'],
+    specifications: [
+      'JAWS, NVDA, and Apple VoiceOver screen-reader code validation and semantic landmarking',
+      'Complex STEM, chemical notation, and tactile graphic MathML alt-text authoring',
+      'Synchronized closed captioning, audio descriptions, and verbatim academic transcripts',
+      'VPAT (Voluntary Product Accessibility Template) authoring and legal certification',
     ],
-    clayClass: 'clay-mint',
-    accent: '#7EDCCA',
-    badge: 'WCAG 2.2 AAA',
-    isHot: true,
+    turnaround: 'Up to 500 asset pages or 20 video hours remediated per week',
+    badge: 'WCAG 2.2 AAA AUDITED',
   },
   {
-    id: 8,
-    category: 'AI Data Solutions',
-    title: 'AI Data Solutions',
-    subtitle: 'Human-in-the-Loop Dataset Annotation & RLHF',
-    description: 'High-quality training data curation, subject-matter expert labeling, and model evaluation powered by our qualified network of 400+ educators and researchers.',
-    frameworks: ['RLHF Pipeline', 'Custom Educational Taxonomy', 'Multi-Modal Annotation Standards'],
-    deliverables: ['Verified Training Corpora', 'Hallucination Severity Scores', 'Prompt-Response Pair Sets'],
-    features: [
-      'Multi-modal data annotation covering text, mathematical formulas, and diagrams',
-      'Reinforcement Learning from Human Feedback (RLHF) comparative scoring',
-      'Model hallucination identification and educational accuracy grading',
-      'Complex academic prompt engineering across higher education disciplines',
-      'Strict clean-room data handling protocols with zero model training data leakage',
+    id: 'ebook',
+    category: 'E-Book Publishing',
+    title: 'E-Book Publishing & Multi-Format Prepress Engineering',
+    subtitle: 'EPUB3 Reflowable & Fixed, Typesetting & Interactive Media',
+    description: 'Digital prepress, composition, and conversion for educational publishers and academic institutions seeking worldwide distribution across Kindle, Apple Books, VitalSource, and Google Play.',
+    frameworks: ['IDPF EPUB 3.2', 'DAISY Accessible Audio', 'MathML 3.0', 'ONIX 3.0 Metadata'],
+    deliverables: ['EPUB3 Master Files', 'Print-Ready PDF Masters', 'Multi-Platform Distribution Packages'],
+    specifications: [
+      'Reflowable and fixed-layout EPUB3 conversion with responsive typography and MathJax',
+      'Interactive media embedding: audio read-aloud, video widgets, and interactive quizzes',
+      'Typesetting, XML workflow transformation, and ONIX metadata structuring',
+      'Pre-flight quality assurance across 20+ dedicated e-reader hardware profiles',
     ],
-    clayClass: 'clay-navy',
-    accent: '#0F172A',
-    badge: 'TRENDING AI',
-    isHot: true,
+    turnaround: 'Standard 400-page academic monograph converted within 7-10 business days',
   },
-];
-
-/* ===== TOOLS & TECHNOLOGIES ===== */
-const technologies = [
-  { name: 'Articulate Storyline 360', role: 'Interactive E-Learning Authoring' },
-  { name: 'Canvas & Blackboard LMS', role: 'Enterprise Course Architecture' },
-  { name: 'Moodle & Brightspace', role: 'Open & Corporate LMS Deployments' },
-  { name: 'SCORM 1.2, 2004 & xAPI', role: 'Standardized Course Packaging' },
-  { name: 'MathML & LaTeX', role: 'Accessible Scientific Notation' },
-  { name: 'Adobe Creative Cloud', role: 'Visual & Media Asset Production' },
-  { name: 'JAWS & NVDA', role: 'Screen Reader Compliance Auditing' },
-  { name: 'Python Annotation Pipelines', role: 'AI Data & NLP Preprocessing' },
+  {
+    id: 'ai',
+    category: 'AI Data Solutions',
+    title: 'Pedagogical AI Data Solutions & Human-in-the-Loop RLHF',
+    subtitle: 'Domain Expert Annotation, Hallucination Audits & Reasoning Corpora',
+    description: 'High-precision educational data annotation, domain prompt engineering, and LLM reasoning evaluation powered by our qualified network of 400+ Master\'s and Ph.D. subject matter specialists.',
+    frameworks: ['RLHF Alignment', 'DPO Ranking', 'Taxonomy Categorization', 'Hallucination Auditing'],
+    deliverables: ['Cleaned JSONL Corpora', 'Token-Level Annotations', 'Inter-Annotator Agreement Logs'],
+    specifications: [
+      'STEM, Humanities, and Multilingual dataset annotation with multi-step reasoning validation',
+      'RLHF (Reinforcement Learning from Human Feedback) ranking and safety alignment',
+      'Factual consistency auditing, pedagogical hallucination grading, and source attribution',
+      'Custom educational taxonomies, rubric-based model evaluation, and prompt benchmark design',
+    ],
+    turnaround: '50,000+ verified prompt-response pairs per sprint',
+    badge: 'ENTERPRISE AI',
+  },
 ];
 
 export default function CoursesPage() {
@@ -207,68 +180,60 @@ export default function CoursesPage() {
     : services.filter(s => s.category === activeCategory);
 
   return (
-    <main className="min-h-screen bg-[#F8FBFA] text-brand-charcoal pb-24 md:pb-32">
+    <main className="min-h-screen bg-[#FAFBF9] text-[#111827] pb-24">
       
       {/* ───────────────────────────────────────────────────────
-          1. HEADER BANNER
+          1. EDITORIAL HEADER BANNER
       ──────────────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden bg-brand-teal-900 pt-36 pb-20 md:pt-44 md:pb-24 text-white">
-        <div 
-          className="absolute -top-24 right-0 w-[50vw] h-[50vw] rounded-full opacity-15 blur-[120px] pointer-events-none bg-brand-mint"
-        />
-        <div 
-          className="absolute bottom-0 left-0 w-[40vw] h-[40vw] rounded-full opacity-10 blur-[100px] pointer-events-none bg-amber-400"
-        />
-
-        <div className="max-w-[1240px] mx-auto px-6 relative z-10">
+      <section className="relative border-b-architectural bg-white pt-16 pb-16 md:pt-24 md:pb-20">
+        <div className="max-w-[1320px] mx-auto px-6 lg:px-12">
+          
           <div className="max-w-3xl">
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span className="clay-badge clay-terracotta">
-                B2B Educational Outsourcing
+            <div className="flex flex-wrap items-center gap-3 mb-6">
+              <span className="editorial-kicker">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0D5C5C]" />
+                PRACTICE CATALOG // ENTERPRISE CAPABILITIES
               </span>
-              <span className="yellow-sticker">
-                <IconSparkle size={12} color="#0A3D3D" />
-                <span>TOP TIER DELIVERY</span>
+              <span className="editorial-badge-yellow">
+                <IconAward size={12} />
+                ISO 9001:2015 CERTIFIED
               </span>
             </div>
-            <h1 
-              className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6 text-white"
-              style={{ fontFamily: 'var(--font-syne)' }}
-            >
-              Enterprise Learning Services & Solutions
+
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal font-serif tracking-tight text-[#072626] leading-[1.12] mb-6">
+              Enterprise educational practices & solutions.
             </h1>
-            <p className="text-white/80 text-base sm:text-lg md:text-xl leading-relaxed">
-              We design, engineer, and support high-impact educational programs for universities, school districts, publishers, and EdTech platforms worldwide.
+
+            <p className="text-[#4B5563] text-lg sm:text-xl leading-relaxed mb-8 max-w-2xl">
+              We design, author, and deploy accredited curriculum infrastructure for school districts, university provosts, publishing consortia, and EdTech platforms globally.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3 text-xs font-bold text-brand-mint">
-              <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">8 Core Domains</span>
-              <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">400+ In-House SMEs</span>
-              <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">99.4% SLA Adherence</span>
-              <span className="clay-yellow-badge !text-xs !py-1 !px-3">
-                <IconAward size={13} color="#0A3D3D" />
-                <span>ISO 9001 Certified</span>
-              </span>
+            <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#0D5C5C]">
+              <span className="editorial-badge">8 Core Practice Areas</span>
+              <span className="editorial-badge">400+ In-House SMEs</span>
+              <span className="editorial-badge">99.4% SLA Adherence</span>
+              <span className="editorial-badge">Clean-Room NDA Security</span>
             </div>
           </div>
+
         </div>
       </section>
 
       {/* ───────────────────────────────────────────────────────
-          2. CATEGORY FILTER TABS
+          2. ARCHITECTURAL CATEGORY FILTER
       ──────────────────────────────────────────────────────── */}
-      <section className="max-w-[1240px] mx-auto px-6 pt-12 pb-6">
-        <div className="flex gap-2 overflow-x-auto pb-4 scrollbar-none flex-nowrap md:flex-wrap md:justify-center">
+      <section className="max-w-[1320px] mx-auto px-6 lg:px-12 pt-10 pb-6">
+        <div className="flex gap-2 overflow-x-auto pb-3 scrollbar-none flex-nowrap md:flex-wrap">
           {categories.map((cat) => {
             const isActive = activeCategory === cat;
             return (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`clay-badge !py-2 !px-4 transition-all duration-200 cursor-pointer ${
+                className={`px-4 py-2 text-xs font-semibold rounded border transition-colors cursor-pointer ${
                   isActive
-                    ? 'clay-navy !text-white'
-                    : 'bg-white text-brand-teal-900 hover:bg-brand-cream'
+                    ? 'bg-[#0A3D3D] text-white border-[#0A3D3D]'
+                    : 'bg-white text-[#4B5563] border-architectural hover:border-[#0A3D3D]'
                 }`}
               >
                 {cat}
@@ -279,196 +244,125 @@ export default function CoursesPage() {
       </section>
 
       {/* ───────────────────────────────────────────────────────
-          3. COMPREHENSIVE SERVICE CARDS GRID
+          3. ARCHITECTURAL SPECIFICATION CARDS GRID
       ──────────────────────────────────────────────────────── */}
-      <section className="max-w-[1240px] mx-auto px-6 py-8">
+      <section className="max-w-[1320px] mx-auto px-6 lg:px-12 py-8">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {filteredServices.map((service, idx) => (
-            <ScrollReveal key={service.id} delay={idx * 60}>
-              <div className="clay-surface p-8 sm:p-10 flex flex-col justify-between h-full bg-white">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="clay-badge bg-white text-brand-teal-900 text-[10px]">
-                        {service.category}
+          {filteredServices.map((service) => (
+            <div 
+              key={service.id} 
+              id={service.id}
+              className="bg-white border-architectural rounded-sm p-8 sm:p-10 flex flex-col justify-between shadow-sm transition-all hover:border-[#0A3D3D]"
+            >
+              <div>
+                
+                {/* Header Meta */}
+                <div className="flex items-center justify-between gap-4 mb-4 pb-4 border-b-architectural">
+                  <span className="text-xs font-bold text-[#0D5C5C] tracking-wider uppercase font-mono">
+                    {service.category}
+                  </span>
+                  {service.badge && (
+                    <span className="editorial-badge">
+                      {service.badge}
+                    </span>
+                  )}
+                </div>
+
+                {/* Title & Subtitle */}
+                <h2 className="text-2xl sm:text-3xl font-normal font-serif text-[#072626] mb-2">
+                  {service.title}
+                </h2>
+                <div className="text-xs font-semibold text-[#0D5C5C] mb-4">
+                  {service.subtitle}
+                </div>
+
+                <p className="text-sm text-[#4B5563] leading-relaxed mb-6">
+                  {service.description}
+                </p>
+
+                {/* Governing Frameworks */}
+                <div className="mb-6 p-4 rounded bg-[#FAFBF9] border-architectural">
+                  <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-[#072626] block mb-2">
+                    Governing Standards & Frameworks:
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {service.frameworks.map((fw) => (
+                      <span key={fw} className="text-[0.6875rem] font-medium px-2 py-0.5 rounded bg-white border-architectural text-[#374151]">
+                        {fw}
                       </span>
-                      {service.badge && (
-                        <span className="clay-yellow-badge !text-[9px] !py-0.5 !px-2">
-                          <IconSparkle size={9} color="#0A3D3D" />
-                          <span>{service.badge}</span>
-                        </span>
-                      )}
-                    </div>
-                    <span 
-                      className="w-3.5 h-3.5 rounded-full border border-black/20 shrink-0" 
-                      style={{ background: service.accent }} 
-                    />
-                  </div>
-
-                  <h2 className="text-2xl sm:text-3xl font-bold text-brand-teal-900 mb-1" style={{ fontFamily: 'var(--font-syne)' }}>
-                    {service.title}
-                  </h2>
-                  <p className="text-xs font-bold text-brand-teal-700 mb-4 uppercase tracking-wider">
-                    {service.subtitle}
-                  </p>
-
-                  <p className="text-sm text-brand-charcoal/75 leading-relaxed mb-6">
-                    {service.description}
-                  </p>
-
-                  {/* Frameworks & Standards */}
-                  <div className="mb-6 p-4 rounded-xl bg-brand-cream/80 border border-brand-teal-500/15">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-brand-teal-900 block mb-2">
-                      Governing Standards & Frameworks:
-                    </span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {service.frameworks.map((fw) => (
-                        <span key={fw} className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white border border-black/10 text-brand-charcoal/80">
-                          {fw}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Feature Checkpoints */}
-                  <div className="mb-8">
-                    <span className="text-xs font-bold uppercase tracking-wider text-brand-teal-900 block mb-3">
-                      Core Operational Capabilities:
-                    </span>
-                    <ul className="flex flex-col gap-2.5">
-                      {service.features.map((feat) => (
-                        <li key={feat} className="flex items-start gap-2.5 text-xs text-brand-charcoal/80 leading-relaxed">
-                          <IconCheck size={14} color="#2AA6A6" className="shrink-0 mt-0.5" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Deliverables */}
-                  <div className="mb-8 pt-4 border-t border-black/8">
-                    <span className="text-xs font-bold text-brand-teal-900 block mb-2">
-                      Key Deliverables:
-                    </span>
-                    <div className="flex flex-wrap gap-2 text-[11px] text-brand-teal-800 font-medium">
-                      {service.deliverables.map((del) => (
-                        <span key={del} className="px-2.5 py-1 rounded-full bg-brand-teal-500/10 border border-brand-teal-500/20">
-                          {del}
-                        </span>
-                      ))}
-                    </div>
+                    ))}
                   </div>
                 </div>
 
-                <div className="pt-6 border-t border-black/8 flex items-center justify-between">
-                  <Link
+                {/* Operational Capabilities */}
+                <div className="mb-6 space-y-2">
+                  <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-[#072626] block mb-2">
+                    Core Operational Capabilities:
+                  </span>
+                  {service.specifications.map((spec, idx) => (
+                    <div key={idx} className="flex items-start gap-2.5 text-xs text-[#374151]">
+                      <IconCheck size={14} className="text-[#0D5C5C] shrink-0 mt-0.5" />
+                      <span>{spec}</span>
+                    </div>
+                  ))}
+                </div>
+
+              </div>
+
+              {/* Card Footer Deliverable Specs */}
+              <div className="pt-6 border-t-architectural space-y-4">
+                <div className="p-3 bg-[#FAFBF9] border-architectural rounded text-xs">
+                  <div className="font-semibold text-[#072626] mb-1">Standard Deliverables:</div>
+                  <div className="text-[#4B5563]">{service.deliverables.join(' • ')}</div>
+                  <div className="mt-2 text-[0.6875rem] text-[#0D5C5C] font-semibold">
+                    Turnaround: {service.turnaround}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-2">
+                  <Link 
                     href="/contact"
-                    className={
-                      service.isHot
-                        ? "clay-yellow-button text-xs !py-2.5 !px-6"
-                        : "clay-button clay-teal text-white text-xs !py-2.5 !px-6"
-                    }
+                    className="btn-signal-yellow text-xs !py-2.5 !px-5"
                   >
-                    <span>Request Custom Scope</span>
-                    <IconArrowRight size={13} />
+                    <span>Request Proposal Scope</span>
+                    <IconArrowRight size={14} />
                   </Link>
 
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-black/50">
-                    SLA Guaranteed
+                  <span className="text-xs text-[#6B7280] font-mono">
+                    REF: VAIDIK-{service.id.toUpperCase()}
                   </span>
                 </div>
               </div>
-            </ScrollReveal>
+
+            </div>
           ))}
         </div>
       </section>
 
       {/* ───────────────────────────────────────────────────────
-          4. TECHNOLOGY & LMS STACK
+          4. PROCUREMENT REASSURANCE BANNER
       ──────────────────────────────────────────────────────── */}
-      <section className="max-w-[1240px] mx-auto px-6 py-20">
-        <ScrollReveal>
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="clay-badge clay-navy text-white mb-4">
-              Technology Stack
+      <section className="max-w-[1320px] mx-auto px-6 lg:px-12 mt-12">
+        <div className="bg-[#0A3D3D] text-white p-8 sm:p-12 rounded border-architectural flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="max-w-2xl">
+            <span className="text-xs font-bold tracking-widest text-[#FFE600] uppercase block mb-2">
+              BESPOKE INSTITUTIONAL CONTRACTING
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-teal-900 tracking-tight" style={{ fontFamily: 'var(--font-syne)' }}>
-              Tools & Platforms We Master
-            </h2>
-            <p className="text-brand-charcoal/70 text-base mt-3">
-              We leverage modern authoring software, interoperability packaging, and accessibility audit engines to integrate seamlessly into your learning ecosystem.
-            </p>
-          </div>
-        </ScrollReveal>
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {technologies.map((t, idx) => (
-            <ScrollReveal key={t.name} delay={idx * 50}>
-              <div className="clay-surface p-5 bg-white text-center flex flex-col justify-center h-full">
-                <h4 className="font-bold text-sm text-brand-teal-900 mb-1">{t.name}</h4>
-                <p className="text-[11px] text-brand-charcoal/60">{t.role}</p>
-              </div>
-            </ScrollReveal>
-          ))}
-        </div>
-      </section>
-
-      {/* ───────────────────────────────────────────────────────
-          5. ENTERPRISE SLA & GUARANTEES
-      ──────────────────────────────────────────────────────── */}
-      <section className="max-w-[1240px] mx-auto px-6 py-16">
-        <div className="clay-surface clay-navy p-10 md:p-14 text-white">
-          <div className="max-w-3xl mb-10">
-            <span className="clay-badge clay-terracotta mb-4">
-              Enterprise Assurance
-            </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4" style={{ fontFamily: 'var(--font-syne)' }}>
-              Service Level Agreements (SLAs)
-            </h2>
-            <p className="text-white/80 text-sm md:text-base leading-relaxed">
-              We operate under formal SLAs guaranteeing academic rigor, timely delivery sprints, zero-defect quality thresholds, and bulletproof confidentiality.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-white/90">
-            <div className="p-5 rounded-xl bg-white/10 border border-white/10">
-              <span className="font-bold text-brand-mint text-sm block mb-2">99.8% Academic Accuracy</span>
-              <p className="leading-relaxed">Every question, module, and translation passes double-blind SME peer reviews before delivery to your curriculum lead.</p>
-            </div>
-            <div className="p-5 rounded-xl bg-white/10 border border-white/10">
-              <span className="font-bold text-brand-mint text-sm block mb-2">24/7 Turnaround Capability</span>
-              <p className="leading-relaxed">Our Noida delivery center operates round-the-clock across US, UK, and APAC business hours to satisfy emergency curriculum deadlines.</p>
-            </div>
-            <div className="p-5 rounded-xl bg-white/10 border border-white/10">
-              <span className="font-bold text-brand-mint text-sm block mb-2">Clean-Room NDA Security</span>
-              <p className="leading-relaxed">Your proprietary syllabus and assessment question banks remain fully secure under strict role-based access control and formal NDAs.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ───────────────────────────────────────────────────────
-          6. BOTTOM CTA
-      ──────────────────────────────────────────────────────── */}
-      <section className="max-w-[1240px] mx-auto px-6 mt-12">
-        <div className="clay-surface clay-teal p-10 md:p-14 text-center lg:text-left flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 text-white">
-          <div className="max-w-xl">
-            <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-3 font-syne">
-              Need a Custom Education Solution?
+            <h3 className="text-2xl sm:text-3xl font-normal font-serif text-white mb-2">
+              Require a custom multi-disciplinary delivery scope?
             </h3>
-            <p className="text-white/90 text-sm md:text-base">
-              Get in touch with our solutions design group in Noida. We will prepare an initial scope evaluation, sample deliverables, and timeline estimate within 24 hours.
+            <p className="text-white/80 text-sm leading-relaxed">
+              Our academic solutions directors can structure blended service agreements combining High-Dosage Tutoring, question bank authoring, and accessibility remediation under a unified SLA.
             </p>
           </div>
-          <div className="flex flex-wrap gap-4 justify-center lg:justify-end shrink-0">
-            <Link href="/contact" className="clay-yellow-button yellow-halo text-sm !py-3.5 !px-8">
-              <IconBolt size={16} color="#0A3D3D" />
-              <span>Talk to Our Team</span>
-            </Link>
-            <Link href="/about" className="clay-button clay-navy text-white text-sm">
-              <span>About Our Company</span>
-            </Link>
-          </div>
+
+          <Link 
+            href="/contact"
+            className="btn-signal-yellow shrink-0 text-sm"
+          >
+            <span>Consult Solutions Architect</span>
+            <IconArrowRight size={16} />
+          </Link>
         </div>
       </section>
 

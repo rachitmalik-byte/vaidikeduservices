@@ -1,533 +1,476 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import ScrollReveal from '@/components/ui/ScrollReveal';
 import {
   IconArrowRight,
   IconCheck,
+  IconAward,
+  IconLocation,
   IconPhone,
   IconMail,
-  IconLocation,
-  IconSparkle,
-  IconBolt,
-  IconAward,
 } from '@/components/icons';
 
 /* ===== MILESTONES DATA ===== */
 const milestones = [
   {
     year: '2018',
-    title: 'Founded in Noida, India',
-    description: 'Ashish Garg founded Vaidik Eduservices in Noida, Uttar Pradesh, India, with a focused mission: to deliver rigorous, world-class educational content and tutoring operations to global enterprises.',
-    badge: 'Foundation',
+    title: 'Founded in Noida, Uttar Pradesh, India',
+    description: 'Ashish Garg founded Vaidik Eduservices in Greater Noida with an uncompromising focus: to provide global education companies and publishers with verified, high-precision academic outsourcing infrastructure.',
+    badge: 'Inception',
   },
   {
     year: '2019',
-    title: 'First 100+ Institutional Clients',
-    description: 'Launched our live high-dosage tutoring division and scaled educational content engineering, servicing premier EdTech platforms and US school curriculum providers.',
-    badge: 'Rapid Expansion',
+    title: 'First 100+ Institutional Deployments',
+    description: 'Launched our live high-dosage tutoring division and scaled curriculum content engineering, servicing premier EdTech platforms and US K-12 school curriculum providers.',
+    badge: 'Growth Milestone',
   },
   {
     year: '2020',
     title: 'Digital-First Operational Resilience',
-    description: 'During the global shift to remote learning, scaled operations to 200+ clients, delivering 24/7 asynchronous doubt-clearing and emergency digital courseware conversions.',
-    badge: 'Global Scale',
+    description: 'During the global transition to remote education, scaled operations to 200+ partner institutions, delivering 24/7 asynchronous doubt-clearing and emergency digital courseware conversions.',
+    badge: 'Scale',
   },
   {
     year: '2021',
-    title: 'AI Data Solutions & Global Outreach',
-    description: 'Established the AI Data & Annotation division to provide human-in-the-loop validation for educational machine learning models, expanding across North America, Europe, and APAC.',
-    badge: 'AI Innovation',
+    title: 'Establishment of AI Data & Cognitive Lab',
+    description: 'Inaugurated our dedicated AI Data & Annotation division to provide human-in-the-loop evaluation and RLHF for educational foundation models, expanding across North America, Europe, and APAC.',
+    badge: 'AI Lab',
   },
   {
     year: '2022',
-    title: 'ISO 9001:2015 Certification & 400+ SMEs',
-    description: 'Formalized our double-blind academic review pipelines under ISO 9001:2015 quality standards, scaling our in-house network to over 400 specialized educators and researchers.',
-    badge: 'Quality Standard',
+    title: 'ISO 9001:2015 Certification & 400+ In-House SMEs',
+    description: 'Codified our double-blind academic review protocols under ISO 9001:2015 quality standards, scaling our in-house network to over 400 specialized domain educators and research scholars.',
+    badge: 'Accreditation',
   },
   {
     year: '2023',
     title: '500+ Clients across 25+ Countries',
-    description: 'Surpassed 10 million total questions authored and answered, consolidating our reputation as the preferred educational outsourcing partner for premier publishers and universities.',
-    badge: 'Enterprise Leader',
+    description: 'Surpassed 2 million total curriculum pages and questions authored, consolidating our reputation as the preferred educational outsourcing partner for premier publishers and university provosts.',
+    badge: 'Global Footprint',
   },
   {
     year: '2024 - 2026',
-    title: 'Next-Gen Multi-Modal Pedagogical AI',
-    description: 'Launched advanced RLHF evaluation frameworks, WCAG 2.2 AAA accessibility certification, and enterprise-grade white-label live tutoring integration engines.',
-    badge: 'Future Horizons',
+    title: 'Next-Gen Multi-Modal Pedagogical AI & WCAG 2.2 AAA',
+    description: 'Formalized advanced LLM reasoning evaluation pipelines, certified WCAG 2.2 AAA accessibility auditing frameworks, and integrated enterprise white-label live tutoring APIs.',
+    badge: 'Current Era',
   },
 ];
 
-/* ===== CORE VALUES ===== */
-const coreValues = [
+/* ===== CORE INSTITUTIONAL PILLARS ===== */
+const corePillars = [
   {
-    title: 'Passionate',
-    subtitle: 'Deep Pedagogical Dedication',
-    clayClass: 'clay-terracotta',
-    accent: '#E07A5F',
-    description: 'We pour genuine enthusiasm into every lesson plan, simulation, and tutoring hour, treating our client’s educational mission as our own.',
+    num: '01',
+    title: 'Pedagogical Fidelity',
+    scope: 'Depth Over Superficiality',
+    description: 'We reject generic content generation. Every curriculum asset, assessment item, and tutoring interaction is rooted in proven cognitive frameworks like Bloom’s Taxonomy and Item Response Theory.',
   },
   {
-    title: 'Respectful',
-    subtitle: 'Empathy & Inclusivity',
-    clayClass: 'clay-ochre',
-    accent: '#F4A261',
-    description: 'We listen intently, value diverse educational viewpoints, and champion universal accessibility (WCAG 2.2) so every learner thrives.',
+    num: '02',
+    title: 'Universal Inclusivity',
+    scope: 'WCAG 2.2 AAA & Universal Design',
+    description: 'We hold that educational materials must be universally accessible. Every digital product is engineered to comply with strict screen-reader, MathML, and tactile graphics standards.',
   },
   {
-    title: 'Ownership',
-    subtitle: 'Accountability & SLA Rigor',
-    clayClass: 'clay-teal',
-    accent: '#2AA6A6',
-    description: 'We take complete responsibility for turnaround speed, academic accuracy, and technical perfection without excuses or compromises.',
+    num: '03',
+    title: 'Ironclad SLA Ownership',
+    scope: 'Predictable Enterprise Delivery',
+    description: 'We assume end-to-end accountability for turnaround speed, technical validity, and academic rigor. When deadlines are set, our 24/7 delivery operations ensure zero downtime.',
   },
   {
-    title: 'Unified',
-    subtitle: 'Cross-Functional Mastery',
-    clayClass: 'clay-navy',
-    accent: '#0F172A',
-    description: 'Our instructional architects, subject specialists, and technology teams collaborate harmoniously to solve complex learning challenges.',
-  },
-  {
-    title: 'Better Together',
-    subtitle: 'Collaborative Partnership',
-    clayClass: 'clay-mint',
-    accent: '#7EDCCA',
-    description: 'We operate not as a distant vendor, but as an integrated operational extension of our clients, driving mutual long-term success.',
+    num: '04',
+    title: 'Academic Integrity & IP Protection',
+    scope: 'Clean-Room Protocols & Bilateral NDAs',
+    description: 'We treat institutional curriculum and proprietary assessments with absolute confidentiality. All IP transfers 100% to our client partners with zero residual claims.',
   },
 ];
 
-/* ===== LEADERSHIP & EXPERT DIRECTORS ===== */
+/* ===== EXECUTIVE LEADERSHIP ===== */
 const leadership = [
   {
     name: 'Ashish Garg',
     role: 'Founder & Chief Executive Officer',
-    bio: 'Pioneered Vaidik Eduservices in 2018. Over a decade of leadership in educational technology, high-dosage tutoring architectures, and global operational scaling.',
-    location: 'Noida, India',
-    tag: 'Executive Leadership',
+    credentials: 'M.Tech, Education Technologist & Operations Strategist',
+    bio: 'Founded Vaidik Eduservices in 2018 with a mission to bridge institutional educational demand with rigorous, scalable subject-matter expertise. Directs enterprise client relationships and long-term organizational expansion.',
   },
   {
     name: 'Dr. Elena Rostova',
-    role: 'Chief Academic Officer',
-    bio: 'Doctorate in Curriculum & Instruction. Oversees our double-blind peer inspection pipeline, Bloom’s Taxonomy mapping, and pedagogical quality benchmarks.',
-    location: 'Cambridge, UK',
-    tag: 'Pedagogical Rigor',
+    role: 'Principal Academic Director',
+    credentials: 'Ph.D. Curriculum & Instruction, Certified ADDIE Specialist',
+    bio: 'Oversees the instructional design, standards alignment, and double-blind peer review matrix across all K-12, Higher Ed, and state-standard curriculum deliveries.',
   },
   {
     name: 'Marcus Vance',
-    role: 'Head of AI Data & Learning Tech',
-    bio: 'Leads our RLHF dataset engineering, multi-modal annotation workflows, and LMS interoperability systems across SCORM, xAPI, and cmi5 standards.',
-    location: 'Austin, Texas',
-    tag: 'Technology & AI',
+    role: 'Head of Cognitive Evaluation & AI Data Lab',
+    credentials: 'M.S. Cognitive Science & Computational Linguistics',
+    bio: 'Leads our 400+ SME annotation lab, structuring multi-turn reasoning evaluations, RLHF safety ranking, and educational benchmark datasets for leading AI research laboratories.',
   },
   {
     name: 'Priya Sharma',
-    role: 'Director of Global Tutoring Operations',
-    bio: 'Manages our 24/7 delivery center of 400+ educators, driving high-dosage tutoring diagnostics, student retention analytics, and tutor certification.',
-    location: 'Noida, India',
-    tag: 'Operations & SLAs',
-  },
-];
-
-/* ===== COMPLIANCE & SECURITY PILLARS ===== */
-const compliancePillars = [
-  {
-    title: 'ISO 9001:2015 Quality Frameworks',
-    desc: 'Audited operational processes governing every content creation sprint, peer review milestone, and delivery package.',
-  },
-  {
-    title: 'SOC 2 & FERPA Alignment',
-    desc: 'Stringent data security policies protecting institutional syllabus data, learner identities, and assessment materials.',
-  },
-  {
-    title: 'Comprehensive Bilateral NDAs',
-    desc: 'Legally binding intellectual property guarantees ensuring all authored courseware belongs exclusively to our client.',
-  },
-  {
-    title: 'Clean-Room Delivery Operations',
-    desc: 'Physical and network isolation protocols for high-stakes test banking, proprietary examination prep, and pre-release curricula.',
+    role: 'Director of High-Dosage Tutoring Operations',
+    credentials: 'M.Ed. Pedagogical Measurement, 12+ Years EdTech Operations',
+    bio: 'Manages our 24/7 live tutoring delivery network, diagnostic baseline assessment infrastructure, and school district administrative reporting integrations.',
   },
 ];
 
 export default function AboutPage() {
-  const [activeTimeline, setActiveTimeline] = useState(0);
-
   return (
-    <main className="min-h-screen bg-[#F8FBFA] text-brand-charcoal overflow-x-hidden pb-24 md:pb-32">
+    <main className="min-h-screen bg-[#FAFBF9] text-[#111827] pb-24">
       
       {/* ───────────────────────────────────────────────────────
-          1. ABOUT HERO BANNER
+          1. ABOUT HERO
       ──────────────────────────────────────────────────────── */}
-      <section className="relative bg-brand-teal-900 pt-36 pb-20 md:pt-44 md:pb-28 text-white overflow-hidden">
-        <div 
-          className="absolute -top-24 right-0 w-[55vw] h-[55vw] rounded-full opacity-15 blur-[130px] pointer-events-none bg-brand-mint"
-        />
-        <div 
-          className="absolute bottom-0 left-0 w-[45vw] h-[45vw] rounded-full opacity-10 blur-[100px] pointer-events-none bg-amber-400"
-        />
-
-        <div className="max-w-[1240px] mx-auto px-6 relative z-10">
+      <section className="relative border-b-architectural bg-white pt-16 pb-16 md:pt-24 md:pb-20">
+        <div className="max-w-[1320px] mx-auto px-6 lg:px-12">
+          
           <div className="max-w-3xl">
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span className="clay-badge clay-terracotta">
-                Our Identity & Purpose
+            <div className="flex flex-wrap items-center gap-3 mb-6">
+              <span className="editorial-kicker">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0D5C5C]" />
+                INSTITUTIONAL PROFILE // ESTABLISHED 2018
               </span>
-              <span className="yellow-sticker">
-                <IconSparkle size={12} color="#0A3D3D" />
-                <span>FOUNDED IN NOIDA</span>
+              <span className="editorial-badge-yellow">
+                <IconAward size={12} />
+                NOIDA GLOBAL HEADQUARTERS
               </span>
             </div>
-            <h1 
-              className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6 text-white"
-              style={{ fontFamily: 'var(--font-syne)' }}
-            >
-              Built on Passion, Driven by Purpose
+
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal font-serif tracking-tight text-[#072626] leading-[1.12] mb-6">
+              Built on academic rigor, scalable expertise, and enterprise trust.
             </h1>
-            <p className="text-white/80 text-base sm:text-lg md:text-xl leading-relaxed">
-              Founded in Noida, India in 2018, Vaidik Eduservices has grown from a specialized pedagogical team into an international outsourcing partner trusted by over 500 institutions across 25+ countries.
+
+            <p className="text-[#4B5563] text-lg sm:text-xl leading-relaxed mb-8 max-w-2xl">
+              Since 2018, Vaidik Eduservices has served as the trusted operational engine behind premier publishers, universities, school districts, and EdTech platforms across 25+ countries.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3 text-xs font-bold text-brand-mint">
-              <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">Founded 2018</span>
-              <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">Noida HQ, India</span>
-              <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">500+ Clients Worldwide</span>
-              <span className="clay-yellow-badge !text-xs !py-1 !px-3">
-                <IconAward size={13} color="#0A3D3D" />
-                <span>400+ Subject Specialists</span>
-              </span>
+            <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#0D5C5C]">
+              <span className="editorial-badge">400+ In-House Subject Specialists</span>
+              <span className="editorial-badge">500+ Institutional Clients</span>
+              <span className="editorial-badge">ISO 9001:2015 Certified</span>
+              <span className="editorial-badge">WCAG 2.2 AAA Audited</span>
             </div>
           </div>
+
         </div>
       </section>
 
       {/* ───────────────────────────────────────────────────────
-          2. COMPANY FOUNDING NARRATIVE
+          2. THE VAIDIK STORY & CAMPUS ARCHITECTURE
       ──────────────────────────────────────────────────────── */}
-      <section className="py-24 bg-white relative">
-        <div className="max-w-[1240px] mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section className="py-20 bg-[#FAFBF9] border-b-architectural">
+        <div className="max-w-[1320px] mx-auto px-6 lg:px-12">
+          
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             
-            {/* Left: Detailed Story */}
-            <div className="lg:col-span-7">
-              <span className="clay-badge clay-teal mb-4">
-                The Vaidik Story
-              </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-brand-teal-900 tracking-tight mb-6" style={{ fontFamily: 'var(--font-syne)' }}>
-                Bridging Knowledge, Technology, and Human Mentorship
-              </h2>
-
-              <div className="space-y-4 text-sm sm:text-base text-brand-charcoal/80 leading-relaxed">
-                <p>
-                  In 2018, <strong>Ashish Garg</strong> recognized a persistent vulnerability across the global education sector: institutions and EdTech platforms were scaling rapidly, but their internal capacity to author rigorous curriculum, deliver individualized tutoring, and maintain digital accessibility was constantly lagging.
-                </p>
-                <p>
-                  Setting up our primary operations center in <strong>Noida, Uttar Pradesh, India</strong>, Vaidik was established not as a generic staffing agency, but as an elite academic solutions lab. We assembled credentialed teachers, instructional designers, psychometricians, and research scientists to form a cohesive, high-speed delivery pipeline.
-                </p>
-                <p>
-                  Over the subsequent six years, that vision propelled our expansion across North America, the United Kingdom, Europe, and the Asia-Pacific region. Today, Vaidik is responsible for over 10 million authored questions, tens of thousands of tutoring hours monthly, and comprehensive accessibility compliance for world-leading learning portals.
-                </p>
-              </div>
-
-              <div className="mt-8 pt-6 border-t border-black/8 flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-brand-teal-900 flex items-center justify-center text-white font-extrabold text-base font-syne">
-                  AG
-                </div>
-                <div>
-                  <h4 className="font-bold text-sm text-brand-teal-900">Ashish Garg</h4>
-                  <p className="text-xs text-brand-charcoal/60">Founder & CEO, Vaidik Eduservices</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Right: Office Image & Highlights */}
-            <div className="lg:col-span-5">
-              <div className="clay-surface p-4 bg-white relative">
-                {/* Floating Hub Sticker */}
-                <div className="absolute -top-3 -right-3 z-20 yellow-sticker shadow-sm">
-                  <IconBolt size={12} color="#0A3D3D" />
-                  <span>HQ DELIVERY CENTER</span>
-                </div>
-                <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-brand-teal-900">
-                  <Image
-                    src="/images/about-office.png"
-                    alt="Vaidik Eduservices Headquarters in Noida"
+            {/* Left: Embedded Bespoke Noida Campus Image */}
+            <div className="lg:col-span-6">
+              <div className="bg-white p-2 border-architectural rounded shadow-sm">
+                <div className="relative aspect-[16/11] w-full bg-[#0A3D3D] overflow-hidden rounded-sm">
+                  <Image 
+                    src="/images/vaidik-noida-campus.jpg"
+                    alt="Vaidik Corporate Educational Campus in Greater Noida, Uttar Pradesh, India"
                     fill
-                    className="object-cover"
                     priority
+                    sizes="(max-width: 1024px) 100vw, 600px"
+                    className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-brand-teal-900/60 via-transparent to-transparent pointer-events-none" />
-
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <span className="clay-badge clay-terracotta text-[10px]">
-                      Global Delivery Center • Noida, India
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#072626]/80 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute bottom-4 left-4 right-4 text-white">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#FFE600] block mb-1">
+                      GLOBAL HEADQUARTERS
                     </span>
+                    <p className="text-xs text-white/90">
+                      House No. C-183, Alpha-1, Greater Noida, Uttar Pradesh 201306, India
+                    </p>
                   </div>
-                </div>
-
-                <div className="mt-4 p-4 rounded-xl bg-brand-cream/80 border border-brand-teal-500/15">
-                  <div className="flex items-center justify-between text-xs font-bold text-brand-teal-900 mb-1">
-                    <span>Operational Capacity</span>
-                    <span className="text-brand-teal-700">24/7 Global Delivery</span>
-                  </div>
-                  <p className="text-[11px] text-brand-charcoal/70">
-                    House No. C-183, Alpha-1, Greater Noida, UP 201306, India
-                  </p>
                 </div>
               </div>
             </div>
 
-          </div>
-        </div>
-      </section>
-
-      {/* ───────────────────────────────────────────────────────
-          3. CORE VALUES (CLAY DYNAMIC CARDS)
-      ──────────────────────────────────────────────────────── */}
-      <section className="py-24 bg-[#F4FAF9] relative">
-        <div className="max-w-[1240px] mx-auto px-6">
-          <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="clay-badge clay-ochre mb-4">
-                Our Guiding Principles
+            {/* Right: Narrative Story */}
+            <div className="lg:col-span-6 flex flex-col">
+              <span className="editorial-kicker mb-2">
+                ORIGIN & EVOLUTION // FOUNDED 2018
               </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-brand-teal-900 tracking-tight" style={{ fontFamily: 'var(--font-syne)' }}>
-                The Values That Power Our Team
+              <h2 className="text-3xl sm:text-4xl font-normal font-serif text-[#072626] leading-tight mb-6">
+                Bridging academic depth with global delivery scale.
               </h2>
-              <p className="text-brand-charcoal/70 text-base mt-3">
-                Every team member across our Noida delivery center and global network operates under five non-negotiable core commitments.
-              </p>
-            </div>
-          </ScrollReveal>
+              
+              <div className="space-y-4 text-sm text-[#4B5563] leading-relaxed">
+                <p>
+                  Vaidik Eduservices was established in Noida, India, by Ashish Garg with a definitive insight: while global education organizations face mounting pressures to deliver specialized, accessible, and standards-aligned learning content at rapid cadence, finding and managing vetted subject matter specialists in-house is slow and prohibitively expensive.
+                </p>
+                <p>
+                  Rather than functioning as an unvetted gig marketplace, Vaidik was built from the foundation as an accredited institutional outsourcing partner. We centralized hundreds of Master&apos;s and Ph.D. educators, instructional architects, and psychometricians under a rigorous, ISO 9001:2015 certified delivery center in Noida.
+                </p>
+                <p>
+                  Today, our teams operate 24/7 across multiple time zones, executing high-dosage tutoring programs for US school districts, building interactive LMS courseware for higher education provosts, and annotating multi-modal training datasets for leading AI laboratories.
+                </p>
+              </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
-            {coreValues.map((val, idx) => (
-              <ScrollReveal key={val.title} delay={idx * 75}>
-                <div className={`clay-surface ${val.clayClass} p-6 flex flex-col justify-between h-full`}>
-                  <div>
-                    <span className="text-xs font-extrabold uppercase tracking-widest block mb-2 opacity-80">
-                      Value 0{idx + 1}
-                    </span>
-                    <h3 className="text-xl font-bold mb-1 font-syne">
-                      {val.title}
-                    </h3>
-                    <p className="text-xs font-semibold mb-4 opacity-90">
-                      {val.subtitle}
-                    </p>
-                    <p className="text-xs leading-relaxed opacity-95">
-                      {val.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 pt-3 border-t border-black/10 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider">
-                    <span>Living Our Standard</span>
-                  </div>
+              <div className="mt-8 pt-6 border-t-architectural grid grid-cols-3 gap-4 text-center">
+                <div className="p-3 bg-white border-architectural rounded">
+                  <div className="text-2xl font-bold font-serif text-[#072626]">6+</div>
+                  <div className="text-[0.6875rem] text-[#6B7280] uppercase mt-0.5">Years of Operation</div>
                 </div>
-              </ScrollReveal>
-            ))}
+                <div className="p-3 bg-white border-architectural rounded">
+                  <div className="text-2xl font-bold font-serif text-[#072626]">25+</div>
+                  <div className="text-[0.6875rem] text-[#6B7280] uppercase mt-0.5">Countries Served</div>
+                </div>
+                <div className="p-3 bg-white border-architectural rounded">
+                  <div className="text-2xl font-bold font-serif text-[#072626]">98.6%</div>
+                  <div className="text-[0.6875rem] text-[#6B7280] uppercase mt-0.5">SLA Renewal</div>
+                </div>
+              </div>
+
+            </div>
+
           </div>
+
         </div>
       </section>
 
       {/* ───────────────────────────────────────────────────────
-          4. CHRONOLOGICAL MILESTONES TIMELINE
+          3. HISTORICAL MILESTONES (ARCHITECTURAL LEDGER)
       ──────────────────────────────────────────────────────── */}
-      <section className="py-24 bg-white relative">
-        <div className="max-w-[1240px] mx-auto px-6">
-          <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-20">
-              <span className="clay-badge clay-navy text-white mb-4">
-                Journey of Innovation
-              </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-brand-teal-900 tracking-tight" style={{ fontFamily: 'var(--font-syne)' }}>
-                Milestones That Define Us
-              </h2>
-              <p className="text-brand-charcoal/70 text-base mt-3">
-                From our first tutoring classroom to multi-million question bank deployments, explore how Vaidik evolved year over year.
-              </p>
-            </div>
-          </ScrollReveal>
+      <section className="py-24 bg-white border-b-architectural">
+        <div className="max-w-[1100px] mx-auto px-6 lg:px-12">
+          
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="editorial-kicker mb-2">
+              CHRONOLOGY // 2018 TO PRESENT
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-normal font-serif text-[#072626] leading-tight mb-4">
+              A track record of continuous institutional growth.
+            </h2>
+            <p className="text-[#4B5563] text-base leading-relaxed">
+              Key milestones across our expansion from a specialized Noida authoring center to a premier international education outsourcing partner.
+            </p>
+          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-            {/* Timeline Selector Column */}
-            <div className="md:col-span-4 flex flex-col gap-2.5">
-              {milestones.map((m, idx) => {
-                const isActive = activeTimeline === idx;
-                return (
-                  <button
-                    key={m.year}
-                    onClick={() => setActiveTimeline(idx)}
-                    className={`clay-surface p-4 text-left flex items-center justify-between transition-all duration-200 cursor-pointer ${
-                      isActive
-                        ? (m.year.includes('2024') ? 'clay-yellow !text-brand-teal-900 font-extrabold' : 'clay-teal !text-white')
-                        : 'bg-white hover:bg-brand-cream text-brand-teal-900'
-                    }`}
-                  >
-                    <div>
-                      <span className="text-sm font-extrabold font-syne block">{m.year}</span>
-                      <span className="text-xs font-semibold opacity-90">{m.title}</span>
-                    </div>
-                    <span className="text-xs font-bold uppercase tracking-wider">
+          {/* Sequential Architectural Timeline Ledger */}
+          <div className="border-l-2 border-[#0A3D3D] ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-12">
+            {milestones.map((m, idx) => (
+              <div key={idx} className="relative group">
+                {/* Marker Node */}
+                <div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#0A3D3D] border-4 border-white shadow-sm" />
+
+                <div className="bg-[#FAFBF9] border-architectural rounded p-6 sm:p-8 transition-colors hover:border-[#0A3D3D]">
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+                    <span className="text-lg font-bold font-serif text-[#0A3D3D] tabular-nums">
+                      {m.year}
+                    </span>
+                    <span className="editorial-badge">
                       {m.badge}
                     </span>
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Active Milestone Display */}
-            <div className="md:col-span-8">
-              <div className="clay-surface p-8 sm:p-12 bg-[#FAFDFC] h-full flex flex-col justify-between">
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    {milestones[activeTimeline].year.includes('2024') ? (
-                      <span className="clay-yellow-badge">
-                        <IconSparkle size={10} color="#0A3D3D" />
-                        <span>{milestones[activeTimeline].badge}</span>
-                      </span>
-                    ) : (
-                      <span className="clay-badge clay-terracotta">
-                        {milestones[activeTimeline].badge}
-                      </span>
-                    )}
-                    <span className="text-4xl font-extrabold font-syne text-brand-teal-500">
-                      {milestones[activeTimeline].year}
-                    </span>
                   </div>
 
-                  <h3 className="text-2xl sm:text-3xl font-bold text-brand-teal-900 mb-4" style={{ fontFamily: 'var(--font-syne)' }}>
-                    {milestones[activeTimeline].title}
+                  <h3 className="text-xl font-normal font-serif text-[#072626] mb-2">
+                    {m.title}
                   </h3>
 
-                  <p className="text-base sm:text-lg text-brand-charcoal/80 leading-relaxed mb-8">
-                    {milestones[activeTimeline].description}
+                  <p className="text-sm text-[#4B5563] leading-relaxed">
+                    {m.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* ───────────────────────────────────────────────────────
+          4. AI PEDAGOGY LAB & COGNITIVE RESEARCH SPOTLIGHT
+      ──────────────────────────────────────────────────────── */}
+      <section className="py-24 bg-[#FAFBF9] border-b-architectural">
+        <div className="max-w-[1320px] mx-auto px-6 lg:px-12">
+          
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            
+            <div className="lg:col-span-6 flex flex-col order-2 lg:order-1">
+              <span className="editorial-kicker mb-2">
+                ADVANCED CAPABILITIES // COGNITIVE LAB
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-normal font-serif text-[#072626] leading-tight mb-6">
+                Human-in-the-loop pedagogical AI & model evaluation.
+              </h2>
+              <p className="text-[#4B5563] text-base leading-relaxed mb-6">
+                Our Cognitive Evaluation Lab pairs Master&apos;s and Ph.D. domain specialists with computational linguists to audit, annotate, and evaluate large-scale educational AI models.
+              </p>
+
+              <div className="space-y-3 mb-8">
+                {[
+                  'Multi-turn academic reasoning and problem-solving step validation',
+                  'Factual hallucination grading across graduate-level STEM curricula',
+                  'Rubric-based safety and pedagogical appropriateness alignment',
+                  'Complete work-for-hire clean-room data security guarantees',
+                ].map((pt, i) => (
+                  <div key={i} className="flex items-start gap-3 text-xs sm:text-sm text-[#374151]">
+                    <IconCheck size={16} className="text-[#0D5C5C] shrink-0 mt-0.5" />
+                    <span>{pt}</span>
+                  </div>
+                ))}
+              </div>
+
+              <Link 
+                href="/courses#ai" 
+                className="btn-consulting-primary w-fit text-xs"
+              >
+                <span>Explore AI Practice Specifications</span>
+                <IconArrowRight size={14} />
+              </Link>
+            </div>
+
+            {/* Right: Embedded Bespoke AI Lab Image */}
+            <div className="lg:col-span-6 order-1 lg:order-2">
+              <div className="bg-white p-2 border-architectural rounded shadow-sm">
+                <div className="relative aspect-[16/11] w-full bg-[#0A3D3D] overflow-hidden rounded-sm">
+                  <Image 
+                    src="/images/vaidik-ai-pedagogy-lab.jpg"
+                    alt="Vaidik AI Pedagogy & Cognitive Evaluation Lab in Noida"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 600px"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#072626]/80 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute bottom-4 left-4 right-4 text-white">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#FFE600] block mb-1">
+                      COGNITIVE LAB NOIDA
+                    </span>
+                    <p className="text-xs text-white/90">
+                      SME-driven RLHF annotation and semantic knowledge tree auditing.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* ───────────────────────────────────────────────────────
+          5. CORE INSTITUTIONAL PILLARS
+      ──────────────────────────────────────────────────────── */}
+      <section className="py-24 bg-white border-b-architectural">
+        <div className="max-w-[1320px] mx-auto px-6 lg:px-12">
+          
+          <div className="max-w-2xl mb-16">
+            <span className="editorial-kicker mb-2">
+              GOVERNANCE PRINCIPLES // ETHICAL CHARTER
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-normal font-serif text-[#072626] leading-tight mb-4">
+              Institutional pillars guiding every engagement.
+            </h2>
+            <p className="text-[#4B5563] text-base leading-relaxed">
+              Our culture is defined by accountability, academic truth, and uncompromising data protection.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {corePillars.map((p) => (
+              <div 
+                key={p.num}
+                className="bg-[#FAFBF9] border-architectural rounded p-8 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="text-xs font-mono font-bold text-[#0D5C5C] mb-4">
+                    PILLAR // {p.num}
+                  </div>
+                  <h3 className="text-xl font-normal font-serif text-[#072626] mb-1">
+                    {p.title}
+                  </h3>
+                  <div className="text-xs font-semibold text-[#0D5C5C] mb-4">
+                    {p.scope}
+                  </div>
+                  <p className="text-xs text-[#4B5563] leading-relaxed">
+                    {p.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+      {/* ───────────────────────────────────────────────────────
+          6. EXECUTIVE LEADERSHIP DOSSIER
+      ──────────────────────────────────────────────────────── */}
+      <section className="py-24 bg-[#FAFBF9] border-b-architectural">
+        <div className="max-w-[1320px] mx-auto px-6 lg:px-12">
+          
+          <div className="max-w-2xl mb-16">
+            <span className="editorial-kicker mb-2">
+              GOVERNANCE LEADERSHIP // EXECUTIVE DIRECTORS
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-normal font-serif text-[#072626] leading-tight mb-4">
+              Guided by experienced educational leaders.
+            </h2>
+            <p className="text-[#4B5563] text-base leading-relaxed">
+              Our executive directors hold advanced degrees across educational technology, cognitive science, and operational engineering.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {leadership.map((leader) => (
+              <div 
+                key={leader.name}
+                className="p-8 bg-white border-architectural rounded shadow-sm flex flex-col justify-between"
+              >
+                <div>
+                  <h3 className="text-2xl font-normal font-serif text-[#072626] mb-1">
+                    {leader.name}
+                  </h3>
+                  <div className="text-xs font-bold text-[#0D5C5C] uppercase tracking-wider mb-2">
+                    {leader.role}
+                  </div>
+                  <div className="text-xs font-medium text-[#6B7280] mb-4 pb-4 border-b-architectural">
+                    {leader.credentials}
+                  </div>
+                  <p className="text-xs text-[#4B5563] leading-relaxed">
+                    {leader.bio}
                   </p>
                 </div>
 
-                <div className="pt-6 border-t border-black/8 flex items-center justify-between text-xs text-brand-teal-700 font-bold">
-                  <span>Verified Operational Record</span>
-                  <div className="flex items-center gap-1.5">
-                    <IconCheck size={14} color="#2AA6A6" />
-                    <span>ISO 9001 Audited</span>
-                  </div>
+                <div className="pt-6 mt-6 border-t-architectural flex items-center justify-between text-xs text-[#0A3D3D] font-semibold">
+                  <span>Executive Office • Noida HQ</span>
+                  <Link href="/contact" className="hover:underline">Contact Office →</Link>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ───────────────────────────────────────────────────────
-          5. LEADERSHIP & SME DIRECTORS
-      ──────────────────────────────────────────────────────── */}
-      <section className="py-24 bg-[#F4FAF9] relative">
-        <div className="max-w-[1240px] mx-auto px-6">
-          <ScrollReveal>
-            <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="clay-badge clay-terracotta mb-4">
-                People Behind the Pedagogy
-              </span>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-brand-teal-900 tracking-tight" style={{ fontFamily: 'var(--font-syne)' }}>
-                Academic Leadership
-              </h2>
-              <p className="text-brand-charcoal/70 text-base mt-3">
-                Seasoned educational administrators, instructional technologists, and operations executives steering our global delivery centers.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {leadership.map((leader, idx) => (
-              <ScrollReveal key={leader.name} delay={idx * 60}>
-                <div className="clay-surface p-6 bg-white flex flex-col justify-between h-full">
-                  <div>
-                    <span className="clay-badge bg-brand-cream text-brand-teal-900 text-[10px] mb-4">
-                      {leader.tag}
-                    </span>
-
-                    <h3 className="text-lg font-bold text-brand-teal-900 mb-1" style={{ fontFamily: 'var(--font-syne)' }}>
-                      {leader.name}
-                    </h3>
-                    <p className="text-xs font-semibold text-brand-teal-700 mb-4">
-                      {leader.role}
-                    </p>
-
-                    <p className="text-xs text-brand-charcoal/75 leading-relaxed mb-6">
-                      {leader.bio}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 border-t border-black/6 flex items-center justify-between text-[11px] text-brand-charcoal/60">
-                    <div className="flex items-center gap-1">
-                      <IconLocation size={12} color="#0A3D3D" />
-                      <span>{leader.location}</span>
-                    </div>
-                  </div>
-                </div>
-              </ScrollReveal>
             ))}
           </div>
+
         </div>
       </section>
 
       {/* ───────────────────────────────────────────────────────
-          6. GOVERNANCE, COMPLIANCE & CLEAN-ROOM PROTOCOLS
+          7. PROCUREMENT CTA
       ──────────────────────────────────────────────────────── */}
-      <section className="max-w-[1240px] mx-auto px-6 py-16">
-        <div className="clay-surface clay-navy p-10 md:p-14 text-white">
-          <div className="max-w-2xl mb-10">
-            <span className="clay-badge clay-terracotta mb-4">
-              Security & Compliance
+      <section className="max-w-[1320px] mx-auto px-6 lg:px-12 mt-12">
+        <div className="bg-[#0A3D3D] text-white p-8 sm:p-12 rounded border-architectural flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="max-w-2xl">
+            <span className="text-xs font-bold tracking-widest text-[#FFE600] uppercase block mb-2">
+              ESTABLISH PARTNERSHIP
             </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-white tracking-tight mb-4" style={{ fontFamily: 'var(--font-syne)' }}>
-              Institutional-Grade Governance
-            </h2>
-            <p className="text-white/80 text-sm md:text-base leading-relaxed">
-              When universities and publishers outsource their most vital academic assets, security and IP protection are non-negotiable.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {compliancePillars.map((cp, idx) => (
-              <div key={idx} className="p-5 rounded-xl bg-white/10 border border-white/10 flex flex-col justify-between">
-                <div>
-                  <h4 className="font-bold text-sm text-brand-mint mb-2">{cp.title}</h4>
-                  <p className="text-xs text-white/80 leading-relaxed">{cp.desc}</p>
-                </div>
-                <div className="mt-4 pt-3 border-t border-white/10 flex items-center gap-1 text-[10px] text-brand-mint font-semibold">
-                  <IconCheck size={12} color="#7EDCCA" />
-                  <span>Verified Standard</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ───────────────────────────────────────────────────────
-          7. BOTTOM CTA
-      ──────────────────────────────────────────────────────── */}
-      <section className="max-w-[1240px] mx-auto px-6 mt-8">
-        <div className="clay-surface clay-teal p-10 md:p-14 text-center lg:text-left flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 text-white">
-          <div className="max-w-xl">
-            <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-3 font-syne">
-              Partner with an Industry Leader
+            <h3 className="text-2xl sm:text-3xl font-normal font-serif text-white mb-2">
+              Discuss your organization’s educational roadmap.
             </h3>
-            <p className="text-white/90 text-sm md:text-base">
-              Discover how Vaidik Eduservices can scale your curriculum production, tutoring operations, or accessibility compliance.
+            <p className="text-white/80 text-sm leading-relaxed">
+              Our solutions architects are available to review your curriculum objectives, staffing timelines, and technical requirements under mutual non-disclosure.
             </p>
           </div>
-          <div className="flex flex-wrap gap-4 justify-center lg:justify-end shrink-0">
-            <Link href="/contact" className="clay-yellow-button yellow-halo text-sm !py-3.5 !px-8">
-              <IconBolt size={16} color="#0A3D3D" />
-              <span>Contact Executive Team</span>
-            </Link>
-            <Link href="/courses" className="clay-button clay-navy text-white text-sm">
-              <span>Explore Services</span>
-            </Link>
-          </div>
+
+          <Link 
+            href="/contact"
+            className="btn-signal-yellow shrink-0 text-sm"
+          >
+            <span>Request Executive Consultation</span>
+            <IconArrowRight size={16} />
+          </Link>
         </div>
       </section>
 

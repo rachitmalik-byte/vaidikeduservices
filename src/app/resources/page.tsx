@@ -2,15 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import ScrollReveal from '@/components/ui/ScrollReveal';
 import {
   IconArrowRight,
   IconArrowUpRight,
   IconCheck,
-  IconPhone,
-  IconMail,
-  IconSparkle,
-  IconBolt,
+  IconAward,
 } from '@/components/icons';
 
 type Category = 'All' | 'Whitepapers' | 'Case Studies' | 'Guides' | 'Tools & Checklists';
@@ -24,8 +20,6 @@ interface ResourceItem {
   role: string;
   readingTime: string;
   date: string;
-  clayClass: string;
-  accent: string;
   featured?: boolean;
   takeaways: string[];
 }
@@ -34,393 +28,313 @@ const resources: ResourceItem[] = [
   {
     id: 1,
     category: 'Whitepapers',
-    title: 'High-Dosage Tutoring (HDT) at Scale: Operational Playbook for 2026',
-    excerpt: 'A comprehensive pedagogical analysis of high-dosage tutoring models. Explores frequency mechanics, tutor diagnostic matching, and quantitative metrics proving how frequent 1-on-1 sessions reverse learning loss.',
+    title: 'High-Dosage Tutoring (HDT) at Scale: Operational Playbook for Enterprise Deployments',
+    excerpt: 'An exhaustive pedagogical analysis of high-dosage tutoring mechanics. Examines frequency models, diagnostic student matching, and quantitative benchmarks demonstrating how structured 1-on-1 sessions reverse learning loss.',
     author: 'Dr. Ashish Garg',
-    role: 'Founder & CEO, Vaidik',
-    readingTime: '12 min read',
+    role: 'Founder & CEO, Vaidik Eduservices',
+    readingTime: '14 min read',
     date: 'August 2026',
-    clayClass: 'clay-teal',
-    accent: '#2AA6A6',
     featured: true,
     takeaways: [
-      'Minimum 3 sessions weekly correlates with 0.35+ standard deviation gains',
+      'Minimum 3 sessions weekly correlates with 0.35+ standard deviation learning velocity gains',
       'Diagnostic pre-assessments reduce curriculum redundancy by 40%',
-      'Integration of live collaborative whiteboard telemetry',
+      'Integration of live collaborative whiteboard telemetry for institutional auditing',
     ],
   },
   {
     id: 2,
     category: 'Guides',
-    title: 'The WCAG 2.2 AAA Implementation Guide for Higher Education Platforms',
-    excerpt: 'Actionable steps for universities and LMS architects to achieve ADA Section 508 and WCAG 2.2 compliance, covering MathML scientific notation and screen-reader optimizations.',
+    title: 'The WCAG 2.2 AAA Implementation Guide for Higher Education & LMS Platforms',
+    excerpt: 'Actionable engineering frameworks for universities and learning management architects to achieve ADA Section 508 and WCAG 2.2 compliance, covering complex MathML scientific notation and tactile graphics.',
     author: 'Dr. Elena Rostova',
-    role: 'Chief Academic Officer',
-    readingTime: '9 min read',
+    role: 'Principal Academic Director',
+    readingTime: '10 min read',
     date: 'July 2026',
-    clayClass: 'clay-ochre',
-    accent: '#F4A261',
     takeaways: [
       'Focus areas: Accessible Authentication and Dragging Movements in WCAG 2.2',
-      'Best practices for NVDA and JAWS screen reader semantic markup',
-      'Standardized VPAT 2.4 documentation workflows',
+      'Best practices for NVDA and JAWS screen reader semantic landmark authoring',
+      'Standardized VPAT 2.4 documentation and continuous regression auditing',
     ],
   },
   {
     id: 3,
     category: 'Case Studies',
-    title: 'Scaling 45,000 Concurrent Tutoring Hours for a US Public School District',
-    excerpt: 'How Vaidik engineered an asynchronous doubt-clearing and scheduled live tutoring infrastructure to support 45,000 students across 38 middle and high schools.',
+    title: 'Scaling 45,000 Concurrent Tutoring Hours Across a Metropolitan Public School District',
+    excerpt: 'How Vaidik engineered an asynchronous doubt-clearing and scheduled live tutoring infrastructure to support 45,000 middle and high school students with zero attendance failure.',
     author: 'Priya Sharma',
     role: 'Director of Tutoring Operations',
-    readingTime: '14 min read',
+    readingTime: '12 min read',
     date: 'June 2026',
-    clayClass: 'clay-terracotta',
-    accent: '#E07A5F',
     takeaways: [
       '+48% faster concept mastery verified by standardized state assessments',
-      '99.4% tutor attendance and zero cancelled sessions SLA',
-      'Automated administrative escalation reporting',
+      '99.4% tutor attendance and zero cancelled sessions SLA adherence',
+      'Automated administrative escalation reporting for district supervisors',
     ],
   },
   {
     id: 4,
     category: 'Tools & Checklists',
-    title: 'Bloom’s Taxonomy Assessment Alignment Matrix (XLSX & PDF)',
-    excerpt: 'An interactive operational framework enabling curriculum directors to categorize question bank items across Remember, Understand, Apply, Analyze, Evaluate, and Create.',
+    title: 'Bloom’s Taxonomy Assessment Alignment Matrix & Item Writing Protocol',
+    excerpt: 'An interactive operational framework enabling curriculum directors and psychometricians to calibrate question bank items across Remember, Understand, Apply, Analyze, Evaluate, and Create.',
     author: 'Curriculum Solutions Team',
     role: 'Vaidik Pedagogical Lab',
     readingTime: 'Download Toolkit',
     date: 'June 2026',
-    clayClass: 'clay-navy',
-    accent: '#0F172A',
     takeaways: [
-      'Complete question stem bank for cognitive difficulty grading',
-      'Formative vs. summative weighting formulas',
-      'Item Response Theory (IRT) difficulty tracking sheet',
+      'Complete question stem taxonomy for cognitive difficulty grading',
+      'Formative vs. summative item weighting formulas',
+      'Item Response Theory (IRT) difficulty tracking matrices',
     ],
   },
   {
     id: 5,
     category: 'Whitepapers',
-    title: 'Human-in-the-Loop AI: Eliminating Hallucinations in Educational LLMs',
-    excerpt: 'Technical insights into educational dataset annotation, RLHF multi-turn ranking, and factual validation pipelines engineered to train enterprise learning models.',
+    title: 'Benchmarking Multi-Turn Academic Reasoning in Pedagogical Foundation Models',
+    excerpt: 'Methodology and empirical error taxonomy from our Cognitive Evaluation Lab. Explores domain-expert RLHF ranking and step-by-step verification to mitigate hallucinations in advanced STEM AI tutors.',
     author: 'Marcus Vance',
-    role: 'Head of AI Data Labs',
-    readingTime: '11 min read',
+    role: 'Head of Cognitive Evaluation & AI Data Lab',
+    readingTime: '16 min read',
     date: 'May 2026',
-    clayClass: 'clay-mint',
-    accent: '#7EDCCA',
     takeaways: [
-      'Multi-tiered SME review minimizes mathematical errors in AI outputs',
-      'Prompt-response pairing standards for higher education physics and calculus',
-      'Clean-room data compliance protocols protecting IP',
+      'Human-in-the-loop SME verification reduces graduate-level STEM hallucinations by 62%',
+      'Multi-turn rubric formulation for mathematical and chemical notation',
+      'Clean-room data provenance protocols preventing training set contamination',
     ],
   },
   {
     id: 6,
     category: 'Case Studies',
-    title: 'Modernizing 120 E-Learning Modules to Storyline 360 & xAPI',
-    excerpt: 'A leading corporate learning academy partnered with Vaidik to convert legacy Flash and static PDF training into branching interactive micro-learning modules.',
-    author: 'Instructional Design Group',
-    role: 'Vaidik Eduservices',
-    readingTime: '10 min read',
-    date: 'May 2026',
-    clayClass: 'clay-teal',
-    accent: '#2AA6A6',
-    takeaways: [
-      'Full SCORM 2004 4th Edition and xAPI statement tracking',
-      '84% completion rate increase within 60 days of rollout',
-      'Mobile-first responsive playback across iOS and Android LMS apps',
-    ],
-  },
-  {
-    id: 7,
-    category: 'Guides',
-    title: 'Texas TEKS & US Common Core Alignment: Cross-Mapping Best Practices',
-    excerpt: 'A tactical handbook for academic publishers adapting educational catalogs to Texas state standards without rewriting entire textbooks from scratch.',
-    author: 'Academic Publishing Desk',
-    role: 'Vaidik Eduservices',
-    readingTime: '8 min read',
+    title: 'Modernizing 1,200 Interactive E-Learning Modules to SCORM 2004 & xAPI Standards',
+    excerpt: 'An enterprise transformation case study detailing how a Fortune 500 healthcare provider converted legacy Flash/PDF training assets into responsive, xAPI-enabled Storyline 360 courseware.',
+    author: 'Elena Rostova',
+    role: 'Principal Academic Director',
+    readingTime: '11 min read',
     date: 'April 2026',
-    clayClass: 'clay-ochre',
-    accent: '#F4A261',
     takeaways: [
-      'State-specific strand identification and correlation matrices',
-      'Supplementation techniques for missing standard indicators',
-      'Accelerating board approval cycles by 3.5 months',
-    ],
-  },
-  {
-    id: 8,
-    category: 'Tools & Checklists',
-    title: 'EPUB3 Pre-Flight Publishing & Layout Verification Checklist',
-    excerpt: 'A rigorous 35-point technical inspection protocol verifying reflowable text, font licensing, MathJax rendering, and reader compatibility before retail distribution.',
-    author: 'Digital Prepress Division',
-    role: 'Vaidik Eduservices',
-    readingTime: 'Download Checklist',
-    date: 'March 2026',
-    clayClass: 'clay-terracotta',
-    accent: '#E07A5F',
-    takeaways: [
-      'IDPF EPUB3 validation commands and error code solutions',
-      'Fixed-layout CSS specifications for illustrated children’s textbooks',
-      'Amazon KDP and Apple Books metadata validation guides',
+      'Zero-defect LMS certification across Canvas, Blackboard, and Cornerstone',
+      'Microlearning modularization resulting in 73% higher employee completion rates',
+      'Automated xAPI telemetry tracking individual competency progression',
     ],
   },
 ];
 
 export default function ResourcesPage() {
   const [activeCategory, setActiveCategory] = useState<Category>('All');
-  const [searchQuery, setSearchQuery] = useState('');
 
-  const categoriesList: Category[] = ['All', 'Whitepapers', 'Case Studies', 'Guides', 'Tools & Checklists'];
+  const filtered = activeCategory === 'All'
+    ? resources
+    : resources.filter((r) => r.category === activeCategory);
 
-  const filtered = resources.filter((item) => {
-    const matchesCat = activeCategory === 'All' || item.category === activeCategory;
-    const matchesSearch = searchQuery === '' || 
-      item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCat && matchesSearch;
-  });
-
-  const featuredItem = resources.find((r) => r.featured) || resources[0];
+  const featured = resources.find((r) => r.featured);
 
   return (
-    <main className="min-h-screen bg-[#F8FBFA] text-brand-charcoal pb-24 md:pb-32 overflow-x-hidden">
+    <main className="min-h-screen bg-[#FAFBF9] text-[#111827] pb-24">
       
       {/* ───────────────────────────────────────────────────────
-          1. RESOURCES HERO
+          1. EDITORIAL HEADER BANNER
       ──────────────────────────────────────────────────────── */}
-      <section className="relative bg-brand-teal-900 pt-36 pb-20 md:pt-44 md:pb-24 text-white overflow-hidden">
-        <div 
-          className="absolute -top-20 right-0 w-[50vw] h-[50vw] rounded-full opacity-15 blur-[120px] pointer-events-none bg-brand-mint"
-        />
-        <div 
-          className="absolute bottom-0 left-0 w-[40vw] h-[40vw] rounded-full opacity-10 blur-[100px] pointer-events-none bg-amber-400"
-        />
-
-        <div className="max-w-[1240px] mx-auto px-6 relative z-10">
+      <section className="relative border-b-architectural bg-white pt-16 pb-16 md:pt-24 md:pb-20">
+        <div className="max-w-[1320px] mx-auto px-6 lg:px-12">
+          
           <div className="max-w-3xl">
-            <div className="flex flex-wrap items-center gap-3 mb-4">
-              <span className="clay-badge clay-terracotta">
-                Knowledge Repository & Research
+            <div className="flex flex-wrap items-center gap-3 mb-6">
+              <span className="editorial-kicker">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0D5C5C]" />
+                KNOWLEDGE ARCHIVE // RESEARCH MONOGRAPHS & PLAYBOOKS
               </span>
-              <span className="yellow-sticker">
-                <IconSparkle size={12} color="#0A3D3D" />
-                <span>2026 RESEARCH EDITION</span>
+              <span className="editorial-badge-yellow">
+                <IconAward size={12} />
+                PEER-REVIEWED METHODOLOGY
               </span>
             </div>
-            <h1 
-              className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6 text-white"
-              style={{ fontFamily: 'var(--font-syne)' }}
-            >
-              Pedagogical Insights & Industry Research
+
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-normal font-serif tracking-tight text-[#072626] leading-[1.12] mb-6">
+              Pedagogical research & operational playbooks.
             </h1>
-            <p className="text-white/80 text-base sm:text-lg md:text-xl leading-relaxed">
-              Explore whitepapers, operational playbooks, case studies, and compliance toolkits crafted by our instructional architects and subject-matter leaders.
+
+            <p className="text-[#4B5563] text-lg sm:text-xl leading-relaxed mb-8 max-w-2xl">
+              In-depth monographs, compliance standards, and empirical case studies authored by our academic directors, psychometricians, and cognitive scientists.
             </p>
+
+            <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#0D5C5C]">
+              <span className="editorial-badge">Whitepapers & Case Studies</span>
+              <span className="editorial-badge">WCAG 2.2 Frameworks</span>
+              <span className="editorial-badge">Bloom&apos;s Taxonomy Matrices</span>
+            </div>
           </div>
+
         </div>
       </section>
 
       {/* ───────────────────────────────────────────────────────
-          2. FEATURED RESEARCH WHITEPAPER
+          2. FEATURED RESEARCH SPOTLIGHT
       ──────────────────────────────────────────────────────── */}
-      <section className="max-w-[1240px] mx-auto px-6 -mt-8 relative z-20">
-        <div className="clay-surface bg-white p-8 sm:p-12">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="max-w-3xl">
-              <div className="flex items-center gap-2.5 mb-4 flex-wrap">
-                <span className="clay-badge clay-teal text-[10px]">
-                  Featured Research
-                </span>
-                <span className="clay-yellow-badge !text-[9px] !py-0.5 !px-2.5">
-                  <IconSparkle size={9} color="#0A3D3D" />
-                  <span>EDITOR'S CHOICE</span>
-                </span>
-                <span className="text-xs font-bold text-brand-teal-700">
-                  {featuredItem.date} • {featuredItem.readingTime}
-                </span>
-              </div>
+      {featured && (
+        <section className="max-w-[1320px] mx-auto px-6 lg:px-12 pt-12 pb-6">
+          <div className="bg-[#0A3D3D] text-white rounded border-architectural p-8 sm:p-12 shadow-sm">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              
+              <div className="lg:col-span-8">
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="text-[0.6875rem] font-bold tracking-widest text-[#FFE600] uppercase">
+                    FEATURED MONOGRAPH // {featured.category.toUpperCase()}
+                  </span>
+                  <span className="text-xs text-white/60 font-mono">
+                    {featured.readingTime} • {featured.date}
+                  </span>
+                </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-brand-teal-900 mb-4" style={{ fontFamily: 'var(--font-syne)' }}>
-                {featuredItem.title}
-              </h2>
+                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-normal font-serif text-white leading-tight mb-4">
+                  {featured.title}
+                </h2>
 
-              <p className="text-sm text-brand-charcoal/80 leading-relaxed mb-6">
-                {featuredItem.excerpt}
-              </p>
+                <p className="text-white/80 text-sm sm:text-base leading-relaxed mb-6 max-w-3xl">
+                  {featured.excerpt}
+                </p>
 
-              <div className="mb-6 p-4 rounded-xl bg-brand-cream/80 border border-brand-teal-500/15">
-                <span className="text-xs font-bold uppercase tracking-wider text-brand-teal-900 block mb-2">
-                  Key Research Findings:
-                </span>
-                <ul className="flex flex-col gap-2">
-                  {featuredItem.takeaways.map((takeaway, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-xs text-brand-charcoal/80">
-                      <IconCheck size={14} color="#2AA6A6" className="shrink-0 mt-0.5" />
-                      <span>{takeaway}</span>
-                    </li>
+                <div className="p-4 rounded bg-[#072626] border border-white/10 mb-6 space-y-2">
+                  <div className="text-xs font-bold text-[#5CC9B5] uppercase tracking-wider">
+                    Key Empirical Takeaways:
+                  </div>
+                  {featured.takeaways.map((t, idx) => (
+                    <div key={idx} className="flex items-start gap-2.5 text-xs text-white/90">
+                      <IconCheck size={14} className="text-[#FFE600] shrink-0 mt-0.5" />
+                      <span>{t}</span>
+                    </div>
                   ))}
-                </ul>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-brand-teal-900 flex items-center justify-center text-white font-bold text-xs font-syne">
-                  AG
                 </div>
-                <div>
-                  <h4 className="font-bold text-xs text-brand-teal-900">{featuredItem.author}</h4>
-                  <p className="text-[11px] text-brand-charcoal/60">{featuredItem.role}</p>
+
+                <div className="flex items-center gap-4">
+                  <div className="text-xs">
+                    <span className="font-bold block text-white">{featured.author}</span>
+                    <span className="text-white/60">{featured.role}</span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="flex flex-col gap-3 shrink-0">
-              <Link
-                href="/contact"
-                className="clay-yellow-button yellow-halo text-xs !py-3.5 !px-8 text-center"
-              >
-                <IconBolt size={14} color="#0A3D3D" />
-                <span>Download Full Whitepaper</span>
-                <IconArrowRight size={14} />
-              </Link>
-              <span className="text-[11px] font-semibold text-center text-brand-charcoal/50">
-                Peer-Reviewed by Academic Board
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ───────────────────────────────────────────────────────
-          3. CATEGORIES & SEARCH BAR
-      ──────────────────────────────────────────────────────── */}
-      <section className="max-w-[1240px] mx-auto px-6 pt-16 pb-8">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
-          {/* Category Tabs */}
-          <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-none">
-            {categoriesList.map((cat) => {
-              const isActive = activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`clay-badge !py-2 !px-4 cursor-pointer transition-all duration-200 ${
-                    isActive
-                      ? 'clay-navy !text-white'
-                      : 'bg-white text-brand-teal-900 hover:bg-brand-cream'
-                  }`}
+              <div className="lg:col-span-4 flex flex-col items-start lg:items-end justify-center">
+                <Link 
+                  href="/contact"
+                  className="btn-signal-yellow text-xs !py-3 !px-6"
                 >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
+                  <span>Request Full Monograph PDF</span>
+                  <IconArrowUpRight size={14} />
+                </Link>
+                <span className="text-[0.6875rem] text-white/50 mt-2">
+                  Complimentary for institutional leaders
+                </span>
+              </div>
 
-          {/* Search Input */}
-          <div className="relative w-full md:w-72">
-            <input
-              type="text"
-              placeholder="Search research & tools..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full clay-surface !rounded-full py-2 px-4 text-xs font-medium text-brand-teal-900 placeholder:text-black/40 focus:outline-none"
-            />
+            </div>
           </div>
+        </section>
+      )}
+
+      {/* ───────────────────────────────────────────────────────
+          3. CATEGORY FILTER TABS
+      ──────────────────────────────────────────────────────── */}
+      <section className="max-w-[1320px] mx-auto px-6 lg:px-12 pt-10 pb-6">
+        <div className="flex gap-2 overflow-x-auto pb-3 scrollbar-none flex-nowrap md:flex-wrap">
+          {(['All', 'Whitepapers', 'Case Studies', 'Guides', 'Tools & Checklists'] as Category[]).map((cat) => {
+            const isActive = activeCategory === cat;
+            return (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-4 py-2 text-xs font-semibold rounded border transition-colors cursor-pointer ${
+                  isActive
+                    ? 'bg-[#0A3D3D] text-white border-[#0A3D3D]'
+                    : 'bg-white text-[#4B5563] border-architectural hover:border-[#0A3D3D]'
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
         </div>
       </section>
 
       {/* ───────────────────────────────────────────────────────
-          4. ARTICLES & CASE STUDIES GRID
+          4. ARCHITECTURAL RESEARCH DOSSIER GRID
       ──────────────────────────────────────────────────────── */}
-      <section className="max-w-[1240px] mx-auto px-6 py-6">
+      <section className="max-w-[1320px] mx-auto px-6 lg:px-12 py-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filtered.map((item, idx) => (
-            <ScrollReveal key={item.id} delay={idx * 60}>
-              <div className="clay-surface p-7 flex flex-col justify-between h-full bg-white">
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="clay-badge bg-white text-brand-teal-900 text-[10px]">
-                      {item.category}
-                    </span>
-                    <span className="text-[11px] font-bold text-brand-teal-700">
-                      {item.readingTime}
-                    </span>
-                  </div>
-
-                  <h3 className="text-lg sm:text-xl font-bold text-brand-teal-900 mb-2 leading-snug" style={{ fontFamily: 'var(--font-syne)' }}>
-                    {item.title}
-                  </h3>
-
-                  <p className="text-xs text-brand-charcoal/70 leading-relaxed mb-6">
-                    {item.excerpt}
-                  </p>
-
-                  <div className="mb-6 pt-3 border-t border-black/6">
-                    <span className="text-[11px] font-bold text-brand-teal-900 block mb-2">
-                      Key Highlights:
-                    </span>
-                    <ul className="flex flex-col gap-1.5">
-                      {item.takeaways.map((point, pIdx) => (
-                        <li key={pIdx} className="flex items-start gap-2 text-[11px] text-brand-charcoal/80">
-                          <IconCheck size={12} color="#2AA6A6" className="shrink-0 mt-0.5" />
-                          <span>{point}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+          {filtered.map((item) => (
+            <div 
+              key={item.id}
+              className="bg-white border-architectural rounded p-8 flex flex-col justify-between shadow-sm hover:border-[#0A3D3D] transition-colors"
+            >
+              <div>
+                <div className="flex items-center justify-between text-xs font-mono text-[#6B7280] mb-3 pb-3 border-b-architectural">
+                  <span className="font-bold text-[#0D5C5C] uppercase">{item.category}</span>
+                  <span>{item.readingTime}</span>
                 </div>
 
-                <div className="pt-4 border-t border-black/8 flex items-center justify-between">
-                  <div>
-                    <span className="text-xs font-bold text-brand-teal-900 block">{item.author}</span>
-                    <span className="text-[10px] text-brand-charcoal/60">{item.role}</span>
-                  </div>
+                <h3 className="text-xl font-normal font-serif text-[#072626] mb-3 leading-snug">
+                  {item.title}
+                </h3>
 
-                  <Link 
-                    href="/contact"
-                    className="clay-badge clay-teal !text-white text-[10px] !py-1 !px-3"
-                  >
-                    <span>Read More</span>
-                    <IconArrowUpRight size={12} />
-                  </Link>
+                <p className="text-xs text-[#4B5563] leading-relaxed mb-6">
+                  {item.excerpt}
+                </p>
+
+                <div className="mb-6 p-3 bg-[#FAFBF9] border-architectural rounded space-y-1.5">
+                  <div className="text-[0.625rem] font-bold uppercase tracking-wider text-[#072626]">
+                    Core Findings:
+                  </div>
+                  {item.takeaways.map((point, idx) => (
+                    <div key={idx} className="flex items-start gap-2 text-[0.6875rem] text-[#374151]">
+                      <span className="w-1 h-1 rounded-full bg-[#0D5C5C] mt-1.5 shrink-0" />
+                      <span>{point}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
-            </ScrollReveal>
+
+              <div className="pt-4 border-t-architectural flex items-center justify-between">
+                <div>
+                  <div className="text-xs font-bold text-[#072626]">{item.author}</div>
+                  <div className="text-[0.6875rem] text-[#6B7280]">{item.date}</div>
+                </div>
+
+                <Link 
+                  href="/contact"
+                  className="text-xs font-bold text-[#0A3D3D] hover:text-[#0D5C5C] inline-flex items-center gap-1 group"
+                >
+                  <span>Request Copy</span>
+                  <IconArrowRight size={12} className="transition-transform group-hover:translate-x-1" />
+                </Link>
+              </div>
+
+            </div>
           ))}
         </div>
       </section>
 
       {/* ───────────────────────────────────────────────────────
-          5. NEWSLETTER & LEAD CAPTURE
+          5. RESEARCH CONSULTATION FOOTER
       ──────────────────────────────────────────────────────── */}
-      <section className="max-w-[1240px] mx-auto px-6 mt-16">
-        <div className="clay-surface clay-navy p-10 md:p-14 text-white text-center lg:text-left flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-          <div className="max-w-xl">
-            <span className="clay-badge clay-ochre mb-3">
-              Quarterly Academic Dispatch
+      <section className="max-w-[1320px] mx-auto px-6 lg:px-12 mt-12">
+        <div className="bg-[#FAFBF9] border-architectural rounded p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="max-w-2xl">
+            <span className="editorial-kicker mb-2">
+              ACADEMIC COLLABORATION // RESEARCH LAB
             </span>
-            <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-2 font-syne">
-              Subscribe to the Vaidik Education Review
+            <h3 className="text-2xl sm:text-3xl font-normal font-serif text-[#072626] mb-2">
+              Propose a collaborative research study or curriculum audit.
             </h3>
-            <p className="text-white/80 text-xs sm:text-sm leading-relaxed">
-              Curated analyses on high-dosage tutoring benchmarks, WCAG 2.2 legal standards, and AI dataset engineering delivered straight to your inbox every quarter.
+            <p className="text-[#4B5563] text-sm leading-relaxed">
+              Our academic research division collaborates with university departments and foundation laboratories on psychometric research, accessibility compliance audits, and AI reasoning benchmarks.
             </p>
           </div>
 
-          <div className="w-full lg:w-auto flex flex-col sm:flex-row gap-3">
-            <input
-              type="email"
-              placeholder="Enter institutional email..."
-              className="px-5 py-3 rounded-full bg-white text-brand-teal-900 placeholder:text-black/40 text-xs font-semibold focus:outline-none min-w-[260px]"
-            />
-            <button className="clay-yellow-button text-xs !py-3 !px-6 cursor-pointer">
-              <IconBolt size={14} color="#0A3D3D" />
-              <span>Subscribe</span>
-            </button>
-          </div>
+          <Link 
+            href="/contact"
+            className="btn-consulting-primary shrink-0 text-xs"
+          >
+            <span>Contact Research Directorate</span>
+            <IconArrowRight size={14} />
+          </Link>
         </div>
       </section>
 

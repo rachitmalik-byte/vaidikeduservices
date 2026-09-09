@@ -2,110 +2,120 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { VaidikLogo, IconLinkedIn, IconTwitter, IconMail, IconArrowUpRight } from '@/components/icons';
+import { VaidikLogo, IconLinkedIn, IconTwitter, IconMail, IconArrowRight } from '@/components/icons';
 
 const footerLinks = {
-  company: [
-    { label: 'About Us', href: '/about' },
-    { label: 'Our Story', href: '/about#story' },
-    { label: 'Careers', href: '/contact' },
-    { label: 'Contact', href: '/contact' },
+  practices: [
+    { label: 'High-Dosage Tutoring', href: '/courses#tutoring' },
+    { label: 'Educational Content & Question Banks', href: '/courses#content' },
+    { label: 'Instructional Design (SCORM/xAPI)', href: '/courses#instructional' },
+    { label: 'Curriculum Development & Mapping', href: '/courses#curriculum' },
+    { label: 'Assessment & Psychometrics', href: '/courses#assessment' },
+    { label: 'Accessibility Remediation (WCAG 2.2)', href: '/courses#accessibility' },
+    { label: 'E-Book Publishing (EPUB3)', href: '/courses#ebook' },
+    { label: 'AI Data Solutions & RLHF', href: '/courses#ai' },
   ],
-  services: [
-    { label: 'Online Tutoring', href: '/courses' },
-    { label: 'Content Development', href: '/courses' },
-    { label: 'Instructional Design', href: '/courses' },
-    { label: 'Assessment Services', href: '/courses' },
-    { label: 'E-Book Publishing', href: '/courses' },
-    { label: 'Accessibility', href: '/courses' },
+  company: [
+    { label: 'Institutional Profile', href: '/about' },
+    { label: 'History & Chronology', href: '/about' },
+    { label: 'Cognitive Lab & Research', href: '/about' },
+    { label: 'Noida Campus & Desks', href: '/contact' },
+    { label: 'Careers & SME Network', href: '/contact' },
   ],
   resources: [
-    { label: 'Blog', href: '/resources' },
-    { label: 'Case Studies', href: '/resources' },
-    { label: 'Tools & Downloads', href: '/resources' },
-    { label: 'Privacy Policy', href: '#' },
-    { label: 'Terms of Service', href: '#' },
+    { label: 'Research Monographs', href: '/resources' },
+    { label: 'Operational Case Studies', href: '/resources' },
+    { label: 'WCAG 2.2 Compliance Guide', href: '/resources' },
+    { label: 'Bloom\'s Taxonomy Matrix', href: '/resources' },
   ],
 };
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden" style={{ background: '#0A3D3D' }}>
-      {/* Decorative gradient orbs */}
-      <div
-        className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full opacity-10 blur-3xl pointer-events-none"
-        style={{ background: 'radial-gradient(circle, #2AA6A6, transparent)' }}
-      />
-      <div
-        className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full opacity-8 blur-3xl pointer-events-none"
-        style={{ background: 'radial-gradient(circle, #5CC9B5, transparent)', opacity: 0.08 }}
+    <footer className="bg-[#072626] text-white border-t border-white/10 relative overflow-hidden">
+      
+      {/* Subtle Architectural Grid */}
+      <div 
+        className="absolute inset-0 opacity-[0.03] pointer-events-none"
+        style={{
+          backgroundImage: `linear-gradient(#2AA6A6 1px, transparent 1px), linear-gradient(90deg, #2AA6A6 1px, transparent 1px)`,
+          backgroundSize: '40px 40px'
+        }}
       />
 
-      <div className="relative max-w-[1320px] mx-auto" style={{ paddingLeft: 'clamp(1.5rem, 4vw, 4rem)', paddingRight: 'clamp(1.5rem, 4vw, 4rem)' }}>
-        {/* Top CTA Section */}
-        <div
-          className="flex flex-col md:flex-row items-center justify-between gap-6 py-12 border-b"
-          style={{ borderColor: 'rgba(255,255,255,0.1)' }}
-        >
+      <div className="max-w-[1320px] mx-auto px-6 lg:px-12 relative z-10">
+        
+        {/* Top Procurement Prompt Strip */}
+        <div className="py-12 border-b border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-2" style={{ fontFamily: 'var(--font-syne)' }}>
-              Ready to transform education?
+            <div className="text-xs font-bold text-[#FFE600] uppercase tracking-widest mb-1.5 font-mono">
+              INSTITUTIONAL ENGAGEMENT // EST. 2018
+            </div>
+            <h3 className="text-2xl sm:text-3xl font-normal font-serif text-white">
+              Ready to scale your institutional learning capacity?
             </h3>
-            <p className="text-white/60 text-base">
-              Let&apos;s discuss how we can help your organization grow.
+            <p className="text-white/70 text-sm mt-1 max-w-xl">
+              Initiate a confidential scoping conversation with our academic directors. Scopes delivered within 48 business hours under bilateral NDA.
             </p>
           </div>
+
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-[0.9375rem] transition-all duration-400 group"
-            style={{
-              background: 'linear-gradient(135deg, #2AA6A6, #5CC9B5)',
-              color: 'white',
-              boxShadow: '0 4px 24px rgba(42, 166, 166, 0.3)',
-            }}
+            className="btn-signal-yellow text-sm shrink-0"
           >
-            Get in Touch
-            <IconArrowUpRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <span>Request Scoping Consultation</span>
+            <IconArrowRight size={16} />
           </Link>
         </div>
 
-        {/* Main Footer Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 py-14">
-          {/* Brand Column */}
-          <div className="sm:col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-2.5 mb-5">
-              <VaidikLogo size={32} />
-              <span className="text-lg font-bold text-white tracking-tight" style={{ fontFamily: 'var(--font-syne)' }}>
-                VAIDIK
+        {/* Main Footer Links Columns */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 py-16">
+          
+          {/* Brand & Accreditation Column (5 cols) */}
+          <div className="lg:col-span-5 pr-0 lg:pr-8">
+            <div className="flex items-center gap-3 mb-4">
+              <VaidikLogo size={36} />
+              <div>
+                <span className="text-xl font-extrabold tracking-wider text-white leading-none font-serif block">
+                  VAIDIK
+                </span>
+                <span className="text-[0.625rem] font-bold tracking-[0.14em] text-[#5CC9B5] uppercase block mt-0.5">
+                  EDUSERVICES // EST. 2018
+                </span>
+              </div>
+            </div>
+
+            <p className="text-white/70 text-xs sm:text-sm leading-relaxed mb-6 max-w-sm">
+              Accredited B2B educational outsourcing partner to publishers, universities, school districts, and EdTech platforms. 400+ vetted subject matter experts operating from our Noida global delivery center.
+            </p>
+
+            {/* Certifications Badge Row */}
+            <div className="flex flex-wrap gap-2 mb-6">
+              <span className="text-[0.625rem] font-bold px-2.5 py-1 rounded bg-white/5 border border-white/10 text-white/80">
+                ISO 9001:2015 CERTIFIED
+              </span>
+              <span className="text-[0.625rem] font-bold px-2.5 py-1 rounded bg-white/5 border border-white/10 text-white/80">
+                WCAG 2.2 AAA AUDITED
+              </span>
+              <span className="text-[0.625rem] font-bold px-2.5 py-1 rounded bg-white/5 border border-white/10 text-white/80">
+                CLEAN-ROOM NDA
               </span>
             </div>
-            <p className="text-white/50 text-[0.875rem] leading-relaxed mb-6 max-w-[280px]">
-              Empowering organizations through innovative educational solutions. Your trusted B2B education outsourcing partner.
-            </p>
-            {/* Social Links */}
-            <div className="flex items-center gap-3">
+
+            {/* Social / Contact Icons */}
+            <div className="flex items-center gap-2.5">
               {[
-                { icon: <IconLinkedIn size={18} />, label: 'LinkedIn', href: '#' },
-                { icon: <IconTwitter size={18} />, label: 'Twitter', href: '#' },
-                { icon: <IconMail size={18} />, label: 'Email', href: 'mailto:info@vaidikedu.com' },
+                { icon: <IconLinkedIn size={16} />, label: 'LinkedIn', href: 'https://linkedin.com' },
+                { icon: <IconTwitter size={16} />, label: 'Twitter', href: 'https://twitter.com' },
+                { icon: <IconMail size={16} />, label: 'Email', href: 'mailto:info@vaidikedu.com' },
               ].map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
                   aria-label={social.label}
-                  className="flex items-center justify-center w-9 h-9 rounded-lg transition-all duration-300 text-white/50 hover:text-white"
-                  style={{
-                    background: 'rgba(255,255,255,0.06)',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                  }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.background = 'rgba(42, 166, 166, 0.2)';
-                    (e.currentTarget as HTMLElement).style.borderColor = 'rgba(42, 166, 166, 0.3)';
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.background = 'rgba(255,255,255,0.06)';
-                    (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,0.08)';
-                  }}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center w-8 h-8 rounded border border-white/10 text-white/70 hover:text-white hover:border-[#FFE600] transition-colors"
                 >
                   {social.icon}
                 </a>
@@ -113,17 +123,17 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Company Links */}
-          <div>
-            <h4 className="text-white font-semibold text-sm mb-5 tracking-wider uppercase opacity-80">
-              Company
+          {/* Practice Areas (4 cols) */}
+          <div className="lg:col-span-4">
+            <h4 className="text-xs font-bold text-[#5CC9B5] uppercase tracking-wider mb-4 font-mono">
+              Core Practice Areas
             </h4>
-            <ul className="flex flex-col gap-3">
-              {footerLinks.company.map((link) => (
+            <ul className="grid grid-cols-1 gap-2 text-xs">
+              {footerLinks.practices.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-white/50 text-[0.875rem] hover:text-white transition-colors duration-300 hover:translate-x-1 inline-block"
+                    className="text-white/70 hover:text-white transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -132,57 +142,59 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Services Links */}
-          <div>
-            <h4 className="text-white font-semibold text-sm mb-5 tracking-wider uppercase opacity-80">
-              Services
-            </h4>
-            <ul className="flex flex-col gap-3">
-              {footerLinks.services.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-white/50 text-[0.875rem] hover:text-white transition-colors duration-300 hover:translate-x-1 inline-block"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          {/* Institutional & Resources (3 cols) */}
+          <div className="lg:col-span-3 space-y-8">
+            <div>
+              <h4 className="text-xs font-bold text-[#5CC9B5] uppercase tracking-wider mb-3 font-mono">
+                Organization
+              </h4>
+              <ul className="flex flex-col gap-2 text-xs">
+                {footerLinks.company.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="text-white/70 hover:text-white transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-xs font-bold text-[#5CC9B5] uppercase tracking-wider mb-3 font-mono">
+                Knowledge & Standards
+              </h4>
+              <ul className="flex flex-col gap-2 text-xs">
+                {footerLinks.resources.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="text-white/70 hover:text-white transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          {/* Resources + Newsletter */}
+        </div>
+
+        {/* Bottom Architectural Bar */}
+        <div className="py-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/50">
           <div>
-            <h4 className="text-white font-semibold text-sm mb-5 tracking-wider uppercase opacity-80">
-              Resources
-            </h4>
-            <ul className="flex flex-col gap-3 mb-8">
-              {footerLinks.resources.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-white/50 text-[0.875rem] hover:text-white transition-colors duration-300 hover:translate-x-1 inline-block"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            © {new Date().getFullYear()} Vaidik Eduservices Pvt. Ltd. All rights reserved.
+          </div>
+          <div className="flex items-center gap-4 text-[0.6875rem]">
+            <span>House No. C-183, Alpha-1, Greater Noida, UP 201306, India</span>
+            <span>•</span>
+            <span className="font-mono">Switchboard: 0120-434-6727</span>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div
-          className="flex flex-col md:flex-row items-center justify-between gap-4 py-6 border-t text-white/30 text-xs"
-          style={{ borderColor: 'rgba(255,255,255,0.08)' }}
-        >
-          <p>© {new Date().getFullYear()} Vaidik Eduservices Pvt. Ltd. All rights reserved.</p>
-          <p className="flex items-center gap-1">
-            Crafted with precision
-            <span className="inline-block w-1 h-1 rounded-full mx-1" style={{ background: '#5CC9B5' }} />
-            Noida, India
-          </p>
-        </div>
       </div>
     </footer>
   );
