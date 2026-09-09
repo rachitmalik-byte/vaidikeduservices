@@ -35,6 +35,7 @@ import { ClientSlider } from '../components/ClientSlider';
 import WorldMapLite from '../components/WorldMapLite';
 import { StickyScrollShowcase } from '../components/StickyScrollShowcase';
 import { ScopeEstimator } from '../components/ScopeEstimator';
+import { HeroFlowInterface } from '../components/HeroFlowInterface';
 import { useState } from 'react';
 
 /* ===== CORE SERVICES DATA ===== */
@@ -190,131 +191,108 @@ export default function Home() {
     <PageTransition>
       
       {/* ─────────────────────────────────────────────────────────
-          1. HERO SECTION: CINEMATIC ASYMMETRIC ENTERPRISE HERO
+          1. HERO SECTION: MINIMAL EXPRESSIVE FLOW INTERFACE
       ────────────────────────────────────────────────────────── */}
-      <section className="relative min-h-[95vh] flex flex-col justify-center px-6 sm:px-10 overflow-hidden pt-36 pb-24">
+      <section className="relative min-h-[92vh] flex flex-col justify-center px-6 sm:px-10 overflow-hidden pt-36 pb-20">
         
-        {/* Subtle Background Glows */}
+        {/* Subtle Ambient Background Flow Glows */}
         <div className="hero-aura" />
-        <div className="absolute top-1/3 -right-24 w-[500px] h-[500px] rounded-full bg-[#FFE600]/10 blur-[130px] pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[350px] rounded-full bg-[#FFE600]/8 blur-[140px] pointer-events-none" />
 
-        <div className="max-w-[1500px] w-full mx-auto relative z-10">
+        <div className="max-w-[1440px] w-full mx-auto relative z-10 flex flex-col items-center text-center">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            
-            {/* Left Content Column */}
-            <div className="lg:col-span-7 flex flex-col items-start text-left">
-              
-              {/* High-Contrast Canary Yellow Artifact Badge */}
-              <motion.div 
-                initial={{ opacity: 0, y: -16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFE600] text-[#072626] text-xs font-black tracking-wider uppercase mb-8 shadow-md"
-              >
-                <Sparkles className="w-4 h-4 fill-current" />
-                <span>Enterprise Educational Infrastructure • Founded 2018</span>
-              </motion.div>
+          {/* Minimalist Flow Badge */}
+          <motion.div 
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary/80 border border-subtle backdrop-blur-md text-xs font-semibold text-primary mb-6 shadow-sm"
+          >
+            <span className="w-2 h-2 rounded-full bg-[#FFE600] animate-pulse" />
+            <span className="text-secondary text-[11px] font-mono">FLOW ENGINE</span>
+            <span className="text-subtle">•</span>
+            <span className="font-bold text-primary text-[11px] tracking-wider uppercase">B2B Educational Architecture</span>
+          </motion.div>
 
-              {/* Bold Editorial Headline */}
-              <h1 className="text-4xl sm:text-6xl xl:text-7xl font-sans font-extrabold tracking-tight text-primary leading-[1.08] mb-6">
-                The Operational Backbone for <br />
-                <span className="text-[#FFE600] italic font-serif">Global Curriculum</span> & High-Dosage Tutoring.
-              </h1>
+          {/* Minimal, High-Impact Expressive Headline */}
+          <motion.h1 
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+            className="text-4xl sm:text-6xl lg:text-7xl font-sans font-extrabold tracking-tight text-primary leading-[1.08] max-w-4xl mx-auto mb-5"
+          >
+            Educational Infrastructure, <br />
+            <span className="font-serif italic font-normal text-[#FFE600]">Delivered in Flow.</span>
+          </motion.h1>
 
-              <p className="text-base sm:text-xl text-secondary max-w-2xl leading-relaxed mb-8">
-                Vaidik delivers accredited educational content, psychometric assessment banks, and 24/7 tutoring operations to EdTech scale-ups, school districts, and global publishers. Protected by ISO 9001:2015 and double-blind academic review.
-              </p>
+          {/* Expressive, Concise Subtitle (Less text, razor-sharp focus) */}
+          <motion.p 
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
+            className="text-base sm:text-lg text-secondary max-w-2xl mx-auto leading-relaxed font-normal mb-8"
+          >
+            High-dosage tutoring, standards-aligned curriculum, and cognitive AI evaluation — orchestrated by 400+ permanent Master’s & PhD subject specialists in Noida.
+          </motion.p>
 
-              {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-4 mb-12">
-                <Link 
-                  to="/contact"
-                  className="bg-[#FFE600] text-[#072626] hover:bg-[#FFE600]/90 px-8 py-4 rounded-full text-sm font-black tracking-wide transition-all shadow-lg hover:shadow-xl flex items-center gap-2 group"
-                >
-                  <span>Request Institutional Proposal</span>
-                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                </Link>
-                <Link 
-                  to="/services"
-                  className="bg-secondary/90 backdrop-blur-md text-primary border border-subtle hover:border-[var(--accent)] px-8 py-4 rounded-full text-sm font-bold tracking-wide transition-all shadow-sm"
-                >
-                  Explore 8 Disciplines
-                </Link>
+          {/* Sleek Action Pill Buttons */}
+          <motion.div 
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.3, ease: "easeOut" }}
+            className="flex flex-wrap items-center justify-center gap-4 mb-12"
+          >
+            <Link 
+              to="/contact"
+              className="bg-[#FFE600] text-[#072626] hover:bg-[#FFE600]/90 px-8 py-3.5 rounded-full text-xs font-black tracking-wider uppercase transition-all shadow-md hover:shadow-lg flex items-center gap-2 group"
+            >
+              <span>Request Architecture Proposal</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+            <Link 
+              to="/services"
+              className="bg-secondary/90 backdrop-blur-md text-primary border border-subtle hover:border-[#FFE600]/60 px-8 py-3.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all shadow-sm"
+            >
+              Explore 8 Practice Areas
+            </Link>
+          </motion.div>
+
+          {/* The Living Modern Flow Interface */}
+          <motion.div 
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.35, ease: "easeOut" }}
+            className="w-full mb-10"
+          >
+            <HeroFlowInterface />
+          </motion.div>
+
+          {/* Clean Docked Proof Metrics Strip */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 w-full max-w-4xl mx-auto pt-6 border-t border-subtle/80 text-center">
+            <div>
+              <div className="text-xl sm:text-2xl font-black text-primary font-serif">
+                <AnimatedCounter value={500} />+
               </div>
-
-              {/* Live Metric Proof Strip */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full pt-8 border-t border-subtle">
-                <div>
-                  <div className="text-2xl sm:text-3xl font-black text-primary font-serif">
-                    <AnimatedCounter value={500} />+
-                  </div>
-                  <div className="text-xs text-secondary font-medium mt-1">Institutional Clients</div>
-                </div>
-                <div>
-                  <div className="text-2xl sm:text-3xl font-black text-[#FFE600] font-serif">
-                    <AnimatedCounter value={400} />+
-                  </div>
-                  <div className="text-xs text-secondary font-medium mt-1">Vetted Master/PhD SMEs</div>
-                </div>
-                <div>
-                  <div className="text-2xl sm:text-3xl font-black text-primary font-serif">
-                    <AnimatedCounter value={2} />M+
-                  </div>
-                  <div className="text-xs text-secondary font-medium mt-1">Pages & Items Delivered</div>
-                </div>
-                <div>
-                  <div className="text-2xl sm:text-3xl font-black text-[var(--accent)] font-serif">
-                    99.4%
-                  </div>
-                  <div className="text-xs text-secondary font-medium mt-1">Contract SLA Uptime</div>
-                </div>
-              </div>
-
+              <div className="text-[11px] text-secondary font-medium uppercase tracking-wider mt-0.5">Institutional Clients</div>
             </div>
-
-            {/* Right Visual Showcase Card */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative rounded-[36px] overflow-hidden border border-subtle bg-secondary shadow-2xl group">
-                
-                {/* Visual Image */}
-                <div className="relative aspect-[4/3] overflow-hidden">
-                  <img 
-                    src="/images/vaidik-tutoring-interactive.jpg" 
-                    alt="High-Dosage Tutoring in Action"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-transparent to-transparent opacity-80" />
-                </div>
-
-                {/* Floating Telemetry Badges */}
-                <div className="absolute top-4 left-4 z-20">
-                  <div className="px-3.5 py-1.5 rounded-xl bg-[#FFE600] text-[#072626] text-[11px] font-black tracking-wider uppercase shadow-lg flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#072626] animate-pulse" />
-                    <span>Live Tutoring Pod</span>
-                  </div>
-                </div>
-
-                <div className="absolute top-4 right-4 z-20">
-                  <div className="px-3 py-1 rounded-xl bg-neutral-950/80 backdrop-blur-md border border-white/20 text-white text-[10px] font-mono">
-                    +48% Learning Gain
-                  </div>
-                </div>
-
-                {/* Card Lower Details */}
-                <div className="p-6 relative z-10 -mt-8 bg-secondary/95 backdrop-blur-md rounded-b-[36px] border-t border-subtle">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-primary">Noida Global Operations Center</span>
-                    <span className="text-[10px] font-mono text-[var(--accent)] font-bold">24/7 Pod Delivery</span>
-                  </div>
-                  <p className="text-xs text-secondary leading-relaxed">
-                    Connecting school districts and EdTech platforms with dedicated subject specialists operating under double-blind peer inspection.
-                  </p>
-                </div>
-
+            <div>
+              <div className="text-xl sm:text-2xl font-black text-[#FFE600] font-serif">
+                <AnimatedCounter value={400} />+
               </div>
+              <div className="text-[11px] text-secondary font-medium uppercase tracking-wider mt-0.5">Vetted Master & PhD SMEs</div>
             </div>
-
+            <div>
+              <div className="text-xl sm:text-2xl font-black text-primary font-serif">
+                <AnimatedCounter value={2} />M+
+              </div>
+              <div className="text-[11px] text-secondary font-medium uppercase tracking-wider mt-0.5">Curriculum Pages Authored</div>
+            </div>
+            <div>
+              <div className="text-xl sm:text-2xl font-black text-[var(--accent)] font-serif">
+                99.4%
+              </div>
+              <div className="text-[11px] text-secondary font-medium uppercase tracking-wider mt-0.5">Contract SLA Adherence</div>
+            </div>
           </div>
 
         </div>
