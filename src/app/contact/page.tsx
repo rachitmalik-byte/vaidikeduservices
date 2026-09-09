@@ -10,6 +10,8 @@ import {
   IconTwitter,
   IconArrowRight,
   IconCheck,
+  IconSparkle,
+  IconBolt,
 } from '@/components/icons';
 
 interface FormData {
@@ -128,9 +130,15 @@ export default function ContactPage() {
 
         <div className="max-w-[1240px] mx-auto px-6 relative z-10">
           <div className="max-w-3xl">
-            <span className="clay-badge clay-terracotta mb-4">
-              Enterprise Consultation
-            </span>
+            <div className="flex flex-wrap items-center gap-3 mb-4">
+              <span className="clay-badge clay-terracotta">
+                Enterprise Consultation
+              </span>
+              <span className="yellow-sticker">
+                <IconSparkle size={12} color="#0A3D3D" />
+                <span>RAPID 4-HOUR SLA</span>
+              </span>
+            </div>
             <h1 
               className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6 text-white"
               style={{ fontFamily: 'var(--font-syne)' }}
@@ -320,12 +328,13 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="clay-button clay-terracotta text-white w-full sm:w-auto !py-3.5 !px-10 text-xs uppercase tracking-wider font-extrabold cursor-pointer"
+                      className="clay-yellow-button yellow-halo w-full sm:w-auto !py-3.5 !px-10 text-xs uppercase tracking-wider font-extrabold cursor-pointer"
                     >
                       {loading ? (
                         <span>Processing Request...</span>
                       ) : (
                         <>
+                          <IconBolt size={15} color="#0A3D3D" />
                           <span>Transmit Proposal Request</span>
                           <IconArrowRight size={14} />
                         </>
@@ -409,7 +418,10 @@ export default function ContactPage() {
                   <div key={dept.name} className="p-3.5 rounded-xl bg-white/10 border border-white/10">
                     <div className="flex items-center justify-between text-xs font-bold mb-1">
                       <span className="text-brand-mint">{dept.name}</span>
-                      <span className="text-[10px] text-amber-300">{dept.response}</span>
+                      <span className="clay-yellow-badge !text-[9px] !py-0.5 !px-2">
+                        <IconBolt size={9} color="#0A3D3D" />
+                        <span>{dept.response}</span>
+                      </span>
                     </div>
                     <p className="text-[11px] text-white/75 leading-tight mb-2">{dept.desc}</p>
                     <a href={`mailto:${dept.email}`} className="text-xs font-semibold text-white underline hover:text-brand-mint">

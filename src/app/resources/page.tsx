@@ -9,6 +9,8 @@ import {
   IconCheck,
   IconPhone,
   IconMail,
+  IconSparkle,
+  IconBolt,
 } from '@/components/icons';
 
 type Category = 'All' | 'Whitepapers' | 'Case Studies' | 'Guides' | 'Tools & Checklists';
@@ -200,9 +202,15 @@ export default function ResourcesPage() {
 
         <div className="max-w-[1240px] mx-auto px-6 relative z-10">
           <div className="max-w-3xl">
-            <span className="clay-badge clay-terracotta mb-4">
-              Knowledge Repository & Research
-            </span>
+            <div className="flex flex-wrap items-center gap-3 mb-4">
+              <span className="clay-badge clay-terracotta">
+                Knowledge Repository & Research
+              </span>
+              <span className="yellow-sticker">
+                <IconSparkle size={12} color="#0A3D3D" />
+                <span>2026 RESEARCH EDITION</span>
+              </span>
+            </div>
             <h1 
               className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6 text-white"
               style={{ fontFamily: 'var(--font-syne)' }}
@@ -223,9 +231,13 @@ export default function ResourcesPage() {
         <div className="clay-surface bg-white p-8 sm:p-12">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-3xl">
-              <div className="flex items-center gap-2.5 mb-4">
+              <div className="flex items-center gap-2.5 mb-4 flex-wrap">
                 <span className="clay-badge clay-teal text-[10px]">
                   Featured Research
+                </span>
+                <span className="clay-yellow-badge !text-[9px] !py-0.5 !px-2.5">
+                  <IconSparkle size={9} color="#0A3D3D" />
+                  <span>EDITOR'S CHOICE</span>
                 </span>
                 <span className="text-xs font-bold text-brand-teal-700">
                   {featuredItem.date} • {featuredItem.readingTime}
@@ -268,8 +280,9 @@ export default function ResourcesPage() {
             <div className="flex flex-col gap-3 shrink-0">
               <Link
                 href="/contact"
-                className="clay-button clay-terracotta text-white text-xs !py-3.5 !px-8 text-center"
+                className="clay-yellow-button yellow-halo text-xs !py-3.5 !px-8 text-center"
               >
+                <IconBolt size={14} color="#0A3D3D" />
                 <span>Download Full Whitepaper</span>
                 <IconArrowRight size={14} />
               </Link>
@@ -403,7 +416,8 @@ export default function ResourcesPage() {
               placeholder="Enter institutional email..."
               className="px-5 py-3 rounded-full bg-white text-brand-teal-900 placeholder:text-black/40 text-xs font-semibold focus:outline-none min-w-[260px]"
             />
-            <button className="clay-button clay-terracotta text-white text-xs !py-3 !px-6 cursor-pointer">
+            <button className="clay-yellow-button text-xs !py-3 !px-6 cursor-pointer">
+              <IconBolt size={14} color="#0A3D3D" />
               <span>Subscribe</span>
             </button>
           </div>

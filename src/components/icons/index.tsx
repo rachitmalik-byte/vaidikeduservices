@@ -174,3 +174,29 @@ export const IconLocation: React.FC<IconProps> = ({ className = '', size = 20 })
     <circle cx="10" cy="8" r="3" stroke="currentColor" strokeWidth="1.5" />
   </svg>
 );
+
+export const IconSparkle: React.FC<IconProps> = ({ className = '', size = 20, color = 'currentColor' }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill={color} className={className}>
+    <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z" />
+  </svg>
+);
+
+export const IconBolt: React.FC<IconProps> = ({ className = '', size = 20, color = 'currentColor' }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill={color} className={className}>
+    <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" />
+  </svg>
+);
+
+export const IconStarSolid: React.FC<IconProps> = ({ className = '', size = 18, color = 'currentColor' }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill={color} className={className}>
+    <path d="M12 1.5L15.09 7.76L22 8.77L17 13.64L18.18 20.51L12 17.27L5.82 20.51L7 13.64L2 8.77L8.91 7.76L12 1.5Z" />
+  </svg>
+);
+
+export const IconAward: React.FC<IconProps> = ({ className = '', size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <circle cx="12" cy="8" r="6" />
+    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+  </svg>
+);
+

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { VaidikLogo, IconMenu, IconClose } from '@/components/icons';
+import { VaidikLogo, IconMenu, IconClose, IconSparkle, IconBolt } from '@/components/icons';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -61,6 +61,11 @@ export default function Navbar() {
 
           {/* CTA + Actions */}
           <div className="flex items-center gap-3">
+            <div className="yellow-sticker hidden xl:inline-flex !py-1 !px-2.5 !text-[10px]">
+              <IconSparkle size={11} color="#0A3D3D" />
+              <span>2026 EDTECH LEADER</span>
+            </div>
+
             <Link 
               href="/contact" 
               className="hidden lg:inline-flex text-xs font-bold text-brand-teal-800 hover:text-brand-teal-500 transition-colors px-2 py-1"
@@ -68,14 +73,13 @@ export default function Navbar() {
               Client Portal
             </Link>
 
-            <div className="btn-border-wrap hidden sm:inline-flex">
-              <Link 
-                href="/contact" 
-                className="btn-slide-hover !py-2 !px-5 !text-xs !font-bold uppercase tracking-wider"
-              >
-                Get Started
-              </Link>
-            </div>
+            <Link 
+              href="/contact" 
+              className="clay-yellow-button !py-2 !px-4 !text-xs !font-bold tracking-wide uppercase hidden sm:inline-flex"
+            >
+              <IconBolt size={13} color="#0A3D3D" />
+              <span>Get Started</span>
+            </Link>
 
             <button
               onClick={() => setIsMobileOpen(!isMobileOpen)}

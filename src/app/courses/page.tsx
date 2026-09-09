@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import ScrollReveal from '@/components/ui/ScrollReveal';
-import { IconArrowRight, IconCheck, IconPhone } from '@/components/icons';
+import { IconArrowRight, IconCheck, IconPhone, IconSparkle, IconBolt, IconAward } from '@/components/icons';
 
 const categories = [
   'All',
@@ -30,6 +30,8 @@ interface DetailedService {
   features: string[];
   clayClass: string;
   accent: string;
+  badge?: string;
+  isHot?: boolean;
 }
 
 const services: DetailedService[] = [
@@ -50,6 +52,8 @@ const services: DetailedService[] = [
     ],
     clayClass: 'clay-teal',
     accent: '#2AA6A6',
+    badge: 'POPULAR CHOICE',
+    isHot: true,
   },
   {
     id: 2,
@@ -158,6 +162,8 @@ const services: DetailedService[] = [
     ],
     clayClass: 'clay-mint',
     accent: '#7EDCCA',
+    badge: 'WCAG 2.2 AAA',
+    isHot: true,
   },
   {
     id: 8,
@@ -176,6 +182,8 @@ const services: DetailedService[] = [
     ],
     clayClass: 'clay-navy',
     accent: '#0F172A',
+    badge: 'TRENDING AI',
+    isHot: true,
   },
 ];
 
@@ -214,9 +222,15 @@ export default function CoursesPage() {
 
         <div className="max-w-[1240px] mx-auto px-6 relative z-10">
           <div className="max-w-3xl">
-            <span className="clay-badge clay-terracotta mb-4">
-              B2B Educational Outsourcing
-            </span>
+            <div className="flex flex-wrap items-center gap-3 mb-4">
+              <span className="clay-badge clay-terracotta">
+                B2B Educational Outsourcing
+              </span>
+              <span className="yellow-sticker">
+                <IconSparkle size={12} color="#0A3D3D" />
+                <span>TOP TIER DELIVERY</span>
+              </span>
+            </div>
             <h1 
               className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6 text-white"
               style={{ fontFamily: 'var(--font-syne)' }}
@@ -231,7 +245,10 @@ export default function CoursesPage() {
               <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">8 Core Domains</span>
               <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">400+ In-House SMEs</span>
               <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">99.4% SLA Adherence</span>
-              <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">ISO 9001 Certified</span>
+              <span className="clay-yellow-badge !text-xs !py-1 !px-3">
+                <IconAward size={13} color="#0A3D3D" />
+                <span>ISO 9001 Certified</span>
+              </span>
             </div>
           </div>
         </div>
@@ -271,11 +288,19 @@ export default function CoursesPage() {
               <div className="clay-surface p-8 sm:p-10 flex flex-col justify-between h-full bg-white">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="clay-badge bg-white text-brand-teal-900 text-[10px]">
-                      {service.category}
-                    </span>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="clay-badge bg-white text-brand-teal-900 text-[10px]">
+                        {service.category}
+                      </span>
+                      {service.badge && (
+                        <span className="clay-yellow-badge !text-[9px] !py-0.5 !px-2">
+                          <IconSparkle size={9} color="#0A3D3D" />
+                          <span>{service.badge}</span>
+                        </span>
+                      )}
+                    </div>
                     <span 
-                      className="w-3.5 h-3.5 rounded-full border border-black/20" 
+                      className="w-3.5 h-3.5 rounded-full border border-black/20 shrink-0" 
                       style={{ background: service.accent }} 
                     />
                   </div>
@@ -338,7 +363,11 @@ export default function CoursesPage() {
                 <div className="pt-6 border-t border-black/8 flex items-center justify-between">
                   <Link
                     href="/contact"
-                    className="clay-button clay-teal text-white text-xs !py-2.5 !px-6"
+                    className={
+                      service.isHot
+                        ? "clay-yellow-button text-xs !py-2.5 !px-6"
+                        : "clay-button clay-teal text-white text-xs !py-2.5 !px-6"
+                    }
                   >
                     <span>Request Custom Scope</span>
                     <IconArrowRight size={13} />
@@ -432,8 +461,8 @@ export default function CoursesPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-4 justify-center lg:justify-end shrink-0">
-            <Link href="/contact" className="clay-button bg-white text-brand-teal-900 hover:bg-brand-cream text-sm">
-              <IconPhone size={16} color="#0A3D3D" />
+            <Link href="/contact" className="clay-yellow-button yellow-halo text-sm !py-3.5 !px-8">
+              <IconBolt size={16} color="#0A3D3D" />
               <span>Talk to Our Team</span>
             </Link>
             <Link href="/about" className="clay-button clay-navy text-white text-sm">

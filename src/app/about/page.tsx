@@ -10,6 +10,9 @@ import {
   IconPhone,
   IconMail,
   IconLocation,
+  IconSparkle,
+  IconBolt,
+  IconAward,
 } from '@/components/icons';
 
 /* ===== MILESTONES DATA ===== */
@@ -168,9 +171,15 @@ export default function AboutPage() {
 
         <div className="max-w-[1240px] mx-auto px-6 relative z-10">
           <div className="max-w-3xl">
-            <span className="clay-badge clay-terracotta mb-4">
-              Our Identity & Purpose
-            </span>
+            <div className="flex flex-wrap items-center gap-3 mb-4">
+              <span className="clay-badge clay-terracotta">
+                Our Identity & Purpose
+              </span>
+              <span className="yellow-sticker">
+                <IconSparkle size={12} color="#0A3D3D" />
+                <span>FOUNDED IN NOIDA</span>
+              </span>
+            </div>
             <h1 
               className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6 text-white"
               style={{ fontFamily: 'var(--font-syne)' }}
@@ -185,7 +194,10 @@ export default function AboutPage() {
               <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">Founded 2018</span>
               <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">Noida HQ, India</span>
               <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">500+ Clients Worldwide</span>
-              <span className="clay-badge bg-brand-teal-800 text-brand-mint border-brand-teal-500">400+ Subject Specialists</span>
+              <span className="clay-yellow-badge !text-xs !py-1 !px-3">
+                <IconAward size={13} color="#0A3D3D" />
+                <span>400+ Subject Specialists</span>
+              </span>
             </div>
           </div>
         </div>
@@ -233,6 +245,11 @@ export default function AboutPage() {
             {/* Right: Office Image & Highlights */}
             <div className="lg:col-span-5">
               <div className="clay-surface p-4 bg-white relative">
+                {/* Floating Hub Sticker */}
+                <div className="absolute -top-3 -right-3 z-20 yellow-sticker shadow-sm">
+                  <IconBolt size={12} color="#0A3D3D" />
+                  <span>HQ DELIVERY CENTER</span>
+                </div>
                 <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-brand-teal-900">
                   <Image
                     src="/images/about-office.png"
@@ -344,7 +361,7 @@ export default function AboutPage() {
                     onClick={() => setActiveTimeline(idx)}
                     className={`clay-surface p-4 text-left flex items-center justify-between transition-all duration-200 cursor-pointer ${
                       isActive
-                        ? 'clay-teal !text-white'
+                        ? (m.year.includes('2024') ? 'clay-yellow !text-brand-teal-900 font-extrabold' : 'clay-teal !text-white')
                         : 'bg-white hover:bg-brand-cream text-brand-teal-900'
                     }`}
                   >
@@ -365,9 +382,16 @@ export default function AboutPage() {
               <div className="clay-surface p-8 sm:p-12 bg-[#FAFDFC] h-full flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <span className="clay-badge clay-terracotta">
-                      {milestones[activeTimeline].badge}
-                    </span>
+                    {milestones[activeTimeline].year.includes('2024') ? (
+                      <span className="clay-yellow-badge">
+                        <IconSparkle size={10} color="#0A3D3D" />
+                        <span>{milestones[activeTimeline].badge}</span>
+                      </span>
+                    ) : (
+                      <span className="clay-badge clay-terracotta">
+                        {milestones[activeTimeline].badge}
+                      </span>
+                    )}
                     <span className="text-4xl font-extrabold font-syne text-brand-teal-500">
                       {milestones[activeTimeline].year}
                     </span>
@@ -496,8 +520,8 @@ export default function AboutPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-4 justify-center lg:justify-end shrink-0">
-            <Link href="/contact" className="clay-button bg-white text-brand-teal-900 hover:bg-brand-cream text-sm">
-              <IconPhone size={16} color="#0A3D3D" />
+            <Link href="/contact" className="clay-yellow-button yellow-halo text-sm !py-3.5 !px-8">
+              <IconBolt size={16} color="#0A3D3D" />
               <span>Contact Executive Team</span>
             </Link>
             <Link href="/courses" className="clay-button clay-navy text-white text-sm">

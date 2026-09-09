@@ -17,6 +17,10 @@ import {
   IconPhone,
   IconMail,
   IconLocation,
+  IconSparkle,
+  IconBolt,
+  IconStarSolid,
+  IconAward,
 } from '@/components/icons';
 
 /* ===== PARTNER LOGOS ===== */
@@ -91,6 +95,7 @@ const coreServices = [
     clayClass: 'clay-teal',
     accent: '#2AA6A6',
     deliverable: 'Live Interactive Sessions',
+    badge: 'HIGH DEMAND',
   },
   {
     id: 'content',
@@ -166,6 +171,7 @@ const coreServices = [
     clayClass: 'clay-mint',
     accent: '#7EDCCA',
     deliverable: 'VPAT & Remediated Assets',
+    badge: 'WCAG 2.2 AAA',
   },
   {
     id: 'ebook',
@@ -196,6 +202,7 @@ const coreServices = [
     clayClass: 'clay-navy',
     accent: '#0F172A',
     deliverable: 'Verified Training Corpora',
+    badge: 'TRENDING AI',
   },
 ];
 
@@ -377,10 +384,16 @@ export default function HomePage() {
             {/* Left Column: Hero Copy */}
             <div className="lg:col-span-7 flex flex-col items-start text-left">
               
-              {/* Tactile Clay Badge */}
-              <div className="clay-badge clay-terracotta mb-6">
-                <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
-                <span>INNOVATE • EDUCATE • ELEVATE</span>
+              {/* Tactile Badges */}
+              <div className="flex flex-wrap items-center gap-3 mb-6">
+                <div className="clay-badge clay-terracotta">
+                  <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                  <span>INNOVATE • EDUCATE • ELEVATE</span>
+                </div>
+                <div className="yellow-sticker">
+                  <IconSparkle size={13} color="#0A3D3D" />
+                  <span>TOP 1% EDTECH PARTNER</span>
+                </div>
               </div>
 
               {/* Bold Editorial Headline */}
@@ -390,8 +403,11 @@ export default function HomePage() {
               >
                 Learn Smarter,
                 <br />
-                <span className="bg-gradient-to-r from-brand-teal-800 via-brand-teal-500 to-brand-mint bg-clip-text text-transparent">
-                  Grow Faster.
+                <span className="relative inline-block">
+                  <span className="relative z-10 bg-gradient-to-r from-brand-teal-900 via-brand-teal-700 to-brand-teal-900 bg-clip-text text-transparent">
+                    Grow Faster.
+                  </span>
+                  <span className="absolute left-0 right-0 bottom-2 h-3.5 sm:h-4.5 bg-[#FFE600] -rotate-1 rounded-sm -z-0 opacity-90" />
                 </span>
               </h1>
 
@@ -404,8 +420,9 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-4 mb-10 w-full sm:w-auto">
                 <Link 
                   href="/courses" 
-                  className="clay-button clay-teal text-white !py-3.5 !px-8 text-sm"
+                  className="clay-yellow-button yellow-halo text-brand-teal-900 !py-3.5 !px-8 text-sm"
                 >
+                  <IconBolt size={16} color="#0A3D3D" />
                   <span>Explore Solutions</span>
                   <IconArrowRight size={16} />
                 </Link>
@@ -457,6 +474,12 @@ export default function HomePage() {
             {/* Right Column: Interactive Showcase */}
             <div className="lg:col-span-5 relative flex flex-col items-center">
               
+              {/* Floating Guarantee Sticker */}
+              <div className="absolute -top-4 -left-3 sm:-left-5 yellow-sticker z-30 shadow-md">
+                <IconBolt size={13} color="#0A3D3D" />
+                <span>FAST 24H SLA</span>
+              </div>
+
               {/* Tactile Frame Showcase */}
               <div className="clay-surface relative w-full p-4 bg-white">
                 <div className="relative rounded-2xl overflow-hidden aspect-[4/3] bg-brand-teal-900 group">
@@ -470,7 +493,8 @@ export default function HomePage() {
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-teal-900/70 via-transparent to-transparent pointer-events-none" />
 
                   {/* Clay Top Badge */}
-                  <div className="absolute top-4 left-4 clay-badge clay-ochre text-brand-teal-900 shadow-md">
+                  <div className="absolute top-4 left-4 clay-yellow-badge shadow-md">
+                    <IconStarSolid size={12} color="#0A3D3D" />
                     <span>99.4% Student Success</span>
                   </div>
 
@@ -611,9 +635,9 @@ export default function HomePage() {
             </ScrollReveal>
 
             <ScrollReveal delay={100}>
-              <div className="clay-surface clay-ochre p-6 text-center flex flex-col items-center justify-center">
-                <span className="text-3xl sm:text-4xl font-extrabold font-syne mb-1">10M+</span>
-                <span className="text-xs font-bold uppercase tracking-wider opacity-90">Questions Answered</span>
+              <div className="clay-surface clay-yellow p-6 text-center flex flex-col items-center justify-center">
+                <span className="text-3xl sm:text-4xl font-extrabold font-syne mb-1 text-brand-teal-900">10M+</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-brand-teal-900/90">Questions Answered</span>
               </div>
             </ScrollReveal>
 
@@ -676,13 +700,21 @@ export default function HomePage() {
               <ScrollReveal key={service.id} delay={idx * 50}>
                 <div className="clay-surface p-7 flex flex-col justify-between h-full bg-white">
                   <div>
-                    {/* Header with deliverable badge */}
+                    {/* Header with deliverable badge and optional yellow badge */}
                     <div className="flex items-center justify-between gap-2 mb-4">
-                      <span className="text-[11px] font-bold tracking-wider uppercase text-brand-teal-700">
-                        {service.deliverable}
-                      </span>
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="text-[11px] font-bold tracking-wider uppercase text-brand-teal-700">
+                          {service.deliverable}
+                        </span>
+                        {service.badge && (
+                          <span className="clay-yellow-badge !text-[9px] !py-0.5 !px-2">
+                            <IconSparkle size={9} color="#0A3D3D" />
+                            <span>{service.badge}</span>
+                          </span>
+                        )}
+                      </div>
                       <span 
-                        className="w-3 h-3 rounded-full border border-black/20" 
+                        className="w-3 h-3 rounded-full border border-black/20 shrink-0" 
                         style={{ background: service.accent }} 
                       />
                     </div>
@@ -1087,8 +1119,9 @@ export default function HomePage() {
           <div className="relative z-10 flex flex-wrap gap-4 justify-center lg:justify-end shrink-0">
             <Link 
               href="/contact" 
-              className="clay-button clay-terracotta text-white !py-3.5 !px-8 text-sm"
+              className="clay-yellow-button yellow-halo !py-3.5 !px-8 text-sm"
             >
+              <IconBolt size={16} color="#0A3D3D" />
               <span>Schedule Discovery Call</span>
               <IconArrowRight size={16} />
             </Link>
