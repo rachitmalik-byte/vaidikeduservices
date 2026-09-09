@@ -216,7 +216,7 @@ export function Navbar() {
           <ThemeToggle />
           <Link 
             to="/contact" 
-            className="bg-[var(--text-primary)] text-[var(--bg-primary)] px-5 py-2.5 rounded-full text-[13px] font-bold tracking-wide hover:opacity-90 transition-opacity shadow-sm"
+            className="bg-[#FFE600] text-[#072626] hover:bg-[#FFE600]/90 px-5 py-2.5 rounded-full text-[13px] font-black tracking-wide transition-all shadow-md"
           >
             Request Proposal
           </Link>
@@ -261,7 +261,7 @@ export function Navbar() {
               </Link>
               <Link 
                 to="/contact" 
-                className="w-full bg-[var(--text-primary)] text-[var(--bg-primary)] py-3 rounded-full text-center text-sm font-bold mt-2"
+                className="w-full bg-[#FFE600] text-[#072626] py-3.5 rounded-full text-center text-sm font-black mt-2 shadow-md"
               >
                 Request Proposal
               </Link>

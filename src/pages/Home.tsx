@@ -1,5 +1,5 @@
 import { PageTransition } from '../components/PageTransition';
-import { AnimatedSection, AnimatedItem } from '../components/AnimatedSection';
+import { AnimatedSection } from '../components/AnimatedSection';
 import { DepthElement } from '../components/DepthElement';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { TiltCard } from '../components/TiltCard';
@@ -24,12 +24,17 @@ import {
   Sparkles,
   School,
   Globe2,
-  FileText
+  FileText,
+  AlertTriangle,
+  Zap,
+  Check
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform } from 'motion/react';
+import { motion } from 'motion/react';
 import { ClientSlider } from '../components/ClientSlider';
 import WorldMapLite from '../components/WorldMapLite';
+import { StickyScrollShowcase } from '../components/StickyScrollShowcase';
+import { ScopeEstimator } from '../components/ScopeEstimator';
 import { useState } from 'react';
 
 /* ===== CORE SERVICES DATA ===== */
@@ -42,6 +47,7 @@ const coreServices = [
     icon: Video,
     metric: '+48% Learning Gain',
     tag: 'Live Delivery',
+    image: '/images/vaidik-tutoring-interactive.jpg'
   },
   {
     id: 'content',
@@ -51,6 +57,7 @@ const coreServices = [
     icon: BookMarked,
     metric: '99.8% Precision',
     tag: 'Curriculum Solutions',
+    image: '/images/vaidik-curriculum-blueprint.jpg'
   },
   {
     id: 'instructional',
@@ -60,6 +67,7 @@ const coreServices = [
     icon: Layers,
     metric: 'SCORM/xAPI Certified',
     tag: 'Courseware',
+    image: '/images/vaidik-curriculum-studio.jpg'
   },
   {
     id: 'curriculum',
@@ -69,6 +77,7 @@ const coreServices = [
     icon: GraduationCap,
     metric: 'Full Standards Alignment',
     tag: 'Architecture',
+    image: '/images/vaidik-curriculum-studio.jpg'
   },
   {
     id: 'assessment',
@@ -78,6 +87,7 @@ const coreServices = [
     icon: FileCheck2,
     metric: 'IRT Validated',
     tag: 'Assessment',
+    image: '/images/vaidik-curriculum-blueprint.jpg'
   },
   {
     id: 'accessibility',
@@ -87,6 +97,7 @@ const coreServices = [
     icon: Eye,
     metric: 'WCAG 2.2 AAA',
     tag: 'Compliance',
+    image: '/images/vaidik-tutoring-interactive.jpg'
   },
   {
     id: 'ebook',
@@ -96,6 +107,7 @@ const coreServices = [
     icon: BookCopy,
     metric: 'EPUB3 / ONIX',
     tag: 'Publishing',
+    image: '/images/vaidik-curriculum-studio.jpg'
   },
   {
     id: 'ai',
@@ -105,74 +117,7 @@ const coreServices = [
     icon: Cpu,
     metric: '10M+ Tokens Labeled',
     tag: 'AI Intelligence',
-  },
-];
-
-/* ===== 4-STAGE PIPELINE ===== */
-const pipelineStages = [
-  {
-    step: '01',
-    phase: 'Scoping & Alignment',
-    title: 'Diagnostic Needs Analysis',
-    desc: 'Exhaustive pedagogical audit of target syllabus, student cohorts, LMS requirements, and regional standards before drafting specifications.',
-  },
-  {
-    step: '02',
-    phase: 'Prototyping & Architecture',
-    title: 'Pedagogical Framework Design',
-    desc: 'Authoring blueprint storyboards, Bloom\'s Taxonomy matrices, and pilot module prototypes for institutional stakeholder review.',
-  },
-  {
-    step: '03',
-    phase: 'Production & Rigor',
-    title: 'Double-Blind SME Authoring & QA',
-    desc: 'Authored exclusively by vetted domain specialists and reviewed through independent double-blind peer inspection, verifying 99.8% precision.',
-  },
-  {
-    step: '04',
-    phase: 'Integration & Scale',
-    title: 'LMS Deployment & SLA Warranty',
-    desc: 'Packaged into SCORM/xAPI bundles or direct API feeds, protected by bilateral clean-room NDAs and dedicated 24/7 project management.',
-  },
-];
-
-/* ===== INDUSTRY VERTICALS ===== */
-const verticals = [
-  {
-    title: 'K-12 School Districts',
-    desc: 'High-dosage tutoring intervention programs, state-standards aligned question banks, and remedial STEM content.',
-    icon: School,
-    footprint: '150+ Districts Supported',
-  },
-  {
-    title: 'Higher Education & Universities',
-    desc: 'Online degree program design, asynchronous lecture transcription, MathML accessibility, and LMS course migration.',
-    icon: GraduationCap,
-    footprint: '45+ Universities',
-  },
-  {
-    title: 'EdTech Scale-Ups & Platforms',
-    desc: 'Rapid content scaling, white-label live tutoring staffing, automated assessment pipelines, and 24/7 homework help.',
-    icon: Sparkles,
-    footprint: '80+ Tech Partners',
-  },
-  {
-    title: 'Publishing Houses',
-    desc: 'Authoring solutions manuals, test banks, interactive EPUB3 eBooks, and instructor digital resource suites.',
-    icon: BookCopy,
-    footprint: '2M+ Pages Authored',
-  },
-  {
-    title: 'Corporate Enterprises & L&D',
-    desc: 'Employee upskilling modules, regulatory compliance training, branching scenario e-learning, and talent assessment.',
-    icon: Building2,
-    footprint: '90+ Enterprise Programs',
-  },
-  {
-    title: 'AI & Foundation Model Labs',
-    desc: 'Subject matter expert labeling, RLHF ranking, textbook OCR cleanup, and educational benchmark evaluation datasets.',
-    icon: Cpu,
-    footprint: '10M+ Tokens Verified',
+    image: '/images/vaidik-ai-data-lab.jpg'
   },
 ];
 
@@ -243,89 +188,135 @@ export default function Home() {
 
   return (
     <PageTransition>
+      
       {/* ─────────────────────────────────────────────────────────
-          1. HERO SECTION: STEMAITRAIN-STYLED FULL VIEWPORT
+          1. HERO SECTION: CINEMATIC ASYMMETRIC ENTERPRISE HERO
       ────────────────────────────────────────────────────────── */}
-      <section className="relative min-h-[92vh] flex flex-col justify-center px-6 overflow-hidden pt-36 pb-20">
+      <section className="relative min-h-[95vh] flex flex-col justify-center px-6 sm:px-10 overflow-hidden pt-36 pb-24">
         
-        {/* Abstract Background Visual */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 0.35 }}
-          transition={{ duration: 1.5, ease: "easeOut" }}
-          className="absolute inset-0 z-0 overflow-hidden pointer-events-none"
-        >
-          <img 
-            src="/images/vaidik-hero-abstract.jpg" 
-            alt="Intelligent Education Infrastructure" 
-            className="w-full h-full object-cover object-center filter saturate-150 brightness-90 dark:brightness-75"
-          />
-        </motion.div>
-
-        {/* Ambient Teal Aura */}
+        {/* Subtle Background Glows */}
         <div className="hero-aura" />
+        <div className="absolute top-1/3 -right-24 w-[500px] h-[500px] rounded-full bg-[#FFE600]/10 blur-[130px] pointer-events-none" />
 
-        {/* Backdrop Tint */}
-        <div className="absolute inset-0 bg-[var(--bg-primary)]/75 dark:bg-[var(--bg-primary)]/85 z-0 pointer-events-none" />
-
-        <div className="max-w-[1500px] w-full mx-auto relative z-10 flex flex-col justify-center min-h-[60vh]">
-          <AnimatedSection className="w-full flex flex-col items-center justify-center text-center">
+        <div className="max-w-[1500px] w-full mx-auto relative z-10">
+          
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             
-            {/* Top Tagline Badge */}
-            <motion.div 
-              initial={{ opacity: 0, y: -16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-subtle bg-secondary/80 backdrop-blur-md text-xs font-bold tracking-[0.2em] uppercase text-[var(--accent)] mb-8 shadow-sm"
-            >
-              <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse" />
-              <span>B2B Education Outsourcing • Founded 2018</span>
-            </motion.div>
+            {/* Left Content Column */}
+            <div className="lg:col-span-7 flex flex-col items-start text-left">
+              
+              {/* High-Contrast Canary Yellow Artifact Badge */}
+              <motion.div 
+                initial={{ opacity: 0, y: -16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFE600] text-[#072626] text-xs font-black tracking-wider uppercase mb-8 shadow-md"
+              >
+                <Sparkles className="w-4 h-4 fill-current" />
+                <span>Enterprise Educational Infrastructure • Founded 2018</span>
+              </motion.div>
 
-            {/* Proof Stats Centered */}
-            <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 mb-8 text-sm sm:text-base font-medium">
-              <p className="text-primary">
-                <span className="text-[var(--accent)] font-bold text-lg"><AnimatedCounter value={500} />+</span> Institutional Clients
-              </p>
-              <div className="w-1.5 h-1.5 rounded-full bg-secondary opacity-60 hidden sm:block" />
-              <p className="text-secondary">
-                <span className="text-primary font-bold text-lg"><AnimatedCounter value={400} />+</span> Subject Specialists
-              </p>
-              <div className="w-1.5 h-1.5 rounded-full bg-secondary opacity-60 hidden sm:block" />
-              <p className="text-secondary">
-                <span className="text-primary font-bold text-lg"><AnimatedCounter value={100} />K+</span> Assets Delivered
-              </p>
-            </div>
-
-            {/* Bold Headline (Strictly NO personal names) */}
-            <div className="relative z-10 w-full mb-8 flex flex-col items-center max-w-5xl">
-              <h1 className="text-4xl sm:text-6xl md:text-7xl font-sans font-extrabold tracking-tight text-primary leading-[1.08] mb-6">
-                The Operational Engine for <br />
-                <span className="text-[var(--accent)] italic font-serif">Global Curriculum</span> & High-Dosage Tutoring.
+              {/* Bold Editorial Headline */}
+              <h1 className="text-4xl sm:text-6xl xl:text-7xl font-sans font-extrabold tracking-tight text-primary leading-[1.08] mb-6">
+                The Operational Backbone for <br />
+                <span className="text-[#FFE600] italic font-serif">Global Curriculum</span> & High-Dosage Tutoring.
               </h1>
-              <p className="text-base sm:text-xl text-secondary max-w-3xl leading-relaxed font-normal">
-                Vaidik delivers accredited educational infrastructure to EdTech platforms, publishing houses, school districts, and AI laboratories worldwide. ISO 9001:2015 certified delivery, double-blind peer review, and 99.4% SLA adherence.
+
+              <p className="text-base sm:text-xl text-secondary max-w-2xl leading-relaxed mb-8">
+                Vaidik delivers accredited educational content, psychometric assessment banks, and 24/7 tutoring operations to EdTech scale-ups, school districts, and global publishers. Protected by ISO 9001:2015 and double-blind academic review.
               </p>
+
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center gap-4 mb-12">
+                <Link 
+                  to="/contact"
+                  className="bg-[#FFE600] text-[#072626] hover:bg-[#FFE600]/90 px-8 py-4 rounded-full text-sm font-black tracking-wide transition-all shadow-lg hover:shadow-xl flex items-center gap-2 group"
+                >
+                  <span>Request Institutional Proposal</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+                <Link 
+                  to="/services"
+                  className="bg-secondary/90 backdrop-blur-md text-primary border border-subtle hover:border-[var(--accent)] px-8 py-4 rounded-full text-sm font-bold tracking-wide transition-all shadow-sm"
+                >
+                  Explore 8 Disciplines
+                </Link>
+              </div>
+
+              {/* Live Metric Proof Strip */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full pt-8 border-t border-subtle">
+                <div>
+                  <div className="text-2xl sm:text-3xl font-black text-primary font-serif">
+                    <AnimatedCounter value={500} />+
+                  </div>
+                  <div className="text-xs text-secondary font-medium mt-1">Institutional Clients</div>
+                </div>
+                <div>
+                  <div className="text-2xl sm:text-3xl font-black text-[#FFE600] font-serif">
+                    <AnimatedCounter value={400} />+
+                  </div>
+                  <div className="text-xs text-secondary font-medium mt-1">Vetted Master/PhD SMEs</div>
+                </div>
+                <div>
+                  <div className="text-2xl sm:text-3xl font-black text-primary font-serif">
+                    <AnimatedCounter value={2} />M+
+                  </div>
+                  <div className="text-xs text-secondary font-medium mt-1">Pages & Items Delivered</div>
+                </div>
+                <div>
+                  <div className="text-2xl sm:text-3xl font-black text-[var(--accent)] font-serif">
+                    99.4%
+                  </div>
+                  <div className="text-xs text-secondary font-medium mt-1">Contract SLA Uptime</div>
+                </div>
+              </div>
+
             </div>
 
-            {/* Primary Action Buttons */}
-            <div className="flex flex-wrap items-center justify-center gap-4 z-20">
-              <Link 
-                to="/contact"
-                className="bg-[var(--text-primary)] text-[var(--bg-primary)] px-8 py-4 rounded-full text-sm font-bold tracking-wide hover:opacity-90 transition-all shadow-md flex items-center gap-2 group"
-              >
-                <span>Request Institutional Proposal</span>
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-              <Link 
-                to="/services"
-                className="bg-secondary/90 backdrop-blur-md text-primary border border-subtle px-8 py-4 rounded-full text-sm font-bold tracking-wide hover:bg-secondary transition-all shadow-sm"
-              >
-                Explore 8 Practice Areas
-              </Link>
+            {/* Right Visual Showcase Card */}
+            <div className="lg:col-span-5 relative">
+              <div className="relative rounded-[36px] overflow-hidden border border-subtle bg-secondary shadow-2xl group">
+                
+                {/* Visual Image */}
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <img 
+                    src="/images/vaidik-tutoring-interactive.jpg" 
+                    alt="High-Dosage Tutoring in Action"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-transparent to-transparent opacity-80" />
+                </div>
+
+                {/* Floating Telemetry Badges */}
+                <div className="absolute top-4 left-4 z-20">
+                  <div className="px-3.5 py-1.5 rounded-xl bg-[#FFE600] text-[#072626] text-[11px] font-black tracking-wider uppercase shadow-lg flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-[#072626] animate-pulse" />
+                    <span>Live Tutoring Pod</span>
+                  </div>
+                </div>
+
+                <div className="absolute top-4 right-4 z-20">
+                  <div className="px-3 py-1 rounded-xl bg-neutral-950/80 backdrop-blur-md border border-white/20 text-white text-[10px] font-mono">
+                    +48% Learning Gain
+                  </div>
+                </div>
+
+                {/* Card Lower Details */}
+                <div className="p-6 relative z-10 -mt-8 bg-secondary/95 backdrop-blur-md rounded-b-[36px] border-t border-subtle">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-bold text-primary">Noida Global Operations Center</span>
+                    <span className="text-[10px] font-mono text-[var(--accent)] font-bold">24/7 Pod Delivery</span>
+                  </div>
+                  <p className="text-xs text-secondary leading-relaxed">
+                    Connecting school districts and EdTech platforms with dedicated subject specialists operating under double-blind peer inspection.
+                  </p>
+                </div>
+
+              </div>
             </div>
 
-          </AnimatedSection>
+          </div>
+
         </div>
       </section>
 
@@ -335,114 +326,246 @@ export default function Home() {
       <ClientSlider />
 
       {/* ─────────────────────────────────────────────────────────
-          3. CORE 8 SERVICES (TILTCARD GRID)
+          3. EDITORIAL STORYTELLING: THE OUTSOURCING DILEMMA
       ────────────────────────────────────────────────────────── */}
-      <section className="py-24 px-6 relative bg-primary">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-28 px-6 sm:px-10 bg-secondary border-y border-subtle relative overflow-hidden">
+        <div className="max-w-[1440px] mx-auto">
           
-          <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[var(--accent)] mb-3">
-              Full-Spectrum Capabilities
-            </p>
-            <h2 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-primary mb-4">
-              8 Specialized Educational Disciplines
-            </h2>
-            <p className="text-secondary text-sm sm:text-base leading-relaxed">
-              Every service is delivered under documented SLAs, dedicated project managers, and verifiable quality benchmarks.
-            </p>
-          </AnimatedSection>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            
+            {/* Left Narrative Column */}
+            <div className="lg:col-span-6">
+              <AnimatedSection>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FFE600]/20 border border-[#FFE600]/40 text-[#072626] dark:text-[#FFE600] text-xs font-black uppercase tracking-wider mb-4">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>The Institutional Reality</span>
+                </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {coreServices.map((service, idx) => (
-              <AnimatedSection key={service.id} delay={idx * 0.05}>
-                <TiltCard className="p-7 rounded-3xl border border-subtle bg-secondary flex flex-col justify-between h-full shadow-sm hover:border-[var(--accent)]/40 transition-all">
-                  <div>
-                    <div className="flex items-center justify-between mb-5">
-                      <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center text-[var(--accent)] shadow-sm">
-                        <service.icon className="w-6 h-6" />
-                      </div>
-                      <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-[var(--accent)]/10 text-[var(--accent)]">
-                        {service.tag}
-                      </span>
+                <h2 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-primary mb-6 leading-tight">
+                  Why Educational Outsourcing Fails — And How Vaidik Fixes It.
+                </h2>
+
+                <p className="text-secondary text-sm sm:text-base leading-relaxed mb-6">
+                  Every education company reaches a tipping point where internal authoring cannot scale, and unmanaged freelance platforms create template chaos, factual inaccuracies, and administrative burnout.
+                </p>
+
+                {/* Problem vs Solution Comparison Blocks */}
+                <div className="space-y-4 mb-8">
+                  <div className="p-4 rounded-2xl bg-primary border border-red-500/20 flex items-start gap-3">
+                    <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="text-xs font-bold text-primary">The Unmanaged Freelance Trap</h4>
+                      <p className="text-xs text-secondary mt-1">
+                        High turnover, zero double-blind review, unpredictable subject mastery, and severe IP leakage risks.
+                      </p>
                     </div>
-
-                    <h3 className="text-lg font-bold text-primary mb-1">
-                      {service.title}
-                    </h3>
-                    <p className="text-xs font-semibold text-[var(--accent)] mb-3">
-                      {service.subtitle}
-                    </p>
-                    <p className="text-xs text-secondary leading-relaxed mb-6">
-                      {service.desc}
-                    </p>
                   </div>
 
-                  <div className="pt-4 border-t border-subtle flex items-center justify-between">
-                    <span className="text-xs font-bold text-primary font-mono">
-                      {service.metric}
-                    </span>
-                    <Link 
-                      to={`/services?tab=${service.id}`}
-                      className="text-xs font-semibold text-[var(--accent)] hover:underline flex items-center gap-1 group"
-                    >
-                      <span>Explore</span>
-                      <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                    </Link>
-                  </div>
-                </TiltCard>
-              </AnimatedSection>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────
-          4. 4-STAGE DELIVERY FRAMEWORK
-      ────────────────────────────────────────────────────────── */}
-      <section className="py-24 px-6 bg-secondary border-y border-subtle relative overflow-hidden">
-        <div className="max-w-7xl mx-auto">
-          
-          <AnimatedSection className="max-w-3xl mb-16">
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[var(--accent)] mb-3">
-              Delivery Protocol // Zero-Defect Architecture
-            </p>
-            <h2 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-primary mb-4">
-              The 4-Stage Institutional Framework
-            </h2>
-            <p className="text-secondary text-sm sm:text-base leading-relaxed">
-              From diagnostic scoping through double-blind peer inspection and LMS packaging, each project executes through a rigorous blueprint ledger.
-            </p>
-          </AnimatedSection>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {pipelineStages.map((stage, i) => (
-              <AnimatedSection key={stage.step} delay={i * 0.1}>
-                <div className="p-7 rounded-3xl bg-primary border border-subtle flex flex-col justify-between h-full relative group hover:border-[var(--accent)]/50 transition-colors">
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <span className="text-3xl font-serif font-extrabold text-[var(--accent)]">
-                        {stage.step}
-                      </span>
-                      <span className="text-[10px] font-bold text-secondary uppercase tracking-wider">
-                        {stage.phase}
-                      </span>
+                  <div className="p-4 rounded-2xl bg-primary border border-[#FFE600]/40 flex items-start gap-3 shadow-sm">
+                    <CheckCircle2 className="w-5 h-5 text-[#FFE600] shrink-0 mt-0.5" />
+                    <div>
+                      <h4 className="text-xs font-bold text-primary">The Vaidik Clean-Room Infrastructure</h4>
+                      <p className="text-xs text-secondary mt-1">
+                        400+ permanent Master’s and Ph.D. subject specialists at our Noida HQ operating under bilateral NDAs, double-blind peer verification, and 99.4% SLA adherence.
+                      </p>
                     </div>
-
-                    <h3 className="text-lg font-bold text-primary mb-3">
-                      {stage.title}
-                    </h3>
-                    <p className="text-xs text-secondary leading-relaxed">
-                      {stage.desc}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 pt-4 border-t border-subtle flex items-center gap-2 text-[11px] font-semibold text-[var(--accent)]">
-                    <CheckCircle2 className="w-4 h-4 shrink-0" />
-                    <span>Quality Milestone Review</span>
                   </div>
                 </div>
+
+                <div className="flex items-center gap-4">
+                  <Link
+                    to="/about"
+                    className="inline-flex items-center gap-2 text-xs font-bold text-primary hover:text-[var(--accent)] transition-colors group"
+                  >
+                    <span>Read Our Institutional Governance Story</span>
+                    <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </div>
               </AnimatedSection>
+            </div>
+
+            {/* Right Campus Atrium Visual */}
+            <div className="lg:col-span-6 relative">
+              <div className="relative rounded-3xl overflow-hidden border border-subtle bg-primary shadow-2xl">
+                <div className="aspect-[16/11] overflow-hidden">
+                  <img 
+                    src="/images/vaidik-collaborative-campus.jpg" 
+                    alt="Vaidik Eduservices Noida Global Headquarters Atrium"
+                    className="w-full h-full object-cover" 
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-transparent to-transparent opacity-60 pointer-events-none" />
+                </div>
+
+                {/* Floating Campus Badge with Yellow Pill */}
+                <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-secondary/95 backdrop-blur-md border border-subtle shadow-lg flex items-center justify-between">
+                  <div>
+                    <div className="text-xs font-bold text-primary flex items-center gap-2">
+                      <span>Noida Delivery Operations Atrium</span>
+                      <span className="w-2 h-2 rounded-full bg-[#FFE600]" />
+                    </div>
+                    <div className="text-[10px] text-secondary font-mono mt-0.5">
+                      House No. C-183, Alpha-1, Greater Noida, UP • 24/7 Desks
+                    </div>
+                  </div>
+                  <span className="text-xs font-black text-[#FFE600] font-mono">
+                    EST. 2018
+                  </span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────
+          4. 8 SPECIALIZED DISCIPLINES (FLAGSHIP VISUAL SHOWCASE)
+      ────────────────────────────────────────────────────────── */}
+      <section className="py-28 px-6 sm:px-10 bg-primary relative">
+        <div className="max-w-[1440px] mx-auto">
+          
+          <AnimatedSection className="text-center max-w-3xl mx-auto mb-20">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE600] text-[#072626] text-[11px] font-black tracking-wider uppercase mb-3 shadow-sm">
+              Full-Spectrum Delivery
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-primary mb-4">
+              8 Enterprise Educational Practices
+            </h2>
+            <p className="text-secondary text-sm sm:text-base leading-relaxed">
+              Every practice is led by domain chairs, backed by documented SLAs, psychometric validation, and seamless LMS integration.
+            </p>
+          </AnimatedSection>
+
+          {/* 3 Flagship Visual Cards */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            
+            {/* Flagship 1: Tutoring */}
+            <div className="rounded-3xl border border-subtle bg-secondary overflow-hidden shadow-lg flex flex-col justify-between group hover:border-[#FFE600]/60 transition-all">
+              <div>
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <img 
+                    src="/images/vaidik-tutoring-interactive.jpg" 
+                    alt="Online Tutoring Services" 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#FFE600] text-[#072626] text-[10px] font-black uppercase tracking-wider">
+                    Flagship Practice
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center justify-between text-xs text-[var(--accent)] font-bold mb-1">
+                    <span>1-on-1 & Small Group</span>
+                    <span className="font-mono text-[#FFE600]">+48% Gain</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-primary mb-2">Online Tutoring Services</h3>
+                  <p className="text-xs text-secondary leading-relaxed mb-4">
+                    High-Dosage Tutoring (HDT) intervention frameworks matched via psychometric diagnostics for school districts and higher education.
+                  </p>
+                </div>
+              </div>
+              <div className="p-6 pt-0">
+                <Link 
+                  to="/services?tab=tutoring"
+                  className="w-full py-3 rounded-xl bg-primary border border-subtle hover:border-[#FFE600] text-xs font-bold text-primary flex items-center justify-center gap-2 transition-colors"
+                >
+                  <span>Explore Tutoring Framework</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Flagship 2: Curriculum & E-Learning */}
+            <div className="rounded-3xl border border-subtle bg-secondary overflow-hidden shadow-lg flex flex-col justify-between group hover:border-[#FFE600]/60 transition-all">
+              <div>
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <img 
+                    src="/images/vaidik-curriculum-studio.jpg" 
+                    alt="Curriculum Development & Instructional Design" 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#FFE600] text-[#072626] text-[10px] font-black uppercase tracking-wider">
+                    Courseware Architecture
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center justify-between text-xs text-[var(--accent)] font-bold mb-1">
+                    <span>ADDIE / SAM / Bloom's</span>
+                    <span className="font-mono text-[#FFE600]">SCORM/xAPI</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-primary mb-2">Curriculum & Instructional Design</h3>
+                  <p className="text-xs text-secondary leading-relaxed mb-4">
+                    Complete syllabus blueprints, Storyline 360 interactive simulations, and competency pathways authored by certified educators.
+                  </p>
+                </div>
+              </div>
+              <div className="p-6 pt-0">
+                <Link 
+                  to="/services?tab=curriculum"
+                  className="w-full py-3 rounded-xl bg-primary border border-subtle hover:border-[#FFE600] text-xs font-bold text-primary flex items-center justify-center gap-2 transition-colors"
+                >
+                  <span>Explore Curriculum Architecture</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Flagship 3: AI Training Data */}
+            <div className="rounded-3xl border border-subtle bg-secondary overflow-hidden shadow-lg flex flex-col justify-between group hover:border-[#FFE600]/60 transition-all">
+              <div>
+                <div className="relative aspect-[16/10] overflow-hidden">
+                  <img 
+                    src="/images/vaidik-ai-data-lab.jpg" 
+                    alt="AI Training Data & Cognitive Evaluation" 
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#FFE600] text-[#072626] text-[10px] font-black uppercase tracking-wider">
+                    Cognitive AI Lab
+                  </div>
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center justify-between text-xs text-[var(--accent)] font-bold mb-1">
+                    <span>Human-in-the-Loop RLHF</span>
+                    <span className="font-mono text-[#FFE600]">10M+ Tokens</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-primary mb-2">AI Training Data Solutions</h3>
+                  <p className="text-xs text-secondary leading-relaxed mb-4">
+                    Domain prompt engineering, multi-step math reasoning evaluation, and LLM alignment powered by 400+ domain specialists.
+                  </p>
+                </div>
+              </div>
+              <div className="p-6 pt-0">
+                <Link 
+                  to="/services?tab=ai"
+                  className="w-full py-3 rounded-xl bg-primary border border-subtle hover:border-[#FFE600] text-xs font-bold text-primary flex items-center justify-center gap-2 transition-colors"
+                >
+                  <span>Explore AI Data Framework</span>
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Remaining Disciplines Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+            {coreServices.slice(3).map((service) => (
+              <TiltCard key={service.id} className="p-6 rounded-2xl border border-subtle bg-secondary flex flex-col justify-between hover:border-[#FFE600]/40 transition-all">
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-[var(--accent)] mb-4">
+                    <service.icon className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-sm font-bold text-primary mb-1">{service.title}</h4>
+                  <p className="text-[11px] text-secondary leading-relaxed mb-4">{service.desc.slice(0, 85)}...</p>
+                </div>
+                <div className="pt-3 border-t border-subtle flex items-center justify-between text-[11px]">
+                  <span className="font-mono font-bold text-[#FFE600]">{service.metric}</span>
+                  <Link to={`/services?tab=${service.id}`} className="text-[var(--accent)] font-bold hover:underline flex items-center">
+                    <span>View</span>
+                    <ChevronRight className="w-3 h-3" />
+                  </Link>
+                </div>
+              </TiltCard>
             ))}
           </div>
 
@@ -450,16 +573,30 @@ export default function Home() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
-          5. GLOBAL DELIVERY FOOTPRINT (WORLDMAPLITE)
+          5. PINNED STOP-SCROLL SHOWCASE (THE 4-STAGE DELIVERY PROTOCOL)
       ────────────────────────────────────────────────────────── */}
-      <section className="py-24 px-6 bg-primary relative overflow-hidden">
-        <div className="max-w-7xl mx-auto">
+      <StickyScrollShowcase />
+
+      {/* ─────────────────────────────────────────────────────────
+          6. INTERACTIVE OPERATIONAL SCOPING ESTIMATOR
+      ────────────────────────────────────────────────────────── */}
+      <section className="py-28 px-6 sm:px-10 bg-primary relative">
+        <div className="max-w-5xl mx-auto">
+          <ScopeEstimator />
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────
+          7. GLOBAL DELIVERY FOOTPRINT (WORLDMAPLITE WITH YELLOW BEACONS)
+      ────────────────────────────────────────────────────────── */}
+      <section className="py-28 px-6 sm:px-10 bg-secondary border-t border-subtle relative overflow-hidden">
+        <div className="max-w-[1440px] mx-auto">
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             <div className="lg:col-span-5">
               <AnimatedSection>
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-subtle bg-secondary text-[11px] font-bold uppercase tracking-wider text-[var(--accent)] mb-4">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFE600] text-[#072626] text-[11px] font-black uppercase tracking-wider mb-4 shadow-sm">
                   <Globe2 className="w-3.5 h-3.5" />
                   <span>Global Operations Network</span>
                 </div>
@@ -471,19 +608,19 @@ export default function Home() {
                 </p>
 
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl bg-secondary border border-subtle">
-                    <div className="text-2xl font-extrabold text-primary font-serif">150+</div>
+                  <div className="p-5 rounded-2xl bg-primary border border-subtle">
+                    <div className="text-3xl font-extrabold text-[#FFE600] font-serif">150+</div>
                     <div className="text-xs text-secondary mt-1">US School Districts</div>
                   </div>
-                  <div className="p-4 rounded-2xl bg-secondary border border-subtle">
-                    <div className="text-2xl font-extrabold text-primary font-serif">24/7</div>
+                  <div className="p-5 rounded-2xl bg-primary border border-subtle">
+                    <div className="text-3xl font-extrabold text-[#FFE600] font-serif">24/7</div>
                     <div className="text-xs text-secondary mt-1">Real-Time Support Desks</div>
                   </div>
                 </div>
               </AnimatedSection>
             </div>
 
-            <div className="lg:col-span-7 relative min-h-[420px] rounded-3xl bg-secondary border border-subtle overflow-hidden shadow-sm">
+            <div className="lg:col-span-7 relative min-h-[440px] rounded-3xl bg-primary border border-subtle overflow-hidden shadow-xl">
               <WorldMapLite />
             </div>
 
@@ -493,73 +630,31 @@ export default function Home() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
-          6. INDUSTRY VERTICALS
+          8. STRATEGIC COMPARISON MATRIX
       ────────────────────────────────────────────────────────── */}
-      <section className="py-24 px-6 bg-secondary border-t border-subtle relative">
-        <div className="max-w-7xl mx-auto">
-          
-          <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[var(--accent)] mb-3">
-              Sector Specialization
-            </p>
-            <h2 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-primary mb-4">
-              Engineered for Institutional Verticals
-            </h2>
-            <p className="text-secondary text-sm sm:text-base leading-relaxed">
-              Distinct delivery formats customized for K-12 districts, university provosts, EdTech platforms, and publishing houses.
-            </p>
-          </AnimatedSection>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {verticals.map((vert, idx) => (
-              <AnimatedSection key={vert.title} delay={idx * 0.08}>
-                <div className="p-8 rounded-3xl bg-primary border border-subtle flex flex-col justify-between h-full shadow-sm hover:border-[var(--accent)]/40 transition-all">
-                  <div>
-                    <div className="w-12 h-12 rounded-2xl bg-secondary flex items-center justify-center text-[var(--accent)] mb-6 shadow-sm">
-                      <vert.icon className="w-6 h-6" />
-                    </div>
-                    <h3 className="text-xl font-bold text-primary mb-2">
-                      {vert.title}
-                    </h3>
-                    <p className="text-xs text-secondary leading-relaxed mb-6">
-                      {vert.desc}
-                    </p>
-                  </div>
-                  <div className="pt-4 border-t border-subtle text-xs font-semibold text-[var(--accent)]">
-                    {vert.footprint}
-                  </div>
-                </div>
-              </AnimatedSection>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-      {/* ─────────────────────────────────────────────────────────
-          7. STRATEGIC COMPARISON MATRIX
-      ────────────────────────────────────────────────────────── */}
-      <section className="py-24 px-6 bg-primary border-t border-subtle">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-28 px-6 sm:px-10 bg-primary border-t border-subtle">
+        <div className="max-w-[1440px] mx-auto">
           
           <AnimatedSection className="max-w-3xl mb-16">
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[var(--accent)] mb-3">
-              Procurement Evaluation
-            </p>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE600] text-[#072626] text-[11px] font-black tracking-wider uppercase mb-3 shadow-sm">
+              Procurement Analysis
+            </span>
             <h2 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-primary mb-4">
               Comparing Delivery Models
             </h2>
             <p className="text-secondary text-sm sm:text-base leading-relaxed">
-              Why leading educational organizations choose Vaidik dedicated teams over in-house hiring lag or unmanaged freelance platforms.
+              Why leading educational institutions partner with Vaidik dedicated pods over in-house hiring lag or unmanaged freelance platforms.
             </p>
           </AnimatedSection>
 
-          <div className="overflow-x-auto rounded-3xl border border-subtle bg-secondary shadow-sm">
+          <div className="overflow-x-auto rounded-3xl border border-subtle bg-secondary shadow-lg">
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-subtle bg-primary">
                   <th className="p-5 text-xs font-bold uppercase tracking-wider text-primary w-1/4">Evaluation Criteria</th>
-                  <th className="p-5 text-xs font-bold uppercase tracking-wider text-[var(--accent)] bg-[var(--accent)]/10 w-1/3">Vaidik Eduservices (Dedicated)</th>
+                  <th className="p-5 text-xs font-black uppercase tracking-wider text-[#072626] bg-[#FFE600] w-1/3">
+                    Vaidik Eduservices (Dedicated)
+                  </th>
                   <th className="p-5 text-xs font-bold uppercase tracking-wider text-secondary w-1/5">Internal In-House Team</th>
                   <th className="p-5 text-xs font-bold uppercase tracking-wider text-secondary w-1/5">Freelancer Platforms</th>
                 </tr>
@@ -568,10 +663,10 @@ export default function Home() {
                 {comparisonRows.map((row, idx) => (
                   <tr key={idx} className="hover:bg-primary/50 transition-colors">
                     <td className="p-5 font-bold text-primary">{row.factor}</td>
-                    <td className="p-5 font-medium text-primary bg-[var(--accent)]/5">
+                    <td className="p-5 font-medium text-primary bg-[#FFE600]/5">
                       <div className="flex items-start gap-2">
-                        <CheckCircle2 className="w-4 h-4 text-[var(--accent)] shrink-0 mt-0.5" />
-                        <span>{row.vaidik}</span>
+                        <CheckCircle2 className="w-4 h-4 text-[#FFE600] shrink-0 mt-0.5" />
+                        <span className="font-semibold text-primary">{row.vaidik}</span>
                       </div>
                     </td>
                     <td className="p-5 text-secondary">{row.inHouse}</td>
@@ -586,20 +681,20 @@ export default function Home() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
-          8. FREQUENTLY ASKED QUESTIONS
+          9. FREQUENTLY ASKED QUESTIONS
       ────────────────────────────────────────────────────────── */}
-      <section className="py-24 px-6 bg-secondary border-t border-subtle">
+      <section className="py-28 px-6 sm:px-10 bg-secondary border-t border-subtle">
         <div className="max-w-4xl mx-auto">
           
           <AnimatedSection className="text-center mb-16">
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-[var(--accent)] mb-3">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE600] text-[#072626] text-[11px] font-black tracking-wider uppercase mb-3 shadow-sm">
               Procurement Concierge
-            </p>
+            </span>
             <h2 className="text-3xl sm:text-4xl font-sans font-bold tracking-tight text-primary mb-4">
               Frequently Asked Questions
             </h2>
             <p className="text-secondary text-sm">
-              Everything you need to know about our SLAs, quality assurance, and onboarding.
+              Everything procurement directors ask about our SLAs, quality assurance, and onboarding.
             </p>
           </AnimatedSection>
 
@@ -610,10 +705,10 @@ export default function Home() {
                 <div key={idx} className="rounded-2xl border border-subtle bg-primary overflow-hidden transition-colors">
                   <button
                     onClick={() => setActiveFaq(isOpen ? null : idx)}
-                    className="w-full text-left p-6 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-primary hover:text-[var(--accent)] transition-colors"
+                    className="w-full text-left p-6 flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-primary hover:text-[#FFE600] transition-colors"
                   >
                     <span>{faq.q}</span>
-                    <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-[var(--accent)]' : ''}`} />
+                    <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#FFE600]' : ''}`} />
                   </button>
                   {isOpen && (
                     <div className="px-6 pb-6 pt-1 text-xs sm:text-sm text-secondary leading-relaxed border-t border-subtle">
@@ -629,26 +724,27 @@ export default function Home() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
-          9. PROPOSAL INTAKE CTA
+          10. PROPOSAL INTAKE CTA
       ────────────────────────────────────────────────────────── */}
-      <section className="py-24 px-6 bg-primary border-t border-subtle">
+      <section className="py-28 px-6 sm:px-10 bg-primary border-t border-subtle">
         <div className="max-w-5xl mx-auto text-center">
           <AnimatedSection>
-            <div className="p-10 sm:p-16 rounded-[40px] bg-secondary border border-subtle shadow-lg relative overflow-hidden">
+            <div className="p-10 sm:p-16 rounded-[40px] bg-secondary border border-subtle shadow-2xl relative overflow-hidden">
               <div className="relative z-10">
-                <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-[var(--accent)] block mb-3">
-                  Initiate Partnership
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFE600] text-[#072626] text-[11px] font-black tracking-wider uppercase mb-4 shadow-sm">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Initiate Partnership</span>
                 </span>
                 <h2 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-primary mb-4">
                   Request an Institutional Consultation
                 </h2>
                 <p className="text-secondary text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-8">
-                  Connect directly with our solutions architects. We evaluate your curriculum scope, grade levels, and delivery timeline to provide a detailed proposal within 48 business hours.
+                  Connect directly with our academic solutions architects. We audit your curriculum scope, standards alignment, and delivery timeline to provide a formal proposal within 48 business hours.
                 </p>
                 <div className="flex flex-wrap items-center justify-center gap-4">
                   <Link
                     to="/contact"
-                    className="bg-[var(--text-primary)] text-[var(--bg-primary)] px-8 py-4 rounded-full text-sm font-bold tracking-wide hover:opacity-90 transition-opacity shadow-md flex items-center gap-2"
+                    className="bg-[#FFE600] text-[#072626] hover:bg-[#FFE600]/90 px-8 py-4 rounded-full text-sm font-black tracking-wide transition-all shadow-md flex items-center gap-2"
                   >
                     <span>Begin Proposal Scoping</span>
                     <ArrowRight className="w-4 h-4" />
