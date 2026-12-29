@@ -18,8 +18,8 @@ import {
   ChevronDown,
   Globe2,
   Lock,
-  Award,
   FileCheck,
+  Quote,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
@@ -29,6 +29,7 @@ import { StickyScrollShowcase } from '../components/StickyScrollShowcase';
 import { ScopeEstimator } from '../components/ScopeEstimator';
 import { HeroFlowInterface } from '../components/HeroFlowInterface';
 import { SectorSolutions } from '../components/SectorSolutions';
+import { DeliverableShowcase } from '../components/DeliverableShowcase';
 import { useState } from 'react';
 
 /* ===== CORE B2B SERVICES ===== */
@@ -99,7 +100,7 @@ const coreServices = [
   },
 ];
 
-/* ===== TRUST & COMPLIANCE FACTORS (HURIX-STYLE DATA) ===== */
+/* ===== TRUST & COMPLIANCE FACTORS ===== */
 const trustPillars = [
   {
     icon: ShieldCheck,
@@ -120,6 +121,59 @@ const trustPillars = [
     icon: Lock,
     title: 'Bilateral NDA & Full IP Ownership',
     detail: '100% client-owned intellectual property with clean-room access controls and role-based data security.',
+  },
+];
+
+/* ===== PROVEN CASE OUTCOMES ===== */
+const caseOutcomes = [
+  {
+    metric: '100,000+',
+    unit: 'STEM Items & Video Solutions',
+    sector: 'Global EdTech Platform',
+    title: 'Scaling Standards-Aligned Question Banks Across K–12 & Higher Ed',
+    summary:
+      'Deployed dedicated STEM subject teams to author, peer-review, and format step-by-step worked solutions and calibrated test banks with 99.8% accuracy.',
+    tags: ['Common Core / TEKS', 'LaTeX & QTI', '2-Tier QA'],
+  },
+  {
+    metric: '24/7',
+    unit: 'Turnkey Tutoring Operations',
+    sector: 'K–12 Districts & Test Prep',
+    title: 'White-Label High-Dosage & On-Demand Academic Support',
+    summary:
+      'Built and managed a multi-timezone tutoring roster covering Mathematics, Sciences, ELA, and SAT/ACT prep with live session QA and 99.4% schedule adherence.',
+    tags: ['FERPA Aligned', 'Live QA Audits', 'WebRTC Ready'],
+  },
+  {
+    metric: '50,000+',
+    unit: 'Pages Remediated to WCAG 2.2',
+    sector: 'Higher Ed & Publishing Houses',
+    title: 'End-to-End PDF/UA, MathML & EPUB3 Accessibility Transformation',
+    summary:
+      'Converted legacy textbooks and university course packets into born-accessible digital editions verified against JAWS, NVDA, and VPAT 2.4 requirements.',
+    tags: ['WCAG 2.2 AA/AAA', 'MathML', 'VPAT 2.4'],
+  },
+];
+
+/* ===== TESTIMONIALS ===== */
+const testimonials = [
+  {
+    quote:
+      'Vaidik scaled our STEM question bank production from 500 to over 4,000 items per month without compromising distractor quality or LaTeX formatting.',
+    role: 'VP of Content Operations',
+    org: 'North American EdTech Platform',
+  },
+  {
+    quote:
+      'Their Noida tutoring operations team integrated directly into our district calendar, maintaining 99%+ session attendance across high-dosage math cohorts.',
+    role: 'Director of Curriculum & Instruction',
+    org: 'US K–12 School District Partner',
+  },
+  {
+    quote:
+      'Having a single partner handle EPUB3 conversion, MathML tagging, and formal VPAT verification cut our university press accessibility turnaround in half.',
+    role: 'Managing Editor, Digital Publishing',
+    org: 'Academic Publishing House (UK)',
   },
 ];
 
@@ -187,116 +241,114 @@ export default function Home() {
   return (
     <PageTransition>
       {/* ─────────────────────────────────────────────────────────
-          1. HERO SECTION: B2B POSITIONING + INTERACTIVE CAPABILITY FLOW
+          1. SPLIT HERO: EXECUTIVE POSITIONING + INTERACTIVE STUDIO
       ────────────────────────────────────────────────────────── */}
-      <section className="relative min-h-[90vh] flex flex-col justify-center px-6 sm:px-10 overflow-hidden pt-32 pb-16">
+      <section className="relative min-h-[92vh] flex flex-col justify-center px-6 sm:px-10 overflow-hidden pt-32 pb-20">
         <div className="hero-aura" />
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[560px] h-[320px] rounded-full bg-[#FFE600]/8 blur-[140px] pointer-events-none" />
 
-        <div className="max-w-[1440px] w-full mx-auto relative z-10 flex flex-col items-center text-center">
-          {/* B2B Positioning Pill */}
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/90 border border-subtle backdrop-blur-md text-xs font-semibold text-primary mb-6 shadow-sm"
-          >
-            <span className="w-2 h-2 rounded-full bg-[#FFE600]" />
-            <span className="font-bold tracking-wider uppercase text-[11px]">
-              B2B Education Outsourcing • Est. 2018 • Noida, India
-            </span>
-          </motion.div>
+        <div className="max-w-[1440px] w-full mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            {/* Left Column (5 cols) */}
+            <div className="lg:col-span-5 flex flex-col items-start text-left">
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45 }}
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFE600] text-[#072626] text-[11px] font-black tracking-wider uppercase mb-6 shadow-sm"
+              >
+                <span className="w-2 h-2 rounded-full bg-[#072626]" />
+                <span>B2B Education Outsourcing • Est. 2018</span>
+              </motion.div>
 
-          {/* Direct, To-The-Point B2B Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            className="text-4xl sm:text-6xl lg:text-[4.25rem] font-sans font-extrabold tracking-tight text-primary leading-[1.08] max-w-5xl mx-auto mb-5"
-          >
-            Scalable Content, Tutoring &{' '}
-            <span className="font-serif italic font-normal text-[var(--accent)]">
-              Digital Learning
-            </span>{' '}
-            for Education Leaders.
-          </motion.h1>
+              <motion.h1
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.08 }}
+                className="text-4xl sm:text-5xl xl:text-[3.5rem] font-sans font-extrabold tracking-tight text-primary leading-[1.08] mb-5"
+              >
+                Scalable Content, Tutoring &{' '}
+                <span className="font-serif italic font-normal text-[var(--accent)]">
+                  Digital Learning
+                </span>{' '}
+                for Education Leaders.
+              </motion.h1>
 
-          {/* Concise Value Proposition */}
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.16 }}
-            className="text-base sm:text-lg text-secondary max-w-3xl mx-auto leading-relaxed font-normal mb-8"
-          >
-            Vaidik Eduservices partners with educational publishers, EdTech platforms, K–12 districts, universities, and corporate L&D teams to deliver curriculum, 24/7 tutoring, WCAG 2.2 accessibility, and AI training data.
-          </motion.p>
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.16 }}
+                className="text-base sm:text-lg text-secondary leading-relaxed mb-8"
+              >
+                We partner with publishers, EdTech platforms, K–12 districts, universities, and corporate L&D teams to deliver curriculum, 24/7 tutoring, WCAG 2.2 accessibility, and AI training data.
+              </motion.p>
 
-          {/* Primary CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.24 }}
-            className="flex flex-wrap items-center justify-center gap-4 mb-12"
-          >
-            <Link
-              to="/contact"
-              className="bg-[#FFE600] text-[#072626] hover:bg-[#FFE600]/90 px-8 py-3.5 rounded-full text-xs font-black tracking-wider uppercase transition-all shadow-md hover:shadow-lg flex items-center gap-2 group"
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 0.24 }}
+                className="flex flex-wrap items-center gap-3.5 mb-10"
+              >
+                <Link
+                  to="/contact"
+                  className="bg-[#FFE600] text-[#072626] hover:bg-[#FFE600]/90 px-7 py-3.5 rounded-full text-xs font-black tracking-wider uppercase transition-all shadow-md hover:shadow-lg flex items-center gap-2 group"
+                >
+                  <span>Request a Proposal</span>
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+                <a
+                  href="#work-samples"
+                  className="bg-secondary text-primary border border-subtle hover:border-[var(--accent)] px-7 py-3.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all shadow-sm"
+                >
+                  Inspect Work Samples
+                </a>
+              </motion.div>
+
+              {/* Proof Metrics Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-4 w-full pt-6 border-t border-subtle">
+                <div>
+                  <div className="text-2xl font-black text-primary font-serif">
+                    <AnimatedCounter value={500} />+
+                  </div>
+                  <div className="text-[11px] text-secondary font-medium mt-0.5">
+                    B2B Clients
+                  </div>
+                </div>
+                <div>
+                  <div className="text-2xl font-black text-[#FFE600] font-serif">
+                    <AnimatedCounter value={100} />K+
+                  </div>
+                  <div className="text-[11px] text-secondary font-medium mt-0.5">
+                    Assets Delivered
+                  </div>
+                </div>
+                <div>
+                  <div className="text-2xl font-black text-primary font-serif">
+                    <AnimatedCounter value={25} />+
+                  </div>
+                  <div className="text-[11px] text-secondary font-medium mt-0.5">
+                    Countries
+                  </div>
+                </div>
+                <div>
+                  <div className="text-2xl font-black text-[var(--accent)] font-serif">
+                    99.4%
+                  </div>
+                  <div className="text-[11px] text-secondary font-medium mt-0.5">
+                    On-Time SLA
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column (7 cols): Interactive Visual Studio Preview */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, delay: 0.25 }}
+              className="lg:col-span-7"
             >
-              <span>Request a Proposal</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-            <Link
-              to="/services"
-              className="bg-secondary/90 backdrop-blur-md text-primary border border-subtle hover:border-[var(--accent)] px-8 py-3.5 rounded-full text-xs font-bold tracking-wider uppercase transition-all shadow-sm"
-            >
-              Explore 8 Solutions
-            </Link>
-          </motion.div>
-
-          {/* Interactive B2B Capability Explorer */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.3 }}
-            className="w-full mb-10"
-          >
-            <HeroFlowInterface />
-          </motion.div>
-
-          {/* Authentic B2B Proof Metrics */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 w-full max-w-4xl mx-auto pt-6 border-t border-subtle text-center">
-            <div>
-              <div className="text-xl sm:text-2xl font-black text-primary font-serif">
-                <AnimatedCounter value={500} />+
-              </div>
-              <div className="text-[11px] text-secondary font-medium uppercase tracking-wider mt-0.5">
-                Global B2B Clients
-              </div>
-            </div>
-            <div>
-              <div className="text-xl sm:text-2xl font-black text-[#FFE600] font-serif">
-                <AnimatedCounter value={100} />K+
-              </div>
-              <div className="text-[11px] text-secondary font-medium uppercase tracking-wider mt-0.5">
-                Questions, Videos & Lessons
-              </div>
-            </div>
-            <div>
-              <div className="text-xl sm:text-2xl font-black text-primary font-serif">
-                <AnimatedCounter value={25} />+
-              </div>
-              <div className="text-[11px] text-secondary font-medium uppercase tracking-wider mt-0.5">
-                Countries Served
-              </div>
-            </div>
-            <div>
-              <div className="text-xl sm:text-2xl font-black text-[var(--accent)] font-serif">
-                99.4%
-              </div>
-              <div className="text-[11px] text-secondary font-medium uppercase tracking-wider mt-0.5">
-                On-Time SLA Adherence
-              </div>
-            </div>
+              <HeroFlowInterface />
+            </motion.div>
           </div>
         </div>
       </section>
@@ -307,21 +359,21 @@ export default function Home() {
       <ClientSlider />
 
       {/* ─────────────────────────────────────────────────────────
-          3. ENTERPRISE TRUST & COMPLIANCE ARCHITECTURE (HURIX-INSPIRED)
+          3. ENTERPRISE GOVERNANCE & COMPLIANCE PILLARS
       ────────────────────────────────────────────────────────── */}
-      <section className="py-20 px-6 sm:px-10 bg-secondary border-b border-subtle">
+      <section className="py-20 px-6 sm:px-10 bg-primary">
         <div className="max-w-[1440px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE600] text-[#072626] text-[11px] font-black uppercase tracking-wider mb-3">
                 Governance & Compliance
               </span>
-              <h2 className="text-2xl sm:text-4xl font-sans font-bold tracking-tight text-primary">
+              <h2 className="text-3xl sm:text-4xl font-sans font-bold tracking-tight text-primary">
                 Built for Enterprise Procurement & Academic Rigor
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-secondary max-w-md leading-relaxed">
-              Every project is governed by documented QA checkpoints, international accessibility standards, and strict intellectual property protection.
+            <p className="text-sm text-secondary max-w-md leading-relaxed">
+              Documented QA checkpoints, international accessibility compliance, and strict intellectual property protection across every project.
             </p>
           </div>
 
@@ -329,15 +381,13 @@ export default function Home() {
             {trustPillars.map((pillar) => (
               <div
                 key={pillar.title}
-                className="p-6 rounded-2xl bg-primary border border-subtle hover:border-[var(--accent)]/40 transition-colors flex flex-col justify-between"
+                className="p-6 rounded-2xl bg-secondary border border-subtle hover:border-[var(--accent)]/40 transition-colors"
               >
-                <div>
-                  <div className="w-10 h-10 rounded-xl bg-secondary border border-subtle flex items-center justify-center text-[#FFE600] mb-4">
-                    <pillar.icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="text-sm font-bold text-primary mb-2">{pillar.title}</h3>
-                  <p className="text-xs text-secondary leading-relaxed">{pillar.detail}</p>
+                <div className="w-11 h-11 rounded-xl bg-primary border border-subtle flex items-center justify-center text-[#FFE600] mb-4">
+                  <pillar.icon className="w-5 h-5" />
                 </div>
+                <h3 className="text-base font-bold text-primary mb-2">{pillar.title}</h3>
+                <p className="text-sm text-secondary leading-relaxed">{pillar.detail}</p>
               </div>
             ))}
           </div>
@@ -345,9 +395,18 @@ export default function Home() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
-          4. SOLUTIONS BY SECTOR (HURIX-STYLE INTERACTIVE TABS)
+          4. INTERACTIVE WORK SAMPLE INSPECTOR
       ────────────────────────────────────────────────────────── */}
-      <section className="py-24 px-6 sm:px-10 bg-primary">
+      <section id="work-samples" className="py-20 px-6 sm:px-10 bg-primary">
+        <div className="max-w-[1440px] mx-auto">
+          <DeliverableShowcase />
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────
+          5. SOLUTIONS BY SECTOR (HURIX-STYLE INTERACTIVE TABS)
+      ────────────────────────────────────────────────────────── */}
+      <section className="py-24 px-6 sm:px-10 bg-secondary border-y border-subtle">
         <div className="max-w-[1440px] mx-auto">
           <AnimatedSection className="text-center max-w-3xl mx-auto mb-12">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE600] text-[#072626] text-[11px] font-black uppercase tracking-wider mb-3">
@@ -357,7 +416,7 @@ export default function Home() {
               Tailored Delivery for Every Education Segment
             </h2>
             <p className="text-secondary text-sm sm:text-base leading-relaxed">
-              Select your sector to see exact deliverables, compliance standards, and operational outcomes.
+              Select your organization type to view exact deliverables, standards alignment, and operational outcomes.
             </p>
           </AnimatedSection>
 
@@ -366,7 +425,75 @@ export default function Home() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
-          5. 8 CORE B2B SERVICES
+          6. PROVEN B2B OUTCOMES / CASE IMPACT
+      ────────────────────────────────────────────────────────── */}
+      <section className="py-24 px-6 sm:px-10 bg-primary">
+        <div className="max-w-[1440px] mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE600] text-[#072626] text-[11px] font-black uppercase tracking-wider mb-3">
+                Proven Outcomes
+              </span>
+              <h2 className="text-3xl sm:text-5xl font-sans font-bold tracking-tight text-primary">
+                Quantified Impact Across Global Programs
+              </h2>
+            </div>
+            <Link
+              to="/resources/casestudy"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary hover:text-[var(--accent)] transition-colors shrink-0"
+            >
+              <span>Read All Case Studies</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {caseOutcomes.map((item) => (
+              <div
+                key={item.title}
+                className="p-8 rounded-3xl bg-secondary border border-subtle hover:border-[#FFE600]/60 transition-all flex flex-col justify-between shadow-sm"
+              >
+                <div>
+                  <div className="flex items-baseline justify-between gap-4 pb-5 mb-5 border-b border-subtle">
+                    <div>
+                      <div className="text-4xl font-serif font-black text-[#FFE600]">
+                        {item.metric}
+                      </div>
+                      <div className="text-xs font-bold uppercase tracking-wider text-primary mt-1">
+                        {item.unit}
+                      </div>
+                    </div>
+                    <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded bg-primary border border-subtle text-[var(--accent)]">
+                      {item.sector}
+                    </span>
+                  </div>
+
+                  <h3 className="text-lg font-bold text-primary mb-3 leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-secondary leading-relaxed mb-6">
+                    {item.summary}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-subtle">
+                  {item.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-1 rounded-md bg-primary border border-subtle text-[11px] font-mono font-semibold text-secondary"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────
+          7. 8 CORE B2B SERVICES
       ────────────────────────────────────────────────────────── */}
       <section className="py-24 px-6 sm:px-10 bg-secondary border-t border-subtle">
         <div className="max-w-[1440px] mx-auto">
@@ -399,7 +526,7 @@ export default function Home() {
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-secondary border border-subtle flex items-center justify-center text-[var(--accent)]">
+                    <div className="w-11 h-11 rounded-xl bg-secondary border border-subtle flex items-center justify-center text-[var(--accent)]">
                       <service.icon className="w-5 h-5" />
                     </div>
                     <span className="text-[10px] font-mono font-bold px-2.5 py-1 rounded-full bg-secondary border border-subtle text-primary">
@@ -407,10 +534,10 @@ export default function Home() {
                     </span>
                   </div>
                   <h3 className="text-base font-bold text-primary mb-1">{service.title}</h3>
-                  <p className="text-[11px] font-semibold text-[var(--accent)] mb-2.5">
+                  <p className="text-xs font-semibold text-[var(--accent)] mb-2.5">
                     {service.subtitle}
                   </p>
-                  <p className="text-xs text-secondary leading-relaxed mb-5">{service.desc}</p>
+                  <p className="text-sm text-secondary leading-relaxed mb-5">{service.desc}</p>
                 </div>
 
                 <div className="pt-3 border-t border-subtle flex items-center justify-between">
@@ -429,12 +556,12 @@ export default function Home() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
-          6. PINNED STOP-SCROLL 4-STAGE DELIVERY PROTOCOL
+          8. PINNED STOP-SCROLL 4-STAGE DELIVERY PROTOCOL
       ────────────────────────────────────────────────────────── */}
       <StickyScrollShowcase />
 
       {/* ─────────────────────────────────────────────────────────
-          7. INTERACTIVE PROJECT SCOPE ESTIMATOR
+          9. INTERACTIVE PROJECT SCOPE ESTIMATOR
       ────────────────────────────────────────────────────────── */}
       <section className="py-24 px-6 sm:px-10 bg-primary">
         <div className="max-w-5xl mx-auto">
@@ -443,7 +570,7 @@ export default function Home() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
-          8. GLOBAL DELIVERY FOOTPRINT (WORLDMAPLITE)
+          10. GLOBAL DELIVERY FOOTPRINT (WORLDMAPLITE)
       ────────────────────────────────────────────────────────── */}
       <section className="py-24 px-6 sm:px-10 bg-secondary border-t border-subtle relative overflow-hidden">
         <div className="max-w-[1440px] mx-auto">
@@ -458,7 +585,7 @@ export default function Home() {
                   Serving 25+ Countries from Noida, India.
                 </h2>
                 <p className="text-secondary text-sm sm:text-base leading-relaxed mb-8">
-                  Headquartered at Sector 2, Noida, our 24/7 operations support publishers, school districts, and EdTech platforms across North America, the UK, Europe, the Middle East, and APAC.
+                  Headquartered at A-47, Sector 2, Noida, our 24/7 operations support publishers, school districts, and EdTech platforms across North America, the UK, Europe, the Middle East, and APAC.
                 </p>
 
                 <div className="grid grid-cols-2 gap-4">
@@ -482,9 +609,45 @@ export default function Home() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
-          9. DELIVERY MODEL COMPARISON MATRIX
+          11. CLIENT TESTIMONIALS
       ────────────────────────────────────────────────────────── */}
       <section className="py-24 px-6 sm:px-10 bg-primary border-t border-subtle">
+        <div className="max-w-[1440px] mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE600] text-[#072626] text-[11px] font-black uppercase tracking-wider mb-3">
+              Partner Feedback
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-sans font-bold tracking-tight text-primary">
+              What Education Leaders Say
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {testimonials.map((t) => (
+              <div
+                key={t.role}
+                className="p-8 rounded-3xl bg-secondary border border-subtle flex flex-col justify-between"
+              >
+                <div>
+                  <Quote className="w-7 h-7 text-[#FFE600] mb-4" />
+                  <p className="text-sm sm:text-base text-primary leading-relaxed font-medium mb-6">
+                    “{t.quote}”
+                  </p>
+                </div>
+                <div className="pt-4 border-t border-subtle">
+                  <div className="text-xs font-bold text-primary">{t.role}</div>
+                  <div className="text-xs text-secondary mt-0.5">{t.org}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─────────────────────────────────────────────────────────
+          12. DELIVERY MODEL COMPARISON MATRIX
+      ────────────────────────────────────────────────────────── */}
+      <section className="py-24 px-6 sm:px-10 bg-secondary border-t border-subtle">
         <div className="max-w-[1440px] mx-auto">
           <AnimatedSection className="max-w-3xl mb-12">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE600] text-[#072626] text-[11px] font-black tracking-wider uppercase mb-3 shadow-sm">
@@ -498,10 +661,10 @@ export default function Home() {
             </p>
           </AnimatedSection>
 
-          <div className="overflow-x-auto rounded-3xl border border-subtle bg-secondary shadow-sm">
+          <div className="overflow-x-auto rounded-3xl border border-subtle bg-primary shadow-sm">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-subtle bg-primary">
+                <tr className="border-b border-subtle bg-secondary">
                   <th className="p-5 text-xs font-bold uppercase tracking-wider text-primary w-1/4">
                     Evaluation Criteria
                   </th>
@@ -518,7 +681,7 @@ export default function Home() {
               </thead>
               <tbody className="divide-y divide-subtle text-xs sm:text-sm">
                 {comparisonRows.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-primary/50 transition-colors">
+                  <tr key={idx} className="hover:bg-secondary/50 transition-colors">
                     <td className="p-5 font-bold text-primary">{row.factor}</td>
                     <td className="p-5 font-medium text-primary bg-[#FFE600]/5">
                       <div className="flex items-start gap-2">
@@ -537,9 +700,9 @@ export default function Home() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
-          10. FREQUENTLY ASKED QUESTIONS
+          13. FREQUENTLY ASKED QUESTIONS
       ────────────────────────────────────────────────────────── */}
-      <section className="py-24 px-6 sm:px-10 bg-secondary border-t border-subtle">
+      <section className="py-24 px-6 sm:px-10 bg-primary border-t border-subtle">
         <div className="max-w-4xl mx-auto">
           <AnimatedSection className="text-center mb-12">
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE600] text-[#072626] text-[11px] font-black tracking-wider uppercase mb-3 shadow-sm">
@@ -559,7 +722,7 @@ export default function Home() {
               return (
                 <div
                   key={idx}
-                  className="rounded-2xl border border-subtle bg-primary overflow-hidden transition-colors"
+                  className="rounded-2xl border border-subtle bg-secondary overflow-hidden transition-colors"
                 >
                   <button
                     onClick={() => setActiveFaq(isOpen ? null : idx)}
@@ -573,7 +736,7 @@ export default function Home() {
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 pt-1 text-xs sm:text-sm text-secondary leading-relaxed border-t border-subtle">
+                    <div className="px-5 sm:px-6 pb-5 pt-1 text-sm text-secondary leading-relaxed border-t border-subtle">
                       {faq.a}
                     </div>
                   )}
@@ -585,12 +748,12 @@ export default function Home() {
       </section>
 
       {/* ─────────────────────────────────────────────────────────
-          11. PROPOSAL INTAKE CTA
+          14. PROPOSAL INTAKE CTA
       ────────────────────────────────────────────────────────── */}
-      <section className="py-24 px-6 sm:px-10 bg-primary border-t border-subtle">
+      <section className="py-24 px-6 sm:px-10 bg-secondary border-t border-subtle">
         <div className="max-w-5xl mx-auto text-center">
           <AnimatedSection>
-            <div className="p-10 sm:p-16 rounded-[36px] bg-secondary border border-subtle shadow-xl relative overflow-hidden">
+            <div className="p-10 sm:p-16 rounded-[36px] bg-primary border border-subtle shadow-xl relative overflow-hidden">
               <div className="relative z-10">
                 <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFE600] text-[#072626] text-[11px] font-black tracking-wider uppercase mb-4 shadow-sm">
                   Start a Conversation
@@ -611,7 +774,7 @@ export default function Home() {
                   </Link>
                   <a
                     href="mailto:info@vaidikedu.com"
-                    className="px-8 py-4 rounded-full text-xs font-bold tracking-wider uppercase text-primary border border-subtle hover:bg-primary transition-colors"
+                    className="px-8 py-4 rounded-full text-xs font-bold tracking-wider uppercase text-primary border border-subtle hover:bg-secondary transition-colors"
                   >
                     info@vaidikedu.com
                   </a>

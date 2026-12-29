@@ -1,295 +1,192 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
-  BookOpen,
   Video,
+  BookOpen,
   Eye,
   Cpu,
   CheckCircle2,
   ShieldCheck,
-  FileCheck2,
   ArrowUpRight,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-interface CapabilityStream {
+interface PreviewTab {
   id: string;
   label: string;
   icon: React.ElementType;
-  slaTag: string;
-  tabTarget: string;
-  input: {
-    title: string;
-    detail: string;
-    standards: string;
-  };
-  process: {
-    title: string;
-    detail: string;
-    qa: string;
-  };
-  output: {
-    title: string;
-    detail: string;
-    format: string;
-  };
-  metrics: { label: string; value: string }[];
+  image: string;
+  imageAlt: string;
+  badge: string;
+  title: string;
+  specLine: string;
+  highlights: string[];
+  linkTab: string;
 }
 
-const streams: CapabilityStream[] = [
-  {
-    id: 'curriculum',
-    label: 'Content & Curriculum',
-    icon: BookOpen,
-    slaTag: 'K–12, Higher Ed & Test Prep',
-    tabTarget: 'content',
-    input: {
-      title: 'Syllabus & Standards Mapping',
-      detail: 'Alignment to Common Core, TEKS, NGSS, GCSE, IB, and CBSE/ICSE.',
-      standards: 'Bloom’s & Webb’s DOK',
-    },
-    process: {
-      title: 'SME Authoring & Multi-Tier QA',
-      detail: 'Subject specialists draft lessons, worked solutions, and calibrated test banks.',
-      qa: '2-Stage Peer Review',
-    },
-    output: {
-      title: 'LMS-Ready Digital Assets',
-      detail: 'Interactive modules, instructor guides, and assessment repositories.',
-      format: 'SCORM / xAPI / QTI',
-    },
-    metrics: [
-      { label: 'Delivered Assets', value: '100,000+' },
-      { label: 'Accuracy Benchmark', value: '99.8%' },
-      { label: 'Batch Turnaround', value: '10–14 Days' },
-    ],
-  },
+const previewTabs: PreviewTab[] = [
   {
     id: 'tutoring',
     label: 'Managed Tutoring',
     icon: Video,
-    slaTag: '24/7 Turnkey B2B Operations',
-    tabTarget: 'tutoring',
-    input: {
-      title: 'Curriculum & Cohort Roster',
-      detail: 'High-Dosage Tutoring (HDT), homework help, and SAT/ACT/GRE prep.',
-      standards: 'FERPA & COPPA Aligned',
-    },
-    process: {
-      title: 'Vetted Tutors & Live QA',
-      detail: 'Hiring, client-specific training, scheduling, and live session auditing.',
-      qa: '24/7 Ops Desk',
-    },
-    output: {
-      title: 'White-Label Session Delivery',
-      detail: '1-on-1 or small-group sessions integrated into your portal with progress logs.',
-      format: 'WebRTC / LMS Sync',
-    },
-    metrics: [
-      { label: 'Coverage', value: '24/7 Global' },
-      { label: 'Onboarding SLA', value: '5–7 Days' },
-      { label: 'On-Time Adherence', value: '99.4%' },
+    image: '/images/vaidik-tutoring-interactive.jpg',
+    imageAlt: 'High-dosage 1-on-1 academic tutoring session',
+    badge: '24/7 Live Delivery',
+    title: 'White-Label High-Dosage Tutoring',
+    specLine: 'K–12, Higher Ed & SAT/ACT/GRE • FERPA Aligned',
+    highlights: [
+      'Tutor vetting & training on your curriculum',
+      'Live session monitoring & QA auditing',
+      '99.4% on-time session adherence',
     ],
+    linkTab: 'tutoring',
+  },
+  {
+    id: 'content',
+    label: 'Content & Assessments',
+    icon: BookOpen,
+    image: '/images/vaidik-curriculum-studio.jpg',
+    imageAlt: 'Standards-aligned curriculum and assessment authoring studio',
+    badge: '100,000+ Assets',
+    title: 'Standards-Aligned Content & Item Banks',
+    specLine: 'Common Core, TEKS, NGSS, GCSE & IB • SCORM / QTI',
+    highlights: [
+      'Bloom’s & Webb’s DOK mapped question banks',
+      'Step-by-step worked solutions & rubrics',
+      'Multi-tier SME & editorial QA',
+    ],
+    linkTab: 'content',
   },
   {
     id: 'accessibility',
-    label: 'Accessibility & Publishing',
+    label: 'Accessibility & EPUB3',
     icon: Eye,
-    slaTag: 'WCAG 2.2 AA/AAA & EPUB3',
-    tabTarget: 'accessibility',
-    input: {
-      title: 'Legacy PDFs, Books & Courses',
-      detail: 'Textbooks, STEM diagrams, lecture videos, and LMS modules.',
-      standards: 'Section 508 & ADA',
-    },
-    process: {
-      title: 'Remediation & Assistive Testing',
-      detail: 'Structural tagging, MathML, alt-text authoring, and JAWS/NVDA verification.',
-      qa: 'PAC & Ace by DAISY',
-    },
-    output: {
-      title: 'Born-Accessible Deliverables',
-      detail: 'Compliant PDF/UA files, reflowable/fixed EPUB3, captions, and VPATs.',
-      format: 'PDF/UA / EPUB3 / VPAT',
-    },
-    metrics: [
-      { label: 'Compliance Target', value: 'WCAG 2.2 AAA' },
-      { label: 'Caption Accuracy', value: '99%+' },
-      { label: 'Retail Formats', value: 'EPUB3 / ONIX' },
+    image: '/images/vaidik-curriculum-blueprint.jpg',
+    imageAlt: 'Accessibility remediation and MathML tagging blueprint',
+    badge: 'WCAG 2.2 AA/AAA',
+    title: 'Born-Accessible Remediation & Publishing',
+    specLine: 'Section 508, ADA Title II, PDF/UA & MathML',
+    highlights: [
+      'JAWS / NVDA screen-reader tested',
+      'Reflowable & fixed-layout EPUB3 conversion',
+      'Formal VPAT 2.4 compliance documentation',
     ],
+    linkTab: 'accessibility',
   },
   {
     id: 'ai',
     label: 'AI Training Data',
     icon: Cpu,
-    slaTag: 'Human-in-the-Loop SMEs',
-    tabTarget: 'ai',
-    input: {
-      title: 'Model Prompts & Rubrics',
-      detail: 'STEM reasoning chains, textbook OCR cleanup, and domain evaluations.',
-      standards: 'Bilateral NDA',
-    },
-    process: {
-      title: 'Expert Annotation & RLHF',
-      detail: 'Domain graduates verify step-by-step logic, rank outputs, and audit hallucinations.',
-      qa: 'Inter-Annotator QA',
-    },
-    output: {
-      title: 'Structured Training Corpora',
-      detail: 'Clean, domain-verified datasets ready for fine-tuning and evaluation.',
-      format: 'JSONL / CSV / XML',
-    },
-    metrics: [
-      { label: 'Domains', value: 'STEM & Humanities' },
-      { label: 'Review Protocol', value: 'Multi-Tier QA' },
-      { label: 'Security', value: 'ISO 9001 & NDA' },
+    image: '/images/vaidik-ai-data-lab.jpg',
+    imageAlt: 'Subject-matter expert AI data evaluation team',
+    badge: 'Human-in-the-Loop',
+    title: 'Domain SME Annotation & Model Evaluation',
+    specLine: 'STEM Reasoning, RLHF Ranking & Hallucination Audits',
+    highlights: [
+      'Subject-qualified annotators across STEM & Humanities',
+      'Step-by-step chain-of-thought verification',
+      'Strict bilateral NDA & clean data delivery',
     ],
+    linkTab: 'ai',
   },
 ];
 
 export function HeroFlowInterface() {
-  const [activeId, setActiveId] = useState<string>('curriculum');
-  const current = streams.find((s) => s.id === activeId) || streams[0];
+  const [activeId, setActiveId] = useState<string>('tutoring');
+  const current = previewTabs.find((t) => t.id === activeId) || previewTabs[0];
 
   return (
-    <div className="w-full max-w-5xl mx-auto text-left">
-      <div className="rounded-3xl p-2 sm:p-3 bg-secondary/90 backdrop-blur-xl border border-subtle shadow-[0_24px_70px_-20px_rgba(7,38,38,0.14)] dark:shadow-[0_24px_70px_-20px_rgba(0,0,0,0.6)]">
-        
-        {/* Top Bar: Service Selector Tabs */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 border-b border-subtle">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {streams.map((stream) => {
-              const isActive = activeId === stream.id;
-              const Icon = stream.icon;
-              return (
-                <button
-                  key={stream.id}
-                  onClick={() => setActiveId(stream.id)}
-                  className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                    isActive
-                      ? 'bg-[#FFE600] text-[#072626] shadow-sm'
-                      : 'text-secondary hover:text-primary hover:bg-primary/60'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{stream.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <span className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary border border-subtle text-[11px] font-semibold text-secondary">
-            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
-            <span>{current.slaTag}</span>
-          </span>
+    <div className="w-full">
+      <div className="rounded-[28px] border border-subtle bg-secondary shadow-2xl overflow-hidden">
+        {/* Top Interactive Switcher */}
+        <div className="p-2.5 border-b border-subtle bg-primary/60 flex flex-wrap items-center gap-1.5">
+          {previewTabs.map((tab) => {
+            const isActive = activeId === tab.id;
+            const Icon = tab.icon;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveId(tab.id)}
+                className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  isActive
+                    ? 'bg-[#FFE600] text-[#072626] shadow-sm'
+                    : 'text-secondary hover:text-primary hover:bg-secondary'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* 3-Step B2B Delivery Flow */}
-        <div className="p-5 sm:p-7 rounded-2xl bg-primary/70">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={current.id}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.25 }}
-            >
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5">
-                {/* Step 1 */}
-                <div className="p-5 rounded-2xl bg-secondary border border-subtle flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between mb-2.5">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-secondary">
-                        01 // Scope & Standards
-                      </span>
-                      <span className="text-[10px] font-bold text-[var(--accent)] font-mono">
-                        {current.input.standards}
-                      </span>
-                    </div>
-                    <h3 className="text-sm font-bold text-primary mb-1.5">
-                      {current.input.title}
-                    </h3>
-                    <p className="text-xs text-secondary leading-relaxed">
-                      {current.input.detail}
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-subtle flex items-center gap-1.5 text-[11px] font-semibold text-secondary">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
-                    <span>Aligned to institutional specs</span>
-                  </div>
-                </div>
+        {/* Visual Frame + Overlay Card */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={current.id}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="relative"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden bg-primary">
+              <img
+                src={current.image}
+                alt={current.imageAlt}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
 
-                {/* Step 2 */}
-                <div className="p-5 rounded-2xl bg-secondary border border-[#FFE600]/60 flex flex-col justify-between relative shadow-sm">
-                  <div>
-                    <div className="flex items-center justify-between mb-2.5">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-secondary">
-                        02 // Execution & QA
-                      </span>
-                      <span className="text-[10px] font-black px-2 py-0.5 rounded bg-[#FFE600] text-[#072626] font-mono">
-                        {current.process.qa}
-                      </span>
-                    </div>
-                    <h3 className="text-sm font-bold text-primary mb-1.5">
-                      {current.process.title}
-                    </h3>
-                    <p className="text-xs text-secondary leading-relaxed">
-                      {current.process.detail}
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-subtle flex items-center gap-1.5 text-[11px] font-semibold text-primary">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#FFE600] shrink-0" />
-                    <span>Dedicated Noida delivery team</span>
-                  </div>
-                </div>
-
-                {/* Step 3 */}
-                <div className="p-5 rounded-2xl bg-secondary border border-subtle flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between mb-2.5">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-secondary">
-                        03 // Ready Output
-                      </span>
-                      <span className="text-[10px] font-bold text-[var(--accent)] font-mono">
-                        {current.output.format}
-                      </span>
-                    </div>
-                    <h3 className="text-sm font-bold text-primary mb-1.5">
-                      {current.output.title}
-                    </h3>
-                    <p className="text-xs text-secondary leading-relaxed">
-                      {current.output.detail}
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-subtle flex items-center gap-1.5 text-[11px] font-semibold text-secondary">
-                    <FileCheck2 className="w-3.5 h-3.5 text-[var(--accent)] shrink-0" />
-                    <span>Ready for platform deployment</span>
-                  </div>
-                </div>
+              {/* Top-left yellow badge */}
+              <div className="absolute top-4 left-4">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFE600] text-[#072626] text-[11px] font-black uppercase tracking-wider shadow-md">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#072626] animate-pulse" />
+                  <span>{current.badge}</span>
+                </span>
               </div>
 
-              {/* Bottom Metrics & Deep-Link Bar */}
-              <div className="mt-5 pt-4 border-t border-subtle flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-6 text-xs">
-                  {current.metrics.map((m) => (
-                    <div key={m.label} className="flex items-center gap-2">
-                      <span className="text-secondary">{m.label}:</span>
-                      <span className="font-bold font-mono text-primary">{m.value}</span>
-                    </div>
-                  ))}
+              {/* Bottom overlay info */}
+              <div className="absolute bottom-4 left-4 right-4 text-white">
+                <div className="text-[11px] font-mono text-[#FFE600] font-bold uppercase tracking-wider mb-1">
+                  {current.specLine}
                 </div>
+                <h3 className="text-lg sm:text-xl font-bold leading-snug">
+                  {current.title}
+                </h3>
+              </div>
+            </div>
 
+            {/* Crisp Spec Footer */}
+            <div className="p-5 sm:p-6 bg-secondary">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+                {current.highlights.map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-start gap-2 text-xs text-primary font-medium"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[#FFE600] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-3.5 border-t border-subtle flex items-center justify-between text-xs">
+                <span className="inline-flex items-center gap-1.5 text-secondary font-medium">
+                  <ShieldCheck className="w-4 h-4 text-[var(--accent)]" />
+                  <span>ISO 9001:2015 • Dedicated Noida Team</span>
+                </span>
                 <Link
-                  to={`/services?tab=${current.tabTarget}`}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[var(--accent)] hover:underline"
+                  to={`/services?tab=${current.linkTab}`}
+                  className="inline-flex items-center gap-1 font-bold text-[var(--accent)] hover:underline"
                 >
-                  <span>View {current.label} Specs</span>
+                  <span>Full Specifications</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </div>
   );
