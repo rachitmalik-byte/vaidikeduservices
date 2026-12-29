@@ -83,22 +83,22 @@ const serviceOptions: ServiceOption[] = [
   },
   {
     id: 'ai',
-    name: 'AI & RLHF Training Data',
-    unit: 'Evaluated Prompts / Tokens (k)',
+    name: 'AI Training Data',
+    unit: 'Prompts / Items (k)',
     min: 20,
     max: 500,
     step: 20,
     defaultVal: 100,
     smeMultiplier: 0.04,
     turnaroundDays: (val) => Math.max(5, Math.round(val * 0.05)),
-    savingsPct: 62,
+    savingsPct: 55,
     specs: [
-      'Master’s & Ph.D. domain annotators',
-      'Cognitive reasoning chain verification',
-      'Clean-room NDA environment',
-      'Inter-annotator agreement > 96%'
-    ]
-  }
+      'Subject-expert domain annotators',
+      'Step-by-step reasoning verification',
+      'Bilateral NDA data security',
+      'Multi-tier QA review',
+    ],
+  },
 ];
 
 export function ScopeEstimator() {

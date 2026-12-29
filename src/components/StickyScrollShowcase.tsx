@@ -1,11 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useMotionValueEvent } from 'motion/react';
-import { 
-  CheckCircle2, 
-  ShieldCheck, 
-  Sparkles,
-  ArrowUpRight
-} from 'lucide-react';
+import { CheckCircle2, ShieldCheck, ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 interface Stage {
@@ -24,64 +19,84 @@ interface Stage {
 const stages: Stage[] = [
   {
     step: '01',
-    tag: 'Phase 01 // Diagnostic Scoping',
-    title: 'Diagnostic Needs Analysis & Standards Alignment',
-    lead: 'Before writing a single line of curriculum or assigning an SME, we dissect syllabus objectives, cohort demographics, and LMS specifications.',
-    description: 'We audit regional standards (US Common Core, Texas TEKS, NGSS, UK GCSE, IB) and establish Bloom’s Taxonomy cognitive mastery rubrics. Every learning objective receives a verifiable psychometric index.',
+    tag: 'Stage 01 // Scoping & Standards Mapping',
+    title: 'Curriculum Audit & Alignment Blueprint',
+    lead: 'We begin by mapping your syllabus, grade bands, target standards, and LMS requirements before production starts.',
+    description:
+      'Every engagement is anchored to explicit regional frameworks—US Common Core, Texas TEKS, NGSS, UK GCSE/A-Level, or IB—with clear Bloom’s Taxonomy and Webb’s DOK targets.',
     metrics: [
-      { label: 'Standards Crosswalk', value: '100% Coverage' },
-      { label: 'Scoping Turnaround', value: '48 Hours' }
+      { label: 'Standards Crosswalk', value: '100% Mapped' },
+      { label: 'Proposal Turnaround', value: '48 Hours' },
     ],
     image: '/images/vaidik-curriculum-blueprint.jpg',
-    imageAlt: 'Pedagogical blueprint and psychometric formula analysis',
-    deliverables: ['Standards Alignment Matrix', 'Cognitive Taxonomy Blueprint', 'LMS Architecture Specs'],
-    cert: 'ISO 9001:2015 Scoping Protocol'
+    imageAlt: 'Curriculum blueprint and standards mapping analysis',
+    deliverables: [
+      'Standards Alignment Matrix',
+      'Sample Pilot Deliverables',
+      'LMS & Format Specification',
+    ],
+    cert: 'ISO 9001:2015 Scoping Process',
   },
   {
     step: '02',
-    tag: 'Phase 02 // Architectural Design',
-    title: 'Modular Storyboarding & Instructional Architecture',
-    lead: 'Our senior learning architects construct modular storyboards, branching scenarios, and formative diagnostic checkpoints.',
-    description: 'Using ADDIE and rapid-prototyping SAM frameworks, instructional designers model interactive simulations, accessible MathML notation, and microlearning units before full production scaling.',
+    tag: 'Stage 02 // Instructional Architecture',
+    title: 'Modular Storyboarding & Prototyping',
+    lead: 'Instructional designers build structured storyboards, assessment blueprints, and interactive module prototypes.',
+    description:
+      'Using ADDIE and SAM workflows, we validate pacing, multimedia scripts, MathML rendering, and accessibility structure with your editorial stakeholders prior to scale.',
     metrics: [
-      { label: 'Interactive Retention', value: '+48% Gain' },
-      { label: 'Prototypes Validated', value: '100% Pilot Pass' }
+      { label: 'Authoring Frameworks', value: 'ADDIE / SAM' },
+      { label: 'Pilot Sign-off', value: 'Prior to Scale' },
     ],
     image: '/images/vaidik-curriculum-studio.jpg',
-    imageAlt: 'Curriculum development studio and digital e-learning module authoring',
-    deliverables: ['Wireframe Storyboards', 'Item Difficulty Calibration', 'Multimedia Asset Specs'],
-    cert: 'SCORM 2004 & xAPI Compliant'
+    imageAlt: 'Instructional design studio and module prototyping',
+    deliverables: [
+      'Approved Module Storyboards',
+      'Assessment Difficulty Rubrics',
+      'Accessibility Tagging Specs',
+    ],
+    cert: 'SCORM 2004 & xAPI Ready',
   },
   {
     step: '03',
-    tag: 'Phase 03 // Precision Authoring',
-    title: 'Double-Blind SME Authoring & Peer Review',
-    lead: 'Content authored exclusively by dedicated Master’s and Ph.D. subject specialists, subjected to independent double-blind peer verification.',
-    description: 'Author identity is blinded from the reviewer. A secondary senior academic inspects every step-by-step mathematical proof, distractor plausibility rationale, and factual citations to guarantee absolute academic rigor.',
+    tag: 'Stage 03 // SME Authoring & Peer QA',
+    title: 'Subject-Expert Production & Multi-Tier Review',
+    lead: 'Qualified domain educators author content in dedicated Noida delivery pods, followed by independent editorial and technical QA.',
+    description:
+      'Every solution, test item, and lesson passes through subject-matter verification, distractor rationale checks, and editorial style validation to maintain 99.8% accuracy.',
     metrics: [
-      { label: 'Domain SMEs', value: '400+ Vetted' },
-      { label: 'Accuracy SLA', value: '99.8% Precision' }
+      { label: 'Assets Delivered', value: '100,000+' },
+      { label: 'QA Accuracy Target', value: '99.8%' },
     ],
     image: '/images/vaidik-tutoring-interactive.jpg',
-    imageAlt: 'High-dosage academic tutoring and peer review session',
-    deliverables: ['Double-Blind Review Logs', 'Calibrated Distractor Rationales', 'Zero-Defect Signoff'],
-    cert: 'Clean-Room Double-Blind Review'
+    imageAlt: 'Subject matter expert authoring and academic review',
+    deliverables: [
+      'Peer-Reviewed Lesson & Item Batches',
+      'Step-by-Step Worked Rationales',
+      'Editorial & Style Compliance Logs',
+    ],
+    cert: 'Multi-Tier Editorial QA',
   },
   {
     step: '04',
-    tag: 'Phase 04 // Enterprise Deployment',
-    title: 'LMS Packaging, Cognitive AI Audit & 24/7 SLA',
-    lead: 'Pre-packaged into your institutional environment under bilateral clean-room NDAs, continuous uptime monitoring, and SLA warranties.',
-    description: 'We bundle into SCORM 1.2, SCORM 2004 4th Edition, xAPI, or cmi5 formats, alongside full WCAG 2.2 AAA accessibility audit reports and dedicated account director coverage across global timezones.',
+    tag: 'Stage 04 // Delivery & Ongoing Support',
+    title: 'LMS Integration, Accessibility Audit & SLA',
+    lead: 'Final assets are packaged for your LMS or publishing workflow with VPAT documentation and ongoing operational support.',
+    description:
+      'We deliver directly in SCORM 1.2/2004, xAPI, QTI, EPUB3, or PDF/UA, backed by bilateral NDAs, 24/7 project coordination, and 99.4% on-time SLA adherence.',
     metrics: [
-      { label: 'Deployment Latency', value: '< 24 Hours' },
-      { label: 'SLA Adherence', value: '99.4% Verified' }
+      { label: 'On-Time SLA', value: '99.4%' },
+      { label: 'Support Coverage', value: '24/7 Global' },
     ],
     image: '/images/vaidik-ai-data-lab.jpg',
-    imageAlt: 'Cognitive AI evaluation laboratory and enterprise LMS packaging center',
-    deliverables: ['SCORM/xAPI Deployment Bundles', 'WCAG 2.2 AAA Audit Certificate', 'Dedicated SLA Warranty'],
-    cert: 'Bilateral Clean-Room NDA Guarantee'
-  }
+    imageAlt: 'Digital learning QA and LMS integration team',
+    deliverables: [
+      'SCORM / xAPI / EPUB3 Packages',
+      'WCAG 2.2 AA/AAA & VPAT Reports',
+      'Dedicated Account Management',
+    ],
+    cert: 'Bilateral NDA & Full IP Transfer',
+  },
 ];
 
 export function StickyScrollShowcase() {
@@ -90,42 +105,29 @@ export function StickyScrollShowcase() {
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ['start start', 'end end']
+    offset: ['start start', 'end end'],
   });
 
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    const stageIndex = Math.min(
-      Math.floor(latest * stages.length),
-      stages.length - 1
-    );
+    const stageIndex = Math.min(Math.floor(latest * stages.length), stages.length - 1);
     setActiveStage(stageIndex);
   });
 
   const current = stages[activeStage];
 
   return (
-    <section 
-      ref={containerRef} 
-      className="relative bg-secondary border-y border-subtle min-h-[300vh]"
-    >
+    <section ref={containerRef} className="relative bg-secondary border-y border-subtle min-h-[280vh]">
       {/* Pinned Viewport Container */}
       <div className="sticky top-0 h-screen flex flex-col justify-center px-6 sm:px-10 overflow-hidden">
-        
-        {/* Background Ambient Glows */}
-        <div className="absolute top-1/4 -right-40 w-96 h-96 rounded-full bg-[var(--accent)]/10 blur-3xl pointer-events-none" />
-        <div className="absolute bottom-1/4 -left-40 w-96 h-96 rounded-full bg-[#FFE600]/10 blur-3xl pointer-events-none" />
-
         <div className="max-w-[1440px] w-full mx-auto relative z-10">
-          
-          {/* Header Strip with Canary Yellow Artifact */}
+          {/* Header Strip */}
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-subtle">
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFE600] text-[#072626] text-[11px] font-black tracking-wider uppercase shadow-sm">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>The Delivery Protocol</span>
+                <span>Delivery Workflow</span>
               </span>
               <span className="text-xs text-secondary font-mono tracking-wide hidden sm:inline-block">
-                // PROVEN ZERO-DEFECT ARCHITECTURE
+                // 4-STAGE B2B PRODUCTION & QA
               </span>
             </div>
 
@@ -135,9 +137,9 @@ export function StickyScrollShowcase() {
                 <button
                   key={stg.step}
                   onClick={() => setActiveStage(i)}
-                  className={`h-2 transition-all duration-300 rounded-full ${
-                    activeStage === i 
-                      ? 'w-10 bg-[#FFE600] shadow-[0_0_12px_rgba(255,230,0,0.5)]' 
+                  className={`h-2 transition-all duration-300 rounded-full cursor-pointer ${
+                    activeStage === i
+                      ? 'w-10 bg-[#FFE600] shadow-[0_0_12px_rgba(255,230,0,0.45)]'
                       : 'w-2.5 bg-subtle hover:bg-secondary'
                   }`}
                   aria-label={`Jump to stage ${stg.step}`}
@@ -146,18 +148,16 @@ export function StickyScrollShowcase() {
             </div>
           </div>
 
-          {/* Main 2-Column Split: Interactive Story Left, Rich Visual Right */}
+          {/* Main 2-Column Split */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
-            {/* Left Column: Narrative Storytelling with Yellow Highlights */}
+            {/* Left Column: Narrative */}
             <div className="lg:col-span-6 flex flex-col justify-center">
-              
               <div className="flex items-center gap-3 mb-4">
                 <span className="text-4xl sm:text-5xl font-serif font-black text-[#FFE600] tracking-tight">
                   {current.step}
                 </span>
                 <div className="h-6 w-[1px] bg-subtle" />
-                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--accent)]">
+                <span className="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent)]">
                   {current.tag}
                 </span>
               </div>
@@ -166,7 +166,7 @@ export function StickyScrollShowcase() {
                 {current.title}
               </h3>
 
-              <p className="text-sm sm:text-base font-medium text-primary mb-4 leading-relaxed">
+              <p className="text-sm sm:text-base font-medium text-primary mb-3 leading-relaxed">
                 {current.lead}
               </p>
 
@@ -174,7 +174,7 @@ export function StickyScrollShowcase() {
                 {current.description}
               </p>
 
-              {/* Metrics Ribbon with Canary Yellow Highlights */}
+              {/* Metrics Ribbon */}
               <div className="grid grid-cols-2 gap-4 p-4 rounded-2xl bg-primary border border-subtle shadow-sm mb-6">
                 {current.metrics.map((m) => (
                   <div key={m.label}>
@@ -200,65 +200,54 @@ export function StickyScrollShowcase() {
 
               <div className="flex items-center gap-3 text-xs text-secondary font-mono">
                 <ShieldCheck className="w-4 h-4 text-[var(--accent)]" />
-                <span>Verified by {current.cert}</span>
+                <span>{current.cert}</span>
               </div>
-
             </div>
 
-            {/* Right Column: High-Fidelity Morphing Visual Artifact Card */}
+            {/* Right Column: Visual Card */}
             <div className="lg:col-span-6 relative">
-              <div className="relative rounded-3xl overflow-hidden border border-subtle bg-primary shadow-2xl group">
-                
-                {/* Image Container with Smooth Transition */}
+              <div className="relative rounded-3xl overflow-hidden border border-subtle bg-primary shadow-xl">
                 <div className="relative aspect-[16/10] overflow-hidden bg-[var(--bg-primary)]">
-                  <motion.img 
+                  <motion.img
                     key={current.image}
-                    src={current.image} 
+                    src={current.image}
                     alt={current.imageAlt}
-                    initial={{ opacity: 0, scale: 1.05 }}
+                    initial={{ opacity: 0, scale: 1.03 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.6, ease: "easeOut" }}
+                    transition={{ duration: 0.5, ease: 'easeOut' }}
                     className="w-full h-full object-cover"
                   />
-                  {/* Subtle Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-transparent to-transparent opacity-60 pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)]/70 via-transparent to-transparent pointer-events-none" />
                 </div>
 
-                {/* Floating Glass HUD Overlay with Canary Yellow Badge */}
                 <div className="absolute top-4 right-4 z-20">
-                  <span className="px-3 py-1.5 rounded-xl bg-[#FFE600] text-[#072626] text-[11px] font-black tracking-wider uppercase shadow-md flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#072626] animate-ping" />
-                    <span>Live Milestone {current.step}</span>
+                  <span className="px-3 py-1.5 rounded-xl bg-[#FFE600] text-[#072626] text-[11px] font-black tracking-wider uppercase shadow-md">
+                    Stage {current.step} of 04
                   </span>
                 </div>
 
-                {/* Bottom Spec Footer */}
                 <div className="p-5 bg-secondary/95 backdrop-blur-md border-t border-subtle flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <div className="text-xs font-bold text-primary">
-                      {current.title.split('&')[0]}
+                      {current.title}
                     </div>
                     <div className="text-[10px] text-secondary font-mono mt-0.5">
-                      SLA Guaranteed // ISO 9001:2015 Audit
+                      ISO 9001:2015 • Documented QA Gates
                     </div>
                   </div>
 
-                  <Link 
+                  <Link
                     to="/services"
                     className="inline-flex items-center gap-1 text-xs font-bold text-[var(--accent)] hover:text-primary transition-colors"
                   >
-                    <span>View Specifications</span>
+                    <span>Explore Services</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
-
               </div>
             </div>
-
           </div>
-
         </div>
-
       </div>
     </section>
   );

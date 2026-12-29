@@ -103,7 +103,7 @@ export default function About() {
                   </p>
                   <div className="flex items-center gap-2 text-xs font-bold text-primary">
                     <CheckCircle2 className="w-4 h-4 text-[#FFE600]" />
-                    <span>House No. C-183, Alpha-1, Greater Noida, UP 201306</span>
+                    <span>A-47, A Block, Sector 2, Noida, UP 201301</span>
                   </div>
                 </div>
                 <div className="flex-1 relative min-h-[380px] overflow-hidden">

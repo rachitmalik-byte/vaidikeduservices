@@ -39,17 +39,19 @@
 
     <title>Vaidik Eduservices — B2B Education Outsourcing & Pedagogical AI</title>
 
-    <!-- Theme init: runs before paint to avoid flash -->
+    <!-- Theme init: syncs with system dark/light mode unless manually overridden -->
     <script>
       (function() {
         try {
-          var localTheme = localStorage.getItem('vaidik-theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (localTheme === 'dark' || (!localTheme && prefersDark)) {
+          var override = localStorage.getItem('vaidik-theme-override');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var activeTheme = (override === 'dark' || override === 'light') ? override : (prefersDark ? 'dark' : 'light');
+          if (activeTheme === 'dark') {
             document.documentElement.classList.add('dark');
           } else {
             document.documentElement.classList.remove('dark');
           }
+          document.documentElement.style.colorScheme = activeTheme;
         } catch (e) {}
       })();
     </script>

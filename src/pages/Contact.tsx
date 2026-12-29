@@ -279,7 +279,7 @@ export default function Contact() {
                       <div className="font-bold text-primary">Operations Center:</div>
                       <div>A-47, Sector 2, Noida, Uttar Pradesh, India</div>
                       <div className="mt-1 font-bold text-primary">Registered Campus:</div>
-                      <div>House No. C-183, Alpha-1, Greater Noida, UP 201306</div>
+                      <div>A-47, A Block, Sector 2, Noida, UP 201301</div>
                     </div>
                   </div>
 
